@@ -91,7 +91,7 @@ const website = (t) => ({
   publisher: { '@id': `${site.origin}/#organization` },
 })
 
-const webPage = (path, { type = 'WebPage', name, description }) => ({
+const webPage = (path, { type = 'WebPage', name, description, lang }) => ({
   '@type': type,
   '@id': `${canonicalFor(path)}#webpage`,
   url: canonicalFor(path),
@@ -99,7 +99,7 @@ const webPage = (path, { type = 'WebPage', name, description }) => ({
   description,
   isPartOf: { '@id': `${site.origin}/#website` },
   about: { '@id': `${site.origin}/#organization` },
-  inLanguage: 'en',
+  inLanguage: lang,
 })
 
 const faqPage = (t) => ({
@@ -139,6 +139,7 @@ export function buildJsonLd(path, meta, lang = 'en') {
         type: (PAGE_TYPES[path] || {}).type || 'WebPage',
         name: meta.title,
         description: meta.description,
+        lang,
       }),
       // A service's page is about that service, not the organization.
       ...(servicePage ? { about: { '@id': `${canonicalFor(path)}#service` } } : {}),

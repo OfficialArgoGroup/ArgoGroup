@@ -87,9 +87,10 @@ test('every trust anchor page carries 500+ characters of its own content', () =>
   }
 })
 
+// The prerendered pages are in Spanish, the site's default (LangContext.jsx).
 test('the about page states who, what and where in the raw HTML', () => {
   const text = visibleText(htmlFor('/about'))
-  for (const fragment of ['Barcelona', 'Miami', 'digital marketing', 'English and Spanish']) {
+  for (const fragment of ['Barcelona', 'Miami', 'marketing digital', 'Inglés y español']) {
     assert.ok(text.includes(fragment), `/about must mention ${fragment}`)
   }
   assert.match(htmlFor('/about'), /"@type": "AboutPage"/, '/about must be typed as AboutPage in JSON-LD')
@@ -135,10 +136,10 @@ test('llms.txt carries when-to-use guidance and stays within the llmstxt.org sha
 
 test('the homepage renders its service and FAQ copy into the raw HTML', () => {
   const text = visibleText(htmlFor('/'))
-  for (const service of translations.en.services.items) {
+  for (const service of translations.es.services.items) {
     assert.ok(text.includes(service.title), `raw HTML is missing service: ${service.title}`)
   }
-  assert.ok(text.includes(translations.en.faq.items[0].q), 'raw HTML is missing the FAQ')
+  assert.ok(text.includes(translations.es.faq.items[0].q), 'raw HTML is missing the FAQ')
 })
 
 test('the homepage links each service block to its own page', () => {
@@ -149,7 +150,7 @@ test('the homepage links each service block to its own page', () => {
 })
 
 test('each service page has its cards, its own «How we operate» and the contact form', () => {
-  const t = translations.en
+  const t = translations.es
   SERVICE_PAGES.forEach((page, index) => {
     const service = t.services.items[index]
     const html = htmlFor(page.path)
@@ -183,7 +184,7 @@ test('reveal animations are neutralised when JavaScript is unavailable', () => {
 test('each route has exactly one title, description and canonical, and they are its own', () => {
   for (const route of routes) {
     const html = htmlFor(route.path)
-    const meta = translations.en.meta.pages[route.path]
+    const meta = translations.es.meta.pages[route.path]
 
     assert.equal((html.match(/<title[\s>]/g) || []).length, 1, `${route.path} title count`)
     assert.equal((html.match(/name="description"/g) || []).length, 1, `${route.path} description count`)
@@ -316,4 +317,14 @@ test('404.md is the same recovery information as markdown', () => {
   assert.ok(markdown.includes(`${site.origin}/llms.txt`))
   assert.ok(markdown.includes(`${site.origin}/sitemap.xml`))
   assert.ok(markdown.includes(canonicalFor('/contact')))
+})
+
+test('the site opens in Spanish, with the markdown mirror still in English', () => {
+  for (const route of routes) {
+    const html = htmlFor(route.path)
+    assert.match(html, /<html lang="es"/, `${route.path}: <html lang="es">`)
+    assert.ok(html.includes('content="es_ES"'), `${route.path}: og:locale es_ES`)
+    assert.ok(html.includes('"inLanguage": "es"'), `${route.path}: JSON-LD inLanguage es`)
+  }
+  assert.ok(read('about.md').includes('English and Spanish'), 'about.md stays in English')
 })
