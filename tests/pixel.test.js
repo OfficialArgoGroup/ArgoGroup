@@ -61,6 +61,7 @@ test('accepting sends the PageView of the page the visitor is on, once', () => {
   setConsent('accepted')
   assert.ok(calls.some(([method, id]) => method === 'init' && id === '3872072809596261'))
   assert.equal(window.fbq.disablePushState, true, "Meta's own history PageViews are off")
+  assert.equal(window.fbq.allowDuplicatePageViews, true, 'fbevents.js sends the PageViews after the first one')
   assert.deepEqual(tracked(), [['track', 'PageView']])
   trackPageView()
   assert.equal(tracked().length, 1, 'the same path does not count twice')

@@ -8,7 +8,9 @@
 // sees the first URL unless we tell it; App.jsx calls trackPageView() after
 // every route change, while the URL in the address bar is already the new
 // one. Meta's own history listener is switched off (disablePushState) so it
-// does not add a second PageView of its own.
+// does not add a second PageView of its own, and allowDuplicatePageViews is
+// on because fbevents.js otherwise drops every PageView after the first one
+// of the page load, without an error. lastPageView below keeps them unique.
 
 import { hasConsent, onConsentChange } from './consent.js'
 import { loadFbevents } from './metaPixelLoader.js'
@@ -30,6 +32,7 @@ function load() {
 
   // PageViews come from trackPageView() only (see the top of this file).
   window.fbq.disablePushState = true
+  window.fbq.allowDuplicatePageViews = true
   window.fbq('consent', 'grant')
   window.fbq('init', PIXEL_ID)
 }
