@@ -77,13 +77,13 @@ export function renderLanding(url) {
   )
 }
 
-/** Just the page body, with no chrome — the input for HTML-to-markdown. */
+/** Just the page body, with no chrome — the input for HTML-to-markdown (in English, like the rest of the markdown mirror). */
 export function renderPageBody(url) {
   const Page = PAGES[url]
   if (!Page) throw new Error(`No page component for ${url}`)
   return renderToStaticMarkup(
     <HelmetProvider context={{}}>
-      <LangProvider>
+      <LangProvider initialLang="en">
         <StaticRouter location={url}>
           <Page />
         </StaticRouter>

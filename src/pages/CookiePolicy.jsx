@@ -20,7 +20,7 @@ const ITEMS = [
     consent: 'No: it is needed to respect your choice',
   },
   {
-    name: 'argo-lang',
+    name: 'argo-lang-choice',
     kind: 'Browser storage (local)',
     by: 'Group ARGO',
     purpose: 'Remembers the language you picked (English or Spanish).',
