@@ -1,7 +1,7 @@
 // The main site's Meta Pixel (src/lib/pixel.js), the Lead's content_name
 // (src/lib/contentName.js) and the landing URL's campaign details
 // (src/lib/landing.js), in a fake window. A recording fbq stands in for
-// Meta's: the base code sees it already there and loads nothing.
+// Meta's, so the events can be read back.
 
 import assert from 'node:assert/strict'
 import { beforeEach, test } from 'node:test'
@@ -18,8 +18,14 @@ globalThis.window = {
   removeEventListener: (name) => listeners.delete(name),
   dispatchEvent: (event) => listeners.get(event.type)?.(event),
 }
-// Meta's base code takes `document` as an argument even when fbq exists.
-globalThis.document = {}
+// Enough DOM for the loader (src/lib/metaPixelLoader.js); tests/pixel-loader.test.js
+// checks what it inserts.
+const head = { children: [], appendChild(node) { this.children.push(node) } }
+globalThis.document = {
+  head,
+  createElement: () => ({ src: '', async: false }),
+  getElementsByTagName: () => head.children,
+}
 globalThis.localStorage = {
   getItem: (key) => storage.get(key) ?? null,
   setItem: (key, value) => storage.set(key, value),

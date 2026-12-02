@@ -11,6 +11,7 @@
 // does not add a second PageView of its own.
 
 import { hasConsent, onConsentChange } from './consent.js'
+import { loadFbevents } from './metaPixelLoader.js'
 
 export const PIXEL_ID = '3872072809596261'
 
@@ -23,15 +24,9 @@ function load() {
   if (loaded || typeof window === 'undefined') return
   loaded = true
 
-  // Meta's standard base code, minus the unconditional init/PageView.
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
+  // Meta's base code (the fbq queue and fbevents.js), minus the unconditional
+  // init/PageView, and with the script inserted even if fbq already existed.
+  loadFbevents()
 
   // PageViews come from trackPageView() only (see the top of this file).
   window.fbq.disablePushState = true
