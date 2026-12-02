@@ -59,6 +59,23 @@ function customData(lead, variant) {
   return variant ? { content_category: category, variant } : { content_category: category }
 }
 
+// The ad landings, where a Spanish mobile or landline typed without a prefix
+// ("612 345 678") is sent to Meta as +34: 9 digits starting with 6, 7, 8 or 9.
+const SPAIN_PREFIX_PAGES = /^\/(digital-marketing|ai-technology|growth|systems)(\/|$)/
+
+/**
+ * The phone as Meta matches it: digits only, with the country code. Only what
+ * goes to Meta; the CRM keeps the number as the visitor typed it.
+ */
+export function metaPhone(telefono, pathname) {
+  if (typeof telefono !== 'string') return ''
+  const raw = telefono.trim()
+  const digits = raw.replace(/\D/g, '')
+  const hasPrefix = raw.startsWith('+') || raw.startsWith('00')
+  if (!hasPrefix && /^[6-9]\d{8}$/.test(digits) && SPAIN_PREFIX_PAGES.test(pathname)) return `34${digits}`
+  return digits
+}
+
 /** Meta's normalisation: trimmed, lowercase; phones as digits with country code. */
 const hashed = (value) => (value ? [sha256(value)] : undefined)
 const lower = (value) => (typeof value === 'string' ? value.trim().toLowerCase() : '')
@@ -74,7 +91,7 @@ export function metaLead(lead, request, context) {
   if (host(lead.pagina) !== host(request.url)) return null
 
   const email = lower(lead.email)
-  const phone = typeof lead.telefono === 'string' ? lead.telefono.replace(/\D/g, '') : ''
+  const phone = metaPhone(lead.telefono, new URL(lead.pagina).pathname)
   const names = lower(lead.nombre).split(/\s+/).filter(Boolean)
   const country = lower(context?.geo?.country?.code)
   const variant = typeof lead.variante === 'string' && /^[a-z0-9]{1,4}$/.test(lead.variante) ? lead.variante : undefined

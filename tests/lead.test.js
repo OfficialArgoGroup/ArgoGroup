@@ -7,7 +7,7 @@ import { afterEach, beforeEach, test } from 'node:test'
 
 globalThis.window = { location: { href: 'https://www.groupargous.com/growth?utm_source=facebook&fbclid=abc' } }
 const { crmPayload, CRM_FORMS } = await import('../src/landing/shared/crm.js')
-const { default: lead } = await import('../server/lead.js')
+const { default: lead, metaPhone } = await import('../server/lead.js')
 
 const context = {
   mountedAt: 1_791_547_200_000,
@@ -296,4 +296,27 @@ test('the page asks /api/lead for the Meta Lead with a header, never in the CRM 
   assert.equal(withIt.init.headers['X-Argo-Meta-Consent'], '1')
   assert.equal(without.init.headers['X-Argo-Meta-Consent'], undefined)
   assert.equal(withIt.init.body, JSON.stringify(payload), 'the body is the CRM contract, unchanged')
+})
+
+test('a Spanish number typed without a prefix goes to Meta with +34, on the four ad landings only', () => {
+  for (const path of ['/digital-marketing', '/ai-technology', '/growth', '/systems', '/growth/es']) {
+    assert.equal(metaPhone('612345678', path), '34612345678', path)
+  }
+  assert.equal(metaPhone('912345678', '/growth'), '34912345678', 'landlines too')
+  assert.equal(metaPhone('+34612345678', '/growth'), '34612345678', 'already has a prefix')
+  assert.equal(metaPhone('+1612345678', '/growth'), '1612345678', 'another country is left alone')
+  assert.equal(metaPhone('0034612345678', '/growth'), '0034612345678', 'a 00 prefix is not doubled')
+  assert.equal(metaPhone('512345678', '/growth'), '512345678', 'does not start with 6–9')
+  assert.equal(metaPhone('61234567', '/growth'), '61234567', 'not 9 digits')
+  assert.equal(metaPhone('612345678', '/'), '612345678', 'not an ad landing')
+  assert.equal(metaPhone(undefined, '/growth'), '')
+})
+
+test('the CRM keeps the number as typed; Meta gets the +34 hash', async () => {
+  enableMeta()
+  const payload = { ...landingLead(), telefono: '612345678' }
+  await lead(post(payload, withConsent), {})
+  assert.equal(JSON.parse(calls[0].init.body).telefono, '612345678', 'the CRM body is unchanged')
+  const [sent] = JSON.parse(metaCalls()[0].init.body).data
+  assert.deepEqual(sent.user_data.ph, [sha('34612345678')])
 })
