@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useLang } from '../context/LangContext'
 import { SendIcon } from './icons'
+import { hasConsent } from '../lib/consent'
+import { contentNameFor } from '../lib/contentName.js'
+import { ATTRIBUTION_PARAMS, attributionNow } from '../lib/landing.js'
 import { track } from '../lib/pixel'
 import { newEventId } from '../landing/shared/attribution.js'
 import { cleanPhone } from '../landing/shared/fields.js'
@@ -10,6 +13,10 @@ import { sendLead } from '../landing/shared/submit.js'
 // Required fields, in the order the form reads. Kept in step with the field
 // list published to agents in src/content/markdown.js.
 const REQUIRED = ['name', 'email', 'subject', 'message']
+// The ad landings (/digital-marketing, /ai-technology: `quick` in
+// src/services.js) ask only for what the first call needs; subject and
+// message are optional there.
+const REQUIRED_QUICK = ['name', 'email', 'phone']
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -18,17 +25,16 @@ const EMPTY = { name: '', email: '', phone: '', company: '', subject: '', messag
 // Under this, a send is a bot; the CRM drops it too. Same as the landings.
 const MIN_FILL_MS = 3000
 
-const ATTRIBUTION = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'fbclid', 'gclid']
-
 const cookie = (name) => {
   const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`))
   return match ? decodeURIComponent(match[1]) : undefined
 }
 
-export default function ContactForm({ servicio = 'otro' }) {
+export default function ContactForm({ servicio = 'otro', quick = false }) {
   const navigate = useNavigate()
   const { t, lang } = useLang()
   const f = t.contactForm
+  const required = quick ? REQUIRED_QUICK : REQUIRED
 
   const [values, setValues] = useState(EMPTY)
   const [agreed, setAgreed] = useState(false)
@@ -46,7 +52,7 @@ export default function ContactForm({ servicio = 'otro' }) {
 
   const errorFor = (name, value = values[name], consent = agreed) => {
     if (name === 'consent') return consent ? null : f.err_consent
-    if (REQUIRED.includes(name) && !value.trim()) return f.err_required
+    if (required.includes(name) && !value.trim()) return f.err_required
     if (name === 'email' && value.trim() && !EMAIL.test(value.trim())) return f.err_email
     if (name === 'phone' && value.trim()) {
       const digits = cleanPhone(value).replace('+', '').length
@@ -94,9 +100,11 @@ export default function ContactForm({ servicio = 'otro' }) {
       return
     }
 
-    // The campaign details come from this page's own link only; nothing is
-    // stored in the browser for it.
-    const params = new URLSearchParams(window.location.search)
+    // The campaign details of the URL the visitor landed on, even if they
+    // have moved to another page since (src/lib/landing.js). In memory only.
+    const attribution = attributionNow()
+    const subject = values.subject.trim()
+    const message = values.message.trim()
     const lead = {
       nombre: values.name.trim(),
       email: values.email.trim(),
@@ -104,9 +112,11 @@ export default function ContactForm({ servicio = 'otro' }) {
       empresa: values.company.trim() || undefined,
       // The form does not ask which service; the CRM needs one. A service
       // page sends its own (src/services.js), elsewhere it is 'otro'. The
-      // subject has no field of its own there, so it opens the message.
+      // subject has no field of its own there, so it opens the message. Both
+      // may be empty on the ad landings: then there is no message at all
+      // (the CRM accepts `mensaje` missing).
       servicio,
-      mensaje: `${f.subject}: ${values.subject.trim()}\n\n${values.message.trim()}`,
+      mensaje: [subject && `${f.subject}: ${subject}`, message].filter(Boolean).join('\n\n') || undefined,
       consentimiento: true,
       consentimiento_texto: `${f.consent} ${f.privacyLink} ${f.consentEnd}`,
       formulario: 'web-contacto',
@@ -115,7 +125,7 @@ export default function ContactForm({ servicio = 'otro' }) {
       idioma: lang,
       pagina: window.location.href,
       referrer: document.referrer || undefined,
-      ...Object.fromEntries(ATTRIBUTION.map((name) => [name, params.get(name) || undefined])),
+      ...Object.fromEntries(ATTRIBUTION_PARAMS.map((name) => [name, attribution[name]])),
       // Only there if the visitor accepted cookies (the Meta Pixel sets them).
       fbc: cookie('_fbc'),
       fbp: cookie('_fbp'),
@@ -125,8 +135,15 @@ export default function ContactForm({ servicio = 'otro' }) {
     setLoading(true)
     setSubmitError(null)
     try {
-      const delivered = await sendLead(lead)
-      if (delivered) track('Lead')
+      // With Meta consent, /api/lead also sends this Lead to the Conversions
+      // API once the CRM has taken it (server/lead.js), with id_envio as the
+      // event_id; the Pixel's Lead below carries the same id, so Meta keeps one.
+      const metaConsent = hasConsent()
+      const delivered = await sendLead(lead, { metaConsent })
+      // Only after the server said OK: a refused or failed send throws above.
+      if (delivered) {
+        track('Lead', { content_name: contentNameFor(window.location.pathname) }, { eventId: lead.id_envio })
+      }
       navigate('/thank-you')
     } catch {
       setSubmitError(f.err_generic)
@@ -148,10 +165,10 @@ export default function ContactForm({ servicio = 'otro' }) {
     <form className="form-grid" onSubmit={handleSubmit} noValidate>
       <Field label={f.name} type="text" autoComplete="name" required {...fieldProps('name')} />
       <Field label={f.email} type="email" autoComplete="email" inputMode="email" required {...fieldProps('email')} />
-      <Field label={f.phone} type="tel" autoComplete="tel" inputMode="tel" {...fieldProps('phone')} />
+      <Field label={f.phone} type="tel" autoComplete="tel" inputMode="tel" required={required.includes('phone')} {...fieldProps('phone')} />
       <Field label={f.company} type="text" autoComplete="organization" {...fieldProps('company')} />
-      <Field label={f.subject} type="text" full required {...fieldProps('subject')} />
-      <Field label={f.message} textarea full required {...fieldProps('message')} />
+      <Field label={f.subject} type="text" full required={required.includes('subject')} {...fieldProps('subject')} />
+      <Field label={f.message} textarea full required={required.includes('message')} {...fieldProps('message')} />
 
       {/* Invisible to people and assistive tech; bots fill it in. */}
       <div className="form-trap" aria-hidden="true">

@@ -8,6 +8,11 @@ import './styles/argo.css'
 import './styles/cream.css'
 import App from './App.jsx'
 import { LangProvider } from './context/LangContext.jsx'
+import { captureLanding } from './lib/landing.js'
+
+// The campaign details of the URL the visitor landed on (src/lib/landing.js),
+// read before the router can change the address.
+captureLanding()
 
 const app = (
   <StrictMode>

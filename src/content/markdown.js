@@ -80,8 +80,13 @@ function serviceBody(index) {
     blocks.push(...methodBlocks(t, service.method ?? t.methodology.items))
     blocks.push(`## ${t.homeContact.title}`)
     blocks.push(t.homeContact.sub)
+    const f = t.contactForm
+    // The ad landings' short form (ContactForm.jsx, `quick` in src/services.js).
+    const fields = SERVICE_PAGES[index].quick
+      ? ` — fields: ${f.name} (required), ${f.email} (required), ${f.phone} (required), ${f.company}, ${f.subject}, ${f.message}`
+      : ''
     blocks.push([
-      `- Contact form: ${canonicalFor(SERVICE_PAGES[index].path)} (on this page) or ${canonicalFor('/contact')}`,
+      `- Contact form: ${canonicalFor(SERVICE_PAGES[index].path)} (on this page${fields}) or ${canonicalFor('/contact')}`,
       `- Email: ${site.email}`,
       `- WhatsApp: ${site.whatsapp}`,
     ].join('\n'))

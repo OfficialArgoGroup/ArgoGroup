@@ -237,7 +237,7 @@ test('no Meta Lead for a lead the CRM refused, for other forms, or without the M
   assert.equal(metaCalls().length, 0, 'refused by the CRM')
 
   reply = () => new Response(JSON.stringify({ ok: true }), { status: 200 })
-  await lead(post({ ...landingLead(), formulario: 'web-contacto' }, withConsent), {})
+  await lead(post({ ...landingLead(), formulario: 'web-otro' }, withConsent), {})
   await lead(post({ ...landingLead(), pagina: 'https://evil.example/growth' }, withConsent), {})
   await lead(post({ ...landingLead(), id_envio: 'x' }, withConsent), {})
   assert.equal(metaCalls().length, 0, 'not a landing lead we can vouch for')
@@ -245,6 +245,31 @@ test('no Meta Lead for a lead the CRM refused, for other forms, or without the M
   delete process.env.META_CAPI_TOKEN
   await lead(post(landingLead(), withConsent), {})
   assert.equal(metaCalls().length, 0, 'not configured')
+})
+
+test('the main site contact form sends a server Lead named after its page, hashed, with the Pixel id', async () => {
+  enableMeta()
+  const siteLead = (pagina) => ({
+    nombre: 'Lola Vega', email: ' Lola@Argo.test', telefono: '+34600000101', servicio: 'marketing_digital',
+    formulario: 'web-contacto', id_envio: context.eventId, pagina, consentimiento: true, web: '',
+  })
+  const pages = {
+    'https://www.groupargous.com/digital-marketing?utm_source=facebook': 'digital-marketing',
+    'https://www.groupargous.com/ai-technology': 'ai-technology',
+    'https://www.groupargous.com/': 'home',
+    'https://www.groupargous.com/#contact': 'home',
+  }
+  for (const pagina of Object.keys(pages)) await lead(post(siteLead(pagina), withConsent), {})
+  const sent = metaCalls().map((call) => JSON.parse(call.init.body).data[0])
+  assert.deepEqual(sent.map((event) => event.custom_data), Object.values(pages).map((name) => ({ content_name: name })))
+  assert.equal(sent[0].event_id, context.eventId, 'the same id as the Pixel Lead, so Meta keeps one')
+  assert.deepEqual(sent[0].user_data.em, [sha('lola@argo.test')])
+  assert.deepEqual(sent[0].user_data.ph, [sha('34600000101')])
+  assert.ok(!metaCalls()[0].init.body.includes('600000101'), 'no readable phone reaches Meta')
+
+  calls.length = 0
+  await lead(post(siteLead('https://www.groupargous.com/digital-marketing'), { 'User-Agent': 'test-agent' }), {})
+  assert.equal(metaCalls().length, 0, 'without Meta consent, nothing goes to Meta')
 })
 
 test('a Meta failure never reaches the visitor', async () => {

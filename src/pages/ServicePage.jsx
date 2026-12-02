@@ -43,7 +43,7 @@ export default function ServicePage({ index }) {
 
       <section className="section contact" id="contact">
         <div className="container">
-          <ContactCard eyebrow={c.eyebrow} title={c.title} accent={c.accent} sub={c.sub} servicio={page.crm} />
+          <ContactCard eyebrow={c.eyebrow} title={c.title} accent={c.accent} sub={c.sub} servicio={page.crm} quick={page.quick} />
         </div>
       </section>
     </main>

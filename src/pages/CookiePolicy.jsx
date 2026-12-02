@@ -75,7 +75,7 @@ export default function CookiePolicy() {
         <div>
           <h1>Cookie Policy</h1>
           <div className="legal-rule" />
-          <p className="legal-updated">Last updated: October 2026</p>
+          <p className="legal-updated">Last updated: December 2026</p>
         </div>
 
         <div>
@@ -113,7 +113,7 @@ export default function CookiePolicy() {
               ))}
             </ul>
             <p>
-              When it is active (after you accept or, outside the EU/EEA, the UK and Switzerland, until you reject), the Meta Pixel also tells Meta which of our pages you visit and whether you send a form, and we may send the same events to Meta from our own servers (Meta Conversions API). For a form sent from a landing page, that server event carries your email address, phone number, name and country as one-way SHA-256 hashes, never in readable form, as described in our <Link to="/privacy-policy">Privacy Policy</Link>. If you are logged in to Facebook or Instagram, Meta may also read or set its own cookies on its own domains. How Meta uses this data is described in <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta's Privacy Policy</a>.
+              When it is active (after you accept or, outside the EU/EEA, the UK and Switzerland, until you reject), the Meta Pixel also tells Meta which of our pages you visit and whether you send a form, and we may send the same events to Meta from our own servers (Meta Conversions API). For a form sent from one of our landing pages or from the contact form on this website, that server event carries your email address, phone number, name and country as one-way SHA-256 hashes, never in readable form, as described in our <Link to="/privacy-policy">Privacy Policy</Link>. If you are logged in to Facebook or Instagram, Meta may also read or set its own cookies on its own domains. How Meta uses this data is described in <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta's Privacy Policy</a>.
             </p>
           </div>
 
