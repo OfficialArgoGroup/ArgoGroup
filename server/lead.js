@@ -118,8 +118,17 @@ export function metaLead(lead, request, context) {
 }
 
 /** Sends the Lead to Meta without holding up the answer to the visitor. */
+// Each way out says why in the log, so «no Lead in Meta» can be traced to
+// consent, configuration or the lead itself without guessing.
 async function reportLead(body, request, context) {
-  if (request.headers.get('x-argo-meta-consent') !== '1' || !metaConfigured()) return
+  if (request.headers.get('x-argo-meta-consent') !== '1') {
+    console.log('[lead] Meta Lead not sent: no Meta consent on this visit')
+    return
+  }
+  if (!metaConfigured()) {
+    console.warn('[lead] Meta Lead not sent: META_PIXEL_ID or META_CAPI_TOKEN missing on this Worker')
+    return
+  }
   let lead
   try {
     lead = JSON.parse(body)
@@ -127,8 +136,11 @@ async function reportLead(body, request, context) {
     return
   }
   const event = metaLead(lead, request, context)
-  if (!event) return
-  const job = postToMeta(event)
+  if (!event) {
+    console.warn(`[lead] Meta Lead not sent: not a lead we can vouch for (form ${shortText(lead?.formulario) ?? '?'}, page host ${host(lead?.pagina) ?? '?'}, request host ${host(request.url)})`)
+    return
+  }
+  const job = postToMeta(event, request)
   if (typeof context?.waitUntil === 'function') context.waitUntil(job)
   else await job
 }
