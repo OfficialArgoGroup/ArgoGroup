@@ -73,7 +73,6 @@ export const translations = {
       intro: [
         'Group ARGO is a growth partner in digital marketing and AI technology. We can take on the CMO role and run all your digital marketing from one team: strategy, advertising, SEO, content, brand, systems and custom software. We also take on specific projects, shaped around what you need, without you having to outsource all your marketing. We always start from your methodology, and if you don\'t have one yet, we build it with you.',
         'We work on Barcelona and Miami hours and serve clients worldwide online, in English and Spanish.',
-        'Hugo and Arnau lead ARGO together. You talk directly to the people doing the work, with no middlemen.',
       ],
       sections: [
         {
@@ -470,7 +469,6 @@ export const translations = {
       intro: [
         'Group ARGO es un socio de crecimiento en marketing digital y tecnología de IA. Podemos asumir el rol de CMO y llevar todo tu marketing digital desde un mismo equipo: estrategia, publicidad, SEO, contenido, marca, sistemas y software a medida. También trabajamos en proyectos concretos, adaptados a lo que necesitas, sin que tengas que externalizar todo tu marketing. Siempre partimos de tu metodología, y si aún no la tienes, la construimos contigo.',
         'Estamos en horario de Barcelona y Miami y trabajamos online con clientes de todo el mundo, en español y en inglés.',
-        'Hugo y Arnau lideran ARGO juntos. Hablas directamente con quienes hacen el trabajo, sin intermediarios.',
       ],
       sections: [
         {
