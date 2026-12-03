@@ -19,6 +19,7 @@
 // sends it once the CRM has taken the request (SERVER_SENT below).
 
 import { onConsentChange } from '../../lib/consent.js'
+import { loadFbevents } from '../../lib/metaPixelLoader.js'
 import { newEventId } from './attribution.js'
 import { metaAllowed, resolveRegion } from './region.js'
 
@@ -41,15 +42,9 @@ export const trackingActive = enabled
 function loadPixel() {
   if (loaded) return
   loaded = true
-  // Meta's base code, minus the unconditional init/PageView.
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
+  // Meta's base code (the fbq queue and fbevents.js), minus the unconditional
+  // init/PageView, and with the script inserted even if fbq already existed.
+  loadFbevents()
   window.fbq('consent', 'grant')
   window.fbq('init', PIXEL_ID)
 }

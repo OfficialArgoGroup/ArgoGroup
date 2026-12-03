@@ -18,12 +18,18 @@ import TermsOfService from './pages/TermsOfService'
 import ServicePage from './pages/ServicePage'
 import { SERVICE_PAGES } from './services.js'
 import { getConsent } from './lib/consent'
-import { initPixel } from './lib/pixel'
+import { initPixel, trackPageView } from './lib/pixel'
 
 export function AppLayout({ showBanner, setShowBanner }) {
   const location = useLocation()
   const { lang } = useLang()
   const isThankYou = location.pathname === '/thank-you'
+
+  // One Meta PageView per route, with the route's own URL (src/lib/pixel.js).
+  // Runs after the navigation, so the pixel reads the new address.
+  useEffect(() => {
+    trackPageView()
+  }, [location.pathname])
 
   return (
     <div className="min-h-screen">

@@ -7,7 +7,7 @@ import { afterEach, beforeEach, test } from 'node:test'
 
 globalThis.window = { location: { href: 'https://www.groupargous.com/growth?utm_source=facebook&fbclid=abc' } }
 const { crmPayload, CRM_FORMS } = await import('../src/landing/shared/crm.js')
-const { default: lead } = await import('../server/lead.js')
+const { default: lead, metaPhone } = await import('../server/lead.js')
 
 const context = {
   mountedAt: 1_791_547_200_000,
@@ -237,7 +237,7 @@ test('no Meta Lead for a lead the CRM refused, for other forms, or without the M
   assert.equal(metaCalls().length, 0, 'refused by the CRM')
 
   reply = () => new Response(JSON.stringify({ ok: true }), { status: 200 })
-  await lead(post({ ...landingLead(), formulario: 'web-contacto' }, withConsent), {})
+  await lead(post({ ...landingLead(), formulario: 'web-otro' }, withConsent), {})
   await lead(post({ ...landingLead(), pagina: 'https://evil.example/growth' }, withConsent), {})
   await lead(post({ ...landingLead(), id_envio: 'x' }, withConsent), {})
   assert.equal(metaCalls().length, 0, 'not a landing lead we can vouch for')
@@ -245,6 +245,35 @@ test('no Meta Lead for a lead the CRM refused, for other forms, or without the M
   delete process.env.META_CAPI_TOKEN
   await lead(post(landingLead(), withConsent), {})
   assert.equal(metaCalls().length, 0, 'not configured')
+})
+
+test('the main site contact form sends a server Lead named after its page, hashed, with the Pixel id', async () => {
+  enableMeta()
+  const siteLead = (pagina) => ({
+    nombre: 'Lola Vega', email: ' Lola@Argo.test', telefono: '+34600000101', servicio: 'marketing_digital',
+    formulario: 'web-contacto', id_envio: context.eventId, pagina, consentimiento: true, web: '',
+  })
+  const pages = {
+    'https://www.groupargous.com/digital-marketing?utm_source=facebook': 'digital-marketing',
+    'https://www.groupargous.com/ai-technology': 'ai-technology',
+    'https://www.groupargous.com/': 'home',
+    'https://www.groupargous.com/#contact': 'home',
+  }
+  for (const pagina of Object.keys(pages)) await lead(post(siteLead(pagina), withConsent), {})
+  const sent = metaCalls().map((call) => JSON.parse(call.init.body).data[0])
+  assert.deepEqual(sent.map((event) => event.custom_data), Object.values(pages).map((name) => ({ content_name: name })))
+  assert.equal(sent[0].event_id, context.eventId, 'the same id as the Pixel Lead, so Meta keeps one')
+  // The URL of the page the form was on, not the site's root.
+  assert.deepEqual(sent.map((event) => event.event_source_url), Object.keys(pages))
+  assert.equal(new URL(sent[0].event_source_url).pathname, '/digital-marketing')
+  assert.equal(new URL(sent[1].event_source_url).pathname, '/ai-technology')
+  assert.deepEqual(sent[0].user_data.em, [sha('lola@argo.test')])
+  assert.deepEqual(sent[0].user_data.ph, [sha('34600000101')])
+  assert.ok(!metaCalls()[0].init.body.includes('600000101'), 'no readable phone reaches Meta')
+
+  calls.length = 0
+  await lead(post(siteLead('https://www.groupargous.com/digital-marketing'), { 'User-Agent': 'test-agent' }), {})
+  assert.equal(metaCalls().length, 0, 'without Meta consent, nothing goes to Meta')
 })
 
 test('a Meta failure never reaches the visitor', async () => {
@@ -271,4 +300,30 @@ test('the page asks /api/lead for the Meta Lead with a header, never in the CRM 
   assert.equal(withIt.init.headers['X-Argo-Meta-Consent'], '1')
   assert.equal(without.init.headers['X-Argo-Meta-Consent'], undefined)
   assert.equal(withIt.init.body, JSON.stringify(payload), 'the body is the CRM contract, unchanged')
+})
+
+test('a Spanish number typed without a prefix goes to Meta with +34, on the four ad landings only', () => {
+  for (const path of ['/digital-marketing', '/ai-technology', '/growth', '/systems', '/growth/es']) {
+    assert.equal(metaPhone('612345678', path), '34612345678', path)
+  }
+  assert.equal(metaPhone('912345678', '/growth'), '34912345678', 'landlines too')
+  assert.equal(metaPhone('+34612345678', '/growth'), '34612345678', 'already has a prefix')
+  assert.equal(metaPhone('+1612345678', '/growth'), '1612345678', 'another country is left alone')
+  assert.equal(metaPhone('0034612345678', '/growth'), '0034612345678', 'a 00 prefix is not doubled')
+  assert.equal(metaPhone('512345678', '/growth'), '512345678', 'does not start with 6–9')
+  assert.equal(metaPhone('61234567', '/growth'), '61234567', 'not 9 digits')
+  assert.equal(metaPhone('612345678', '/'), '612345678', 'not an ad landing')
+  for (const typed of ['612 345 678', '712-345-678', '812.345.678', '(9) 12345678']) {
+    assert.equal(metaPhone(typed, '/ai-technology'), `34${typed.replace(/\D/g, '')}`, `${typed} as typed`)
+  }
+  assert.equal(metaPhone(undefined, '/growth'), '')
+})
+
+test('the CRM keeps the number as typed; Meta gets the +34 hash', async () => {
+  enableMeta()
+  const payload = { ...landingLead(), telefono: '612345678' }
+  await lead(post(payload, withConsent), {})
+  assert.equal(JSON.parse(calls[0].init.body).telefono, '612345678', 'the CRM body is unchanged')
+  const [sent] = JSON.parse(metaCalls()[0].init.body).data
+  assert.deepEqual(sent.user_data.ph, [sha('34612345678')])
 })
