@@ -1668,7 +1668,7 @@ html.static-test .hero { min-height: 820px; }
 .page { padding-top: clamp(8rem, 14vw, 11rem); padding-bottom: var(--section-y); }
 .page .section-head { margin-bottom: 3rem; }
 
-.about-intro p { color: var(--text-muted); max-width: 52rem; margin-bottom: 1rem; }
+.about-intro p { color: var(--text-muted); max-width: 52rem; margin: 0 auto 1rem; text-align: center; }
 .about-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
