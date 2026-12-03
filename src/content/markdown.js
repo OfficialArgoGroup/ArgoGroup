@@ -83,7 +83,7 @@ function serviceBody(index) {
     const f = t.contactForm
     // The ad landings' short form (ContactForm.jsx, `quick` in src/services.js).
     const fields = SERVICE_PAGES[index].quick
-      ? ` — fields: ${f.name} (required), ${f.email} (required), ${f.phone} (required), ${f.company}, ${f.subject}, ${f.message}`
+      ? ` — fields: ${f.name} (required), ${f.email} (required), ${f.phone} (required, at least 9 digits), ${f.company} (required), ${f.subject}, ${f.message}`
       : ''
     blocks.push([
       `- Contact form: ${canonicalFor(SERVICE_PAGES[index].path)} (on this page${fields}) or ${canonicalFor('/contact')}`,

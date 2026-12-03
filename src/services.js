@@ -6,8 +6,9 @@
 // and brand yet, so it goes as 'otro'; `pagina` (the page's URL) still tells
 // the three pages apart. Pending: add 'creatividad_marca' in argo-planning.
 //
-// `quick`: the page is an ad landing; its form asks only for name, email and
-// phone/WhatsApp, and subject and message are optional (ContactForm.jsx).
+// `quick`: the page is an ad landing; its form requires name, email,
+// phone/WhatsApp (at least 9 digits) and company, and subject and message are
+// optional (src/lib/contactFields.js).
 //
 // `icons` are presentation, not copy: one per card, in order.
 export const SERVICE_PAGES = [

@@ -8,17 +8,8 @@ import { ATTRIBUTION_PARAMS, attributionNow } from '../lib/landing.js'
 import { track } from '../lib/pixel'
 import { newEventId } from '../landing/shared/attribution.js'
 import { cleanPhone } from '../landing/shared/fields.js'
+import { fieldError, requiredFields } from '../lib/contactFields.js'
 import { sendLead } from '../landing/shared/submit.js'
-
-// Required fields, in the order the form reads. Kept in step with the field
-// list published to agents in src/content/markdown.js.
-const REQUIRED = ['name', 'email', 'subject', 'message']
-// The ad landings (/digital-marketing, /ai-technology: `quick` in
-// src/services.js) ask only for what the first call needs; subject and
-// message are optional there.
-const REQUIRED_QUICK = ['name', 'email', 'phone']
-
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const EMPTY = { name: '', email: '', phone: '', company: '', subject: '', message: '' }
 
@@ -34,7 +25,7 @@ export default function ContactForm({ servicio = 'otro', quick = false }) {
   const navigate = useNavigate()
   const { t, lang } = useLang()
   const f = t.contactForm
-  const required = quick ? REQUIRED_QUICK : REQUIRED
+  const required = requiredFields(quick)
 
   const [values, setValues] = useState(EMPTY)
   const [agreed, setAgreed] = useState(false)
@@ -52,13 +43,7 @@ export default function ContactForm({ servicio = 'otro', quick = false }) {
 
   const errorFor = (name, value = values[name], consent = agreed) => {
     if (name === 'consent') return consent ? null : f.err_consent
-    if (required.includes(name) && !value.trim()) return f.err_required
-    if (name === 'email' && value.trim() && !EMAIL.test(value.trim())) return f.err_email
-    if (name === 'phone' && value.trim()) {
-      const digits = cleanPhone(value).replace('+', '').length
-      if (digits < 6 || digits > 20) return f.err_phone
-    }
-    return null
+    return fieldError(name, value, { quick, messages: f })
   }
 
   const handleChange = (event) => {
@@ -163,10 +148,10 @@ export default function ContactForm({ servicio = 'otro', quick = false }) {
 
   return (
     <form className="form-grid" onSubmit={handleSubmit} noValidate>
-      <Field label={f.name} type="text" autoComplete="name" required {...fieldProps('name')} />
-      <Field label={f.email} type="email" autoComplete="email" inputMode="email" required {...fieldProps('email')} />
+      <Field label={f.name} type="text" autoComplete="name" required={required.includes('name')} {...fieldProps('name')} />
+      <Field label={f.email} type="email" autoComplete="email" inputMode="email" required={required.includes('email')} {...fieldProps('email')} />
       <Field label={f.phone} type="tel" autoComplete="tel" inputMode="tel" required={required.includes('phone')} {...fieldProps('phone')} />
-      <Field label={f.company} type="text" autoComplete="organization" {...fieldProps('company')} />
+      <Field label={f.company} type="text" autoComplete="organization" required={required.includes('company')} {...fieldProps('company')} />
       <Field label={f.subject} type="text" full required={required.includes('subject')} {...fieldProps('subject')} />
       <Field label={f.message} textarea full required={required.includes('message')} {...fieldProps('message')} />
 

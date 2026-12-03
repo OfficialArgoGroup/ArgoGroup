@@ -263,6 +263,10 @@ test('the main site contact form sends a server Lead named after its page, hashe
   const sent = metaCalls().map((call) => JSON.parse(call.init.body).data[0])
   assert.deepEqual(sent.map((event) => event.custom_data), Object.values(pages).map((name) => ({ content_name: name })))
   assert.equal(sent[0].event_id, context.eventId, 'the same id as the Pixel Lead, so Meta keeps one')
+  // The URL of the page the form was on, not the site's root.
+  assert.deepEqual(sent.map((event) => event.event_source_url), Object.keys(pages))
+  assert.equal(new URL(sent[0].event_source_url).pathname, '/digital-marketing')
+  assert.equal(new URL(sent[1].event_source_url).pathname, '/ai-technology')
   assert.deepEqual(sent[0].user_data.em, [sha('lola@argo.test')])
   assert.deepEqual(sent[0].user_data.ph, [sha('34600000101')])
   assert.ok(!metaCalls()[0].init.body.includes('600000101'), 'no readable phone reaches Meta')
@@ -309,6 +313,9 @@ test('a Spanish number typed without a prefix goes to Meta with +34, on the four
   assert.equal(metaPhone('512345678', '/growth'), '512345678', 'does not start with 6–9')
   assert.equal(metaPhone('61234567', '/growth'), '61234567', 'not 9 digits')
   assert.equal(metaPhone('612345678', '/'), '612345678', 'not an ad landing')
+  for (const typed of ['612 345 678', '712-345-678', '812.345.678', '(9) 12345678']) {
+    assert.equal(metaPhone(typed, '/ai-technology'), `34${typed.replace(/\D/g, '')}`, `${typed} as typed`)
+  }
   assert.equal(metaPhone(undefined, '/growth'), '')
 })
 
