@@ -6,12 +6,12 @@ const EMAIL = 'info@groupargous.com'
 const Mail = () => <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
 
 export default function PrivacyPolicy() {
-  const { t } = useLang()
+  const { t, to } = useLang()
 
   return (
     <main id="main">
       <div className="container legal-page">
-        <Link className="legal-back" to="/">
+        <Link className="legal-back" to={to('/')}>
           <ChevronLeft size={16} /> {t.thankYou.cta}
         </Link>
 
@@ -186,7 +186,7 @@ export default function PrivacyPolicy() {
               <li><span className="legal-term">Only if you accept (or, outside the EU/EEA, the UK and Switzerland, on our landing pages, until you reject):</span> the Meta Pixel, which sets Meta's cookies (_fbp and _fbc, kept for up to 90 days) and tells Meta which pages you visited and whether you sent a form, so we can measure our ads. With your consent, we may also send the same events to Meta from our servers (Meta Conversions API). When you send one of our forms (on our landing pages or the contact form on this website) while the Pixel is active for you, our server tells Meta about it together with your email address, phone number, name and country, converted into one-way codes (SHA-256 hashes) so Meta can match your request to the ad you saw. These details never reach Meta in readable form.</li>
             </ul>
             <p>
-              You can change your choice at any time with the "Cookie Settings" link at the bottom of every page ("Cookies" on our landing pages), or by clearing your browser's data for this site. Every cookie and stored item, with its purpose and duration, is listed in our <Link to="/cookie-policy">Cookie Policy</Link>. Meta's own use of this data is described in <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta's Privacy Policy</a>.
+              You can change your choice at any time with the "Cookie Settings" link at the bottom of every page ("Cookies" on our landing pages), or by clearing your browser's data for this site. Every cookie and stored item, with its purpose and duration, is listed in our <Link to={to('/cookie-policy')}>Cookie Policy</Link>. Meta's own use of this data is described in <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta's Privacy Policy</a>.
             </p>
           </div>
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useLang } from '../context/LangContext'
 import AnchorLink from './AnchorLink'
 import { ChevronDown, InstagramIcon, LinkedInIcon } from './icons'
@@ -9,8 +9,7 @@ import { SECTIONS } from '../sections.js'
 import { SERVICE_PAGES } from '../services.js'
 
 export default function Navbar() {
-  const { t, lang, setLang } = useLang()
-  const { pathname } = useLocation()
+  const { t, lang, setLang, path: pathname, to } = useLang()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [visibleSection, setVisibleSection] = useState(null)
@@ -66,7 +65,7 @@ export default function Navbar() {
                 {t.nav[section.key]}
               </AnchorLink>
             ))}
-            <Link className={pathname === '/about' ? 'nav-link active' : 'nav-link'} to="/about">
+            <Link className={pathname === '/about' ? 'nav-link active' : 'nav-link'} to={to('/about')}>
               {t.nav.about}
             </Link>
           </div>
@@ -101,7 +100,7 @@ export default function Navbar() {
           <Link
             key={page.path}
             className={pathname === page.path ? 'nav-link mobile-menu-sub active' : 'nav-link mobile-menu-sub'}
-            to={page.path}
+            to={to(page.path)}
             onClick={closeMenu}
           >
             {t.services.items[index].title}
@@ -112,8 +111,8 @@ export default function Navbar() {
             {t.nav[section.key]}
           </AnchorLink>
         ))}
-        <Link className="nav-link" to="/about" onClick={closeMenu}>{t.nav.about}</Link>
-        <Link className="nav-link" to="/contact" onClick={closeMenu}>{t.nav.contact}</Link>
+        <Link className="nav-link" to={to('/about')} onClick={closeMenu}>{t.nav.about}</Link>
+        <Link className="nav-link" to={to('/contact')} onClick={closeMenu}>{t.nav.contact}</Link>
         <div className="mobile-menu-footer">
           <LangToggle lang={lang} setLang={setLang} />
           <AnchorLink id="contact" className="btn btn-gold" onNavigate={closeMenu} local>{t.nav.cta}</AnchorLink>
@@ -129,8 +128,7 @@ export default function Navbar() {
  * page closes it.
  */
 function ServicesMenu() {
-  const { t } = useLang()
-  const { pathname } = useLocation()
+  const { t, path: pathname, to } = useLang()
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
   const onServicePage = SERVICE_PAGES.some((page) => page.path === pathname)
@@ -184,7 +182,7 @@ function ServicesMenu() {
             key={page.path}
             className={pathname === page.path ? 'nav-dropdown-item active' : 'nav-dropdown-item'}
             aria-current={pathname === page.path ? 'page' : undefined}
-            to={page.path}
+            to={to(page.path)}
             onClick={() => setOpen(false)}
           >
             {t.services.items[index].title}
@@ -196,8 +194,9 @@ function ServicesMenu() {
 }
 
 function Brand({ onClick }) {
+  const { to } = useLang()
   return (
-    <Link className="brand" to="/" aria-label={site.name} onClick={onClick}>
+    <Link className="brand" to={to('/')} aria-label={site.name} onClick={onClick}>
       <ArgoSymbol className="brand-symbol" />
     </Link>
   )

@@ -40,15 +40,51 @@ export const routes = [
   { path: '/privacy-policy', slug: 'privacy-policy', sitemap: true, changefreq: 'yearly', priority: '0.3' },
   { path: '/cookie-policy', slug: 'cookie-policy', sitemap: true, changefreq: 'yearly', priority: '0.3' },
   { path: '/terms-of-service', slug: 'terms-of-service', sitemap: true, changefreq: 'yearly', priority: '0.3' },
-  // Post-conversion confirmation page: reachable, but not a search entry point.
-  { path: '/thank-you', slug: 'thank-you', sitemap: false, changefreq: 'yearly', priority: '0.1' },
+  // Post-conversion confirmation page: reachable, but not a search entry point
+  // (noindex, outside the sitemap and without hreflang).
+  { path: '/thank-you', slug: 'thank-you', sitemap: false, noindex: true, changefreq: 'yearly', priority: '0.1' },
 ]
 
-export const canonicalFor = (path) =>
-  path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${path}`
+// ── Languages ──────────────────────────────────────────────────────────────
+// Spanish lives at the site's original addresses (/, /about…) and is what the
+// site opens in. English has its own addresses under /en/ (/en/, /en/about…),
+// so search engines can index both. Each page links the other with hreflang;
+// x-default points at English, the version for everyone who does not search
+// in Spanish.
+export const LANGS = ['es', 'en']
+export const DEFAULT_LANG = 'es'
+export const X_DEFAULT_LANG = 'en'
+const PREFIX = { es: '', en: '/en' }
+export const OG_LOCALE = { es: 'es_ES', en: 'en_US' }
 
-// Path of the text/markdown alternate representation for an HTML route.
+/** The address of a page (its Spanish path, e.g. '/about') in a language: '/en/about', '/en/' for the home. */
+export function localizedPath(path, lang = DEFAULT_LANG) {
+  const prefix = PREFIX[lang] || ''
+  if (!prefix) return path
+  return path === '/' ? `${prefix}/` : `${prefix}${path}`
+}
+
+/** '/en/about' → { lang: 'en', path: '/about' }; '/about' → { lang: 'es', path: '/about' }. */
+export function splitLang(pathname) {
+  const clean = String(pathname || '/')
+  const match = clean.match(/^\/en(\/.*)?$/)
+  if (match) return { lang: 'en', path: match[1] && match[1] !== '/' ? match[1].replace(/\/+$/, '') || '/' : '/' }
+  return { lang: DEFAULT_LANG, path: clean }
+}
+
+export const canonicalFor = (path) => {
+  if (path === '/') return `${SITE_ORIGIN}/`
+  // The English home is /en/ (en/index.html), never /en.
+  if (path === '/en') return `${SITE_ORIGIN}/en/`
+  return `${SITE_ORIGIN}${path}`
+}
+
+/** Absolute URL of a page (by its Spanish path) in a language. */
+export const urlFor = (path, lang = DEFAULT_LANG) => canonicalFor(localizedPath(path, lang))
+
+// Path of the text/markdown alternate representation for an HTML route. The
+// markdown mirror is one per page, in English, for both language versions.
 export const markdownPathFor = (path) => {
-  const route = routes.find((r) => r.path === path)
+  const route = routes.find((r) => r.path === splitLang(path).path)
   return route ? `/${route.slug}.md` : null
 }

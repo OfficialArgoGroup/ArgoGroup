@@ -23,7 +23,7 @@ const cookie = (name) => {
 
 export default function ContactForm({ servicio = 'otro' }) {
   const navigate = useNavigate()
-  const { t, lang } = useLang()
+  const { t, lang, to } = useLang()
   const f = t.contactForm
 
   const [values, setValues] = useState(EMPTY)
@@ -80,7 +80,7 @@ export default function ContactForm({ servicio = 'otro' }) {
     // Bots fill the hidden field or send faster than a person can type: they
     // see the thank-you page and nothing is sent.
     if (trap || !opened.current || Date.now() - opened.current.at < MIN_FILL_MS) {
-      navigate('/thank-you')
+      navigate(to('/thank-you'))
       return
     }
 
@@ -128,7 +128,7 @@ export default function ContactForm({ servicio = 'otro' }) {
       if (delivered) {
         track('Lead', { content_name: contentNameFor(window.location.pathname) }, { eventId: lead.id_envio })
       }
-      navigate('/thank-you')
+      navigate(to('/thank-you'))
     } catch {
       setSubmitError(f.err_generic)
     } finally {
@@ -164,7 +164,7 @@ export default function ContactForm({ servicio = 'otro' }) {
         <input id="f-consent" name="consent" type="checkbox" checked={agreed} onChange={handleConsent} />
         <label htmlFor="f-consent">
           {f.consent}{' '}
-          <Link to="/privacy-policy">{f.privacyLink}</Link>{' '}
+          <Link to={to('/privacy-policy')}>{f.privacyLink}</Link>{' '}
           {f.consentEnd}
         </label>
         <span className="field-error" role="alert">{errors.consent}</span>

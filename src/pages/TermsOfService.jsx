@@ -10,12 +10,12 @@ const Mail = () => <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
 // payment and portfolio use are chosen per client there, so these Terms
 // defer to the signed agreement and only give the fallback.
 export default function TermsOfService() {
-  const { t } = useLang()
+  const { t, to } = useLang()
 
   return (
     <main id="main">
       <div className="container legal-page">
-        <Link className="legal-back" to="/">
+        <Link className="legal-back" to={to('/')}>
           <ChevronLeft size={16} /> {t.thankYou.cta}
         </Link>
 
@@ -85,7 +85,7 @@ export default function TermsOfService() {
           <div>
             <h2>7. Your Personal Data</h2>
             <p>
-              How we handle the personal data you share through this website is explained in our <Link to="/privacy-policy">Privacy Policy</Link>, and the cookies we use in our <Link to="/cookie-policy">Cookie Policy</Link>.
+              How we handle the personal data you share through this website is explained in our <Link to={to('/privacy-policy')}>Privacy Policy</Link>, and the cookies we use in our <Link to={to('/cookie-policy')}>Cookie Policy</Link>.
             </p>
           </div>
 
@@ -179,7 +179,7 @@ export default function TermsOfService() {
             <h2>16. Data Protection</h2>
             <ul>
               <li><span className="legal-term">Your customers' data:</span> when the Client shares personal data of its own customers or contacts with us (for example CRM records or advertising audiences), the Client is the controller and we process that data only on the Client's instructions, as its processor, under the data processing terms of the agreement (GDPR Article 28 and, in the United States, the applicable state laws). The Client confirms it has a lawful basis to share it.</li>
-              <li><span className="legal-term">Your own contact details:</span> how we handle the details of the people we work with is explained in our <Link to="/privacy-policy">Privacy Policy</Link>.</li>
+              <li><span className="legal-term">Your own contact details:</span> how we handle the details of the people we work with is explained in our <Link to={to('/privacy-policy')}>Privacy Policy</Link>.</li>
               <li><span className="legal-term">Third-party platforms:</span> the platforms used in the work, such as advertising networks, operate under their own terms and policies.</li>
             </ul>
           </div>

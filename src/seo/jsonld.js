@@ -2,7 +2,7 @@
 // Everything here is derived from src/site.js + src/i18n.js so the structured
 // data can never drift from what the page actually says.
 
-import { site, canonicalFor } from '../site.js'
+import { site, urlFor } from '../site.js'
 import { translations } from '../i18n.js'
 import { SERVICE_PAGES } from '../services.js'
 
@@ -13,7 +13,7 @@ const postalAddress = (loc) => ({
   addressCountry: loc.addressCountry,
 })
 
-const organization = (t) => ({
+const organization = (t, lang) => ({
   '@type': ['Organization', 'ProfessionalService'],
   '@id': `${site.origin}/#organization`,
   name: site.name,
@@ -48,7 +48,7 @@ const organization = (t) => ({
       telephone: site.telephone,
       availableLanguage: ['English', 'Spanish'],
       areaServed: ['ES', 'US'],
-      url: canonicalFor('/contact'),
+      url: urlFor('/contact', lang),
     },
   ],
   hasOfferCatalog: {
@@ -58,8 +58,8 @@ const organization = (t) => ({
       '@type': 'Offer',
       itemOffered: {
         '@type': 'Service',
-        '@id': `${canonicalFor(SERVICE_PAGES[index].path)}#service`,
-        url: canonicalFor(SERVICE_PAGES[index].path),
+        '@id': `${urlFor(SERVICE_PAGES[index].path, lang)}#service`,
+        url: urlFor(SERVICE_PAGES[index].path, lang),
         name: service.title,
         description: service.subtitle,
         provider: { '@id': `${site.origin}/#organization` },
@@ -93,8 +93,8 @@ const website = (t) => ({
 
 const webPage = (path, { type = 'WebPage', name, description, lang }) => ({
   '@type': type,
-  '@id': `${canonicalFor(path)}#webpage`,
-  url: canonicalFor(path),
+  '@id': `${urlFor(path, lang)}#webpage`,
+  url: urlFor(path, lang),
   name,
   description,
   isPartOf: { '@id': `${site.origin}/#website` },
@@ -102,9 +102,9 @@ const webPage = (path, { type = 'WebPage', name, description, lang }) => ({
   inLanguage: lang,
 })
 
-const faqPage = (t) => ({
+const faqPage = (t, lang) => ({
   '@type': 'FAQPage',
-  '@id': `${site.origin}/#faq`,
+  '@id': `${urlFor('/', lang)}#faq`,
   mainEntity: t.faq.items.map((item) => ({
     '@type': 'Question',
     name: item.q,
@@ -132,7 +132,7 @@ export function buildJsonLd(path, meta, lang = 'en') {
   const t = translations[lang] || translations.en
   const servicePage = SERVICE_PAGES.find((page) => page.path === path)
   const graph = [
-    organization(t),
+    organization(t, lang),
     website(t),
     {
       ...webPage(path, {
@@ -142,10 +142,10 @@ export function buildJsonLd(path, meta, lang = 'en') {
         lang,
       }),
       // A service's page is about that service, not the organization.
-      ...(servicePage ? { about: { '@id': `${canonicalFor(path)}#service` } } : {}),
+      ...(servicePage ? { about: { '@id': `${urlFor(path, lang)}#service` } } : {}),
     },
   ]
-  if (path === '/') graph.push(faqPage(t))
+  if (path === '/') graph.push(faqPage(t, lang))
   return { '@context': 'https://schema.org', '@graph': graph }
 }
 

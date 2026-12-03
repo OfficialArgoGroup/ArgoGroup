@@ -7,7 +7,7 @@ import ScrollProgress from './components/ScrollProgress'
 import Footer from './components/Footer'
 import WhatsAppButton from './components/WhatsAppButton'
 import CookieBanner from './components/CookieBanner'
-import { useLang } from './context/LangContext'
+import { LangProvider, useLang } from './context/LangContext'
 import Home from './pages/Home'
 import About from './pages/About'
 import ContactPage from './pages/ContactPage'
@@ -19,11 +19,25 @@ import ServicePage from './pages/ServicePage'
 import { SERVICE_PAGES } from './services.js'
 import { getConsent } from './lib/consent'
 import { initPixel, trackPageView } from './lib/pixel'
+import { LANGS, localizedPath } from './site.js'
+
+// Every page of the site, by its Spanish path. Each one is also served in
+// English under /en/ (site.js, localizedPath).
+const PAGES = [
+  { path: '/', element: <Home /> },
+  { path: '/about', element: <About /> },
+  ...SERVICE_PAGES.map((page, index) => ({ path: page.path, element: <ServicePage index={index} /> })),
+  { path: '/contact', element: <ContactPage /> },
+  { path: '/thank-you', element: <ThankYou /> },
+  { path: '/privacy-policy', element: <PrivacyPolicy /> },
+  { path: '/cookie-policy', element: <CookiePolicy /> },
+  { path: '/terms-of-service', element: <TermsOfService /> },
+]
 
 export function AppLayout({ showBanner, setShowBanner }) {
   const location = useLocation()
-  const { lang } = useLang()
-  const isThankYou = location.pathname === '/thank-you'
+  const { lang, path } = useLang()
+  const isThankYou = path === '/thank-you'
 
   // One Meta PageView per route, with the route's own URL (src/lib/pixel.js).
   // Runs after the navigation, so the pixel reads the new address.
@@ -41,16 +55,9 @@ export function AppLayout({ showBanner, setShowBanner }) {
       <ScrollProgress />
       {!isThankYou && <Navbar />}
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        {SERVICE_PAGES.map((page, index) => (
-          <Route key={page.path} path={page.path} element={<ServicePage index={index} />} />
-        ))}
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/thank-you" element={<ThankYou />} />
-        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-        <Route path="/cookie-policy" element={<CookiePolicy />} />
-        <Route path="/terms-of-service" element={<TermsOfService />} />
+        {LANGS.flatMap((code) => PAGES.map((page) => (
+          <Route key={`${code}${page.path}`} path={localizedPath(page.path, code)} element={page.element} />
+        )))}
       </Routes>
       <Footer setShowBanner={setShowBanner} />
       <WhatsAppButton />
@@ -71,7 +78,9 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <AppLayout showBanner={showBanner} setShowBanner={setShowBanner} />
+      <LangProvider>
+        <AppLayout showBanner={showBanner} setShowBanner={setShowBanner} />
+      </LangProvider>
     </BrowserRouter>
   )
 }
