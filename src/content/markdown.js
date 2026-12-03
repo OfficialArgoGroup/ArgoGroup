@@ -133,8 +133,10 @@ function thankYouBody(t) {
   return [
     `## ${t.thankYou.headline}`,
     t.thankYou.sub,
+    `- WhatsApp: ${site.whatsapp}`,
+    `- Instagram: ${site.sameAs[1]}`,
+    `- LinkedIn: ${site.sameAs[0]}`,
     `- Back to home: ${canonicalFor('/')}`,
-    `- Email: ${site.email}`,
   ]
 }
 
