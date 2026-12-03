@@ -74,6 +74,11 @@ export default {
     const redirect = canonicalRedirect(url)
     if (redirect) return redirect
     const { pathname } = url
+    // The English home is /en/: a permanent redirect from /en (the assets'
+    // own trailing-slash redirect is a temporary 307).
+    if (pathname === '/en') {
+      return new Response(null, { status: 301, headers: { Location: `/en/${url.search}`, 'Strict-Transport-Security': HSTS } })
+    }
     const api = API[pathname]
     if (api) return api(request, contextFor(request, ctx))
 

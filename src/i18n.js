@@ -31,7 +31,7 @@ export const translations = {
             'A brand people recognize, and creative designed to perform: identity, ads, content, websites and landing pages.',
         },
         '/contact': {
-          title: 'Contact Group ARGO | Growth Digital Marketing & AI Technology',
+          title: 'Contact Group ARGO | Growth Digital Marketing & AI',
           description:
             'Talk to Group ARGO about growing your business: digital marketing, systems, custom software and brand. We reply within 24 hours.',
         },
@@ -397,12 +397,12 @@ export const translations = {
         'Un socio de crecimiento 360, no una agencia: marketing digital, sistemas, software a medida y marca, alrededor de tu negocio. Pide una primera llamada.',
       pages: {
         '/': {
-          title: 'Group ARGO | Marketing digital de crecimiento y tecnología de IA',
+          title: 'Group ARGO | Marketing digital y tecnología de IA',
           description:
             'Un socio de crecimiento 360, no una agencia: marketing digital, sistemas, software a medida y marca, alrededor de tu negocio. Pide una primera llamada.',
         },
         '/about': {
-          title: 'Sobre Group ARGO | Marketing digital de crecimiento y tecnología de IA',
+          title: 'Sobre Group ARGO | Marketing digital y tecnología de IA',
           description:
             'Group ARGO es un socio de crecimiento 360 en marketing digital y tecnología de IA. Trabajamos desde Barcelona y Miami con clientes de todo el mundo, en inglés y español.',
         },
@@ -422,7 +422,7 @@ export const translations = {
             'Una marca que se reconoce y creatividades pensadas para rendir: identidad, anuncios, contenido, webs y landings.',
         },
         '/contact': {
-          title: 'Contacta con Group ARGO | Marketing digital de crecimiento y tecnología de IA',
+          title: 'Contacta con Group ARGO | Marketing digital e IA',
           description:
             'Habla con Group ARGO sobre cómo hacer crecer tu negocio: marketing digital, sistemas, software a medida y marca. Respondemos en 24 horas.',
         },

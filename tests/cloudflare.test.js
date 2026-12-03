@@ -105,6 +105,14 @@ test('the bare domain and plain http go to https://www with a 301, path and quer
   assert.equal(preview.status, 200)
 })
 
+test('/en goes to the English home /en/ with a 301, query kept', async () => {
+  const env = assets()
+  const response = await worker.fetch(new Request(`${SITE}/en?utm_source=x`), env, ctx)
+  assert.equal(response.status, 301)
+  assert.equal(response.headers.get('Location'), '/en/?utm_source=x')
+  assert.deepEqual(env.seen, [], 'answered by the Worker, not the assets')
+})
+
 test('wrangler.jsonc: the Worker, its assets, nodejs_compat and process.env', () => {
   const config = JSON.parse(readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8').replace(/^\s*\/\/.*$/gm, ''))
   assert.equal(config.main, 'server/worker.js')

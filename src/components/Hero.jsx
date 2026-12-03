@@ -25,15 +25,16 @@ export default function Hero() {
           {t.hero.badge}
         </span>
 
-        {/* One-line wordmark, brandbook 04: GROUP, a gold hairline, ARGO. */}
-        <h1 className="hero-title">
+        {/* One-line wordmark, brandbook 04: GROUP, a gold hairline, ARGO. Not
+            the H1: the H1 is the line that says what ARGO does (SEO-002). */}
+        <div className="hero-title">
           <span className="hero-wm-group">Group</span>
           <span className="hero-wm-rule" aria-hidden="true" />{' '}
           <span className="hero-wm-argo">{t.hero.headline}</span>
-        </h1>
+        </div>
 
         <p className="hero-sub"><SplitWords text={t.hero.sub} /></p>
-        <p className="hero-sub2 hero-in" style={{ '--hero-delay': '560ms' }}>{t.hero.sub2}</p>
+        <h1 className="hero-sub2 hero-in" style={{ '--hero-delay': '560ms' }}>{t.hero.sub2}</h1>
 
         <div className="hero-ctas hero-in" style={{ '--hero-delay': '680ms' }}>
           <AnchorLink id="contact" className="btn btn-gold">
