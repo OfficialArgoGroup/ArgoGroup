@@ -8,7 +8,7 @@ import { ATTRIBUTION_PARAMS, attributionNow } from '../lib/landing.js'
 import { track } from '../lib/pixel'
 import { newEventId } from '../landing/shared/attribution.js'
 import { cleanPhone } from '../landing/shared/fields.js'
-import { fieldError, requiredFields } from '../lib/contactFields.js'
+import { fieldError, REQUIRED } from '../lib/contactFields.js'
 import { sendLead } from '../landing/shared/submit.js'
 
 const EMPTY = { name: '', email: '', phone: '', company: '', subject: '', message: '' }
@@ -21,11 +21,10 @@ const cookie = (name) => {
   return match ? decodeURIComponent(match[1]) : undefined
 }
 
-export default function ContactForm({ servicio = 'otro', quick = false }) {
+export default function ContactForm({ servicio = 'otro' }) {
   const navigate = useNavigate()
   const { t, lang } = useLang()
   const f = t.contactForm
-  const required = requiredFields(quick)
 
   const [values, setValues] = useState(EMPTY)
   const [agreed, setAgreed] = useState(false)
@@ -43,7 +42,7 @@ export default function ContactForm({ servicio = 'otro', quick = false }) {
 
   const errorFor = (name, value = values[name], consent = agreed) => {
     if (name === 'consent') return consent ? null : f.err_consent
-    return fieldError(name, value, { quick, messages: f })
+    return fieldError(name, value, f)
   }
 
   const handleChange = (event) => {
@@ -98,8 +97,8 @@ export default function ContactForm({ servicio = 'otro', quick = false }) {
       // The form does not ask which service; the CRM needs one. A service
       // page sends its own (src/services.js), elsewhere it is 'otro'. The
       // subject has no field of its own there, so it opens the message. Both
-      // may be empty on the ad landings: then there is no message at all
-      // (the CRM accepts `mensaje` missing).
+      // are optional: when they are empty there is no message at all (the
+      // CRM accepts `mensaje` missing).
       servicio,
       mensaje: [subject && `${f.subject}: ${subject}`, message].filter(Boolean).join('\n\n') || undefined,
       consentimiento: true,
@@ -148,12 +147,12 @@ export default function ContactForm({ servicio = 'otro', quick = false }) {
 
   return (
     <form className="form-grid" onSubmit={handleSubmit} noValidate>
-      <Field label={f.name} type="text" autoComplete="name" required={required.includes('name')} {...fieldProps('name')} />
-      <Field label={f.email} type="email" autoComplete="email" inputMode="email" required={required.includes('email')} {...fieldProps('email')} />
-      <Field label={f.phone} type="tel" autoComplete="tel" inputMode="tel" required={required.includes('phone')} {...fieldProps('phone')} />
-      <Field label={f.company} type="text" autoComplete="organization" required={required.includes('company')} {...fieldProps('company')} />
-      <Field label={f.subject} type="text" full required={required.includes('subject')} {...fieldProps('subject')} />
-      <Field label={f.message} textarea full required={required.includes('message')} {...fieldProps('message')} />
+      <Field label={f.name} type="text" autoComplete="name" required={REQUIRED.includes('name')} {...fieldProps('name')} />
+      <Field label={f.email} type="email" autoComplete="email" inputMode="email" required={REQUIRED.includes('email')} {...fieldProps('email')} />
+      <Field label={f.phone} type="tel" autoComplete="tel" inputMode="tel" required={REQUIRED.includes('phone')} {...fieldProps('phone')} />
+      <Field label={f.company} type="text" autoComplete="organization" required={REQUIRED.includes('company')} {...fieldProps('company')} />
+      <Field label={f.subject} type="text" full required={REQUIRED.includes('subject')} {...fieldProps('subject')} />
+      <Field label={f.message} textarea full required={REQUIRED.includes('message')} {...fieldProps('message')} />
 
       {/* Invisible to people and assistive tech; bots fill it in. */}
       <div className="form-trap" aria-hidden="true">
