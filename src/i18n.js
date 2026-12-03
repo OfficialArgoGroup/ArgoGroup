@@ -375,7 +375,7 @@ export const translations = {
     },
     thankYou: {
       headline: "You're all set.",
-      sub:      'We\'ll reply within 24 hours to set up a 30–45 minute discovery call. It\'s not a sales call. After it come a short briefing, a proposal within 48 hours of receiving it, and a review call. For the call, have in mind your type of business, any ads you run, your website, the problem to solve and the manual work taking up your time.',
+      sub:      "We'll get back to you within 24 hours. In the meantime, say hi:",
       cta:      'Back to home',
     },
     footer: {
@@ -757,7 +757,7 @@ export const translations = {
     },
     thankYou: {
       headline: 'Todo listo.',
-      sub:      'Te responderemos en menos de 24 horas para fijar una primera llamada de 30–45 minutos, que no es de venta. Después vienen un briefing corto, la propuesta como máximo 48 horas después de recibirlo y una llamada para revisarla. Para la llamada, ten a mano tu tipo de negocio, tu publicidad, tu web, el problema que quieres resolver y las tareas manuales que te quitan tiempo.',
+      sub:      'Te escribimos en menos de 24 horas. Mientras, pásate por aquí:',
       cta:      'Volver al inicio',
     },
     footer: {
