@@ -188,7 +188,7 @@ export const translations = {
               heading: 'Process automation',
               headline: 'Less manual work, fewer things falling through the cracks',
               items: [
-                'Automated workflows connecting the tools you already use (n8n, Make, HubSpot)',
+                'Automated workflows connecting the tools you already use',
                 'Leads captured, assigned and followed up without copying data by hand',
                 'Reports and alerts that build themselves',
               ],
@@ -572,7 +572,7 @@ export const translations = {
               heading: 'Automatización de procesos',
               headline: 'Menos trabajo manual y nada que se quede por el camino',
               items: [
-                'Flujos automáticos que conectan las herramientas que ya usas (n8n, Make, HubSpot)',
+                'Flujos automáticos que conectan las herramientas que ya usas',
                 'Contactos captados, asignados y con seguimiento, sin copiar datos a mano',
                 'Informes y avisos que se generan solos',
               ],

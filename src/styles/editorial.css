@@ -331,7 +331,17 @@ body {
 }
 .feature-card ul { margin-top: 0.9rem; gap: 0.5rem; }
 .feature-card li { font-size: 0.95rem; line-height: 1.55; }
-.feature-card li svg { width: 13px; height: 13px; top: 0.4em; }
+/* Raya dorada en lugar del tick, como la que abre la entradilla de las
+   páginas de servicio. Va arriba a la izquierda, en la primera línea. */
+.feature-card li svg { display: none; }
+.feature-card li::before {
+  content: "—";
+  content: "—" / ""; /* decorativa: los lectores de pantalla no la leen */
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--gold);
+}
 
 /* ---------- Cómo trabajamos ---------- */
 .method-list { gap: clamp(1.25rem, 3vw, 2.25rem); }
