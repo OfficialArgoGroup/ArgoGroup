@@ -90,7 +90,7 @@ test('every trust anchor page carries 500+ characters of its own content', () =>
 // The prerendered pages are in Spanish, the site's default (LangContext.jsx).
 test('the about page states who, what and where in the raw HTML', () => {
   const text = visibleText(htmlFor('/about'))
-  for (const fragment of ['Barcelona', 'Miami', 'marketing digital', 'Inglés y español']) {
+  for (const fragment of ['Barcelona', 'Miami', 'marketing digital', 'en español y en inglés']) {
     assert.ok(text.includes(fragment), `/about must mention ${fragment}`)
   }
   assert.match(htmlFor('/about'), /"@type": "AboutPage"/, '/about must be typed as AboutPage in JSON-LD')

@@ -93,6 +93,12 @@ export const translations = {
           desc: 'We don\'t work with fixed packages. First we understand your business, then we shape the scope, the tools and the pace around what you need, whether that\'s all your marketing or a specific project.',
         },
       ],
+      // The team beside the intro. Each entry adds a photo with its caption;
+      // the layout makes room for a second one without other changes.
+      // `photo` is the file name in public/team, without size or extension.
+      team: [
+        { name: 'Arnau Rodríguez', role: 'Founder', photo: 'arnau-rodriguez', alt: 'Portrait of Arnau Rodríguez, founder of Group ARGO' },
+      ],
       factsTitle: 'At a glance',
       facts: [
         { label: 'Founders',       value: 'Hugo and Arnau' },
@@ -483,6 +489,9 @@ export const translations = {
           title: 'Servicio personalizado',
           desc: 'No trabajamos con paquetes cerrados. Primero entendemos tu negocio y después adaptamos el alcance, las herramientas y el ritmo a lo que necesitas, ya sea todo tu marketing o un proyecto concreto.',
         },
+      ],
+      team: [
+        { name: 'Arnau Rodríguez', role: 'Founder', photo: 'arnau-rodriguez', alt: 'Retrato de Arnau Rodríguez, fundador de Group ARGO' },
       ],
       factsTitle: 'De un vistazo',
       facts: [

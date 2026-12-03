@@ -14,10 +14,31 @@ export default function About() {
           <p className="section-sub">{a.sub}</p>
         </Reveal>
 
-        <div className="about-intro">
-          {a.intro.map((paragraph, index) => (
-            <Reveal as="p" delay={index * 90} key={paragraph}>{paragraph}</Reveal>
-          ))}
+        {/* The intro and, beside it, the team: one figure per person in
+            a.team, so a second photo only needs a second entry. */}
+        <div className="about-lead">
+          <div className="about-intro">
+            {a.intro.map((paragraph, index) => (
+              <Reveal as="p" delay={index * 90} key={paragraph}>{paragraph}</Reveal>
+            ))}
+          </div>
+
+          <div className="team">
+            {a.team.map((person, index) => (
+              <Reveal as="figure" className="team-member" delay={150 + index * 110} key={person.name}>
+                <img
+                  src={`/team/${person.photo}-960.webp`}
+                  srcSet={`/team/${person.photo}-480.webp 480w, /team/${person.photo}-960.webp 960w`}
+                  sizes="(max-width: 860px) 40vh, 17rem"
+                  width="960"
+                  height="1200"
+                  alt={person.alt}
+                  decoding="async"
+                />
+                <figcaption>{person.name} — {person.role}</figcaption>
+              </Reveal>
+            ))}
+          </div>
         </div>
 
         {/* Same card treatment as the Why ARGO grid. */}
@@ -29,18 +50,6 @@ export default function About() {
             </Reveal>
           ))}
         </div>
-
-        <Reveal className="facts">
-          <h2>{a.factsTitle}</h2>
-          <dl>
-            {a.facts.map((fact) => (
-              <div key={fact.label}>
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
 
         <Reveal className="about-cta">
           <h2>{a.ctaTitle}</h2>
