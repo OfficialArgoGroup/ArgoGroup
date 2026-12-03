@@ -21,7 +21,7 @@ export const translations = {
             'One growth plan across every channel: strategy, ads, SEO, content, social and email, measured on what each new customer costs.',
         },
         '/ai-technology': {
-          title: 'AI Systems and Custom Software | Group ARGO',
+          title: 'Technology & AI | Group ARGO',
           description:
             'Your way of working, turned into systems: internal platforms, CRM, automations and custom apps. AI is one of the tools, not the product.',
         },
@@ -71,9 +71,9 @@ export const translations = {
       title: 'About Group ARGO',
       sub: 'A 360 growth partner: digital marketing, systems, custom software and brand, built around transparency, speed and direct access.',
       intro: [
-        'Group ARGO is a growth partner for digital marketing and AI technology. We work with companies that want their digital marketing run as one piece, not spread across suppliers. We take on the CMO role and keep strategy, paid media, SEO, content, email, brand, systems and custom software inside a single team, so strategy, execution and measurement never sit in separate silos. We work around each client\'s methodology, and where there isn\'t one yet, we build it with them.',
-        'We work from the Barcelona and Miami time zones and serve clients online, worldwide, in English and Spanish, without the handoffs and delays that distance usually introduces.',
-        'Hugo and Arnau lead ARGO equally. Arnau focuses on AI, systems and applications. Hugo on marketing, performance and brand. You talk to the people doing the work, with no account managers passing messages along.',
+        'Group ARGO is a growth partner in digital marketing and AI technology. We can take on the CMO role and run all your digital marketing from one team: strategy, advertising, SEO, content, brand, systems and custom software. We also take on specific projects, shaped around what you need, without you having to outsource all your marketing. We always start from your methodology, and if you don\'t have one yet, we build it with you.',
+        'We work on Barcelona and Miami hours and serve clients worldwide online, in English and Spanish.',
+        'Hugo and Arnau lead ARGO together. You talk directly to the people doing the work, with no middlemen.',
       ],
       sections: [
         {
@@ -82,15 +82,15 @@ export const translations = {
         },
         {
           title: 'How we work',
-          desc: 'Diagnosis first: we never propose anything before we understand your business. We measure on what each new customer costs, not on clicks or leads. You see what your budget is doing and why, campaigns are reviewed daily, and decisions are explained as they are made.',
+          desc: 'Every action is decided and discussed with you before we take it, whether it\'s a campaign, a system or a brand piece. You see what we\'re working on, why, and what results it brings, and we explain every decision as it\'s made.',
         },
         {
-          title: 'How we communicate',
-          desc: 'Direct access to the team from 9:00 to 18:00 (Barcelona and Miami), over WhatsApp, email, or Slack. Questions get answered the same day, new inquiries receive a reply within 24 hours, and we write to you when we spot something.',
+          title: 'Direct communication',
+          desc: 'You talk to the people doing the work, via WhatsApp, email or Slack. We answer the same day and, if we spot something, we reach out without waiting for you to ask.',
         },
         {
-          title: 'What we build on',
-          desc: 'We keep the tools that work and connect them: HubSpot and Pipedrive for CRM, n8n and Make for automation. Where the right tool doesn\'t exist, we build it from scratch. AI is one of those tools, not the product: we use it where it makes the work faster or better.',
+          title: 'Personalised service',
+          desc: 'We don\'t work with fixed packages. First we understand your business, then we shape the scope, the tools and the pace around what you need, whether that\'s all your marketing or a specific project.',
         },
       ],
       factsTitle: 'At a glance',
@@ -98,7 +98,6 @@ export const translations = {
         { label: 'Founders',       value: 'Hugo and Arnau' },
         { label: 'Clients',       value: 'Served online, worldwide' },
         { label: 'Languages',     value: 'English and Spanish' },
-        { label: 'Hours',         value: 'Monday to Friday, 09:00–18:00 (Barcelona and Miami)' },
         { label: 'Response time', value: 'Within 24 hours' },
       ],
       ctaTitle: 'Want to talk?',
@@ -173,7 +172,7 @@ export const translations = {
           ],
         },
         {
-          title: 'AI systems and custom software',
+          title: 'Technology & AI',
           summary: 'Your methodology, built into software',
           subtitle: 'We turn the way your business already works into systems: internal platforms, CRM, automations and custom apps. AI is one of the tools, not the product.',
           // «How we operate» on this service's page. Without it (digital
@@ -412,7 +411,7 @@ export const translations = {
             'Un solo plan de crecimiento en todos los canales: estrategia, anuncios, SEO, contenido, redes y email, medido por lo que cuesta cada cliente nuevo.',
         },
         '/ai-technology': {
-          title: 'Sistemas de IA y software a medida | Group ARGO',
+          title: 'Tecnología e IA | Group ARGO',
           description:
             'Tu forma de trabajar, convertida en sistemas: plataformas internas, CRM, automatizaciones y apps a medida. La IA es una herramienta, no el producto.',
         },
@@ -462,9 +461,9 @@ export const translations = {
       title: 'Sobre Group ARGO',
       sub: 'Un socio de crecimiento 360: marketing digital, sistemas, software a medida y marca, construido sobre transparencia, rapidez y acceso directo.',
       intro: [
-        'Group ARGO es un socio de crecimiento en marketing digital y tecnología de IA. Trabajamos con empresas que quieren llevar su marketing digital como una sola cosa, no repartido entre proveedores. Asumimos el rol de CMO y mantenemos estrategia, publicidad, SEO, contenido, email, marca, sistemas y software a medida dentro de un mismo equipo, para que estrategia, ejecución y medición nunca queden en compartimentos separados. Trabajamos alrededor de la metodología de cada cliente, y si aún no la tiene, la construimos con él.',
-        'Trabajamos en los horarios de Barcelona y Miami y atendemos online a clientes de todo el mundo, en inglés y español, sin los traspasos y las demoras que suele traer la distancia.',
-        'Hugo y Arnau lideran ARGO por igual. Arnau se centra en IA, sistemas y aplicaciones. Hugo, en marketing, performance y marca. Hablas con las personas que hacen el trabajo, sin account managers que trasladen mensajes.',
+        'Group ARGO es un socio de crecimiento en marketing digital y tecnología de IA. Podemos asumir el rol de CMO y llevar todo tu marketing digital desde un mismo equipo: estrategia, publicidad, SEO, contenido, marca, sistemas y software a medida. También trabajamos en proyectos concretos, adaptados a lo que necesitas, sin que tengas que externalizar todo tu marketing. Siempre partimos de tu metodología, y si aún no la tienes, la construimos contigo.',
+        'Estamos en horario de Barcelona y Miami y trabajamos online con clientes de todo el mundo, en español y en inglés.',
+        'Hugo y Arnau lideran ARGO juntos. Hablas directamente con quienes hacen el trabajo, sin intermediarios.',
       ],
       sections: [
         {
@@ -473,15 +472,15 @@ export const translations = {
         },
         {
           title: 'Cómo trabajamos',
-          desc: 'Primero el diagnóstico: nunca proponemos nada sin entender antes tu negocio. Medimos lo que cuesta cada cliente nuevo, no los clics ni los contactos. Ves qué hace tu presupuesto y por qué, revisamos las campañas a diario y explicamos las decisiones según se toman.',
+          desc: 'Cada acción se decide y se discute contigo antes de hacerla, sea una campaña, un sistema o una pieza de marca. Ves en qué estamos trabajando, por qué y qué resultados da, y te explicamos cada decisión según se toma.',
         },
         {
-          title: 'Cómo nos comunicamos',
-          desc: 'Acceso directo al equipo de 9:00 a 18:00 (Barcelona y Miami), por WhatsApp, email o Slack. Las preguntas se responden el mismo día, las consultas nuevas reciben respuesta en menos de 24 horas y te escribimos cuando detectamos algo.',
+          title: 'Comunicación directa',
+          desc: 'Hablas con quienes hacen el trabajo, por WhatsApp, email o Slack. Respondemos el mismo día y, si detectamos algo, te escribimos sin esperar a que preguntes.',
         },
         {
-          title: 'Sobre qué construimos',
-          desc: 'Nos quedamos con las herramientas que funcionan y las conectamos: HubSpot y Pipedrive para CRM, n8n y Make para automatización. Donde la adecuada no existe, la construimos desde cero. La IA es una de esas herramientas, no el producto: la usamos donde hace el trabajo más rápido o mejor.',
+          title: 'Servicio personalizado',
+          desc: 'No trabajamos con paquetes cerrados. Primero entendemos tu negocio y después adaptamos el alcance, las herramientas y el ritmo a lo que necesitas, ya sea todo tu marketing o un proyecto concreto.',
         },
       ],
       factsTitle: 'De un vistazo',
@@ -489,7 +488,6 @@ export const translations = {
         { label: 'Fundadores',            value: 'Hugo y Arnau' },
         { label: 'Clientes',            value: 'Online, en todo el mundo' },
         { label: 'Idiomas',             value: 'Inglés y español' },
-        { label: 'Horario',             value: 'Lunes a viernes, 09:00–18:00 (Barcelona y Miami)' },
         { label: 'Tiempo de respuesta', value: 'Menos de 24 horas' },
       ],
       ctaTitle: '¿Hablamos?',
@@ -559,7 +557,7 @@ export const translations = {
           ],
         },
         {
-          title: 'Sistemas de IA y software a medida',
+          title: 'Tecnología e IA',
           summary: 'Tu metodología, convertida en software',
           subtitle: 'Convertimos la forma en que ya trabaja tu negocio en sistemas: plataformas internas, CRM, automatizaciones y apps a medida. La IA es una de las herramientas, no el producto.',
           method: [
