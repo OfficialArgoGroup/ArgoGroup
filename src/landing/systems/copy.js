@@ -151,7 +151,6 @@ export const form = {
     phName: 'Your name',
     phEmail: 'you@company.com',
     phWebsite: 'Acme Group or acme.com',
-    phWhatsapp: '+34 600 000 000',
     placeholder: 'e.g. 40 people, orders by email, stock in a spreadsheet, invoices in the accounting tool, nobody sees the whole picture.',
     help: {
       email: "Where we'll contact you.",
@@ -160,6 +159,13 @@ export const form = {
     errName: 'Please add your name.',
     errEmail: "That email doesn't look right.",
     errWhatsapp: 'Please add your WhatsApp number.',
+    // The country code selector beside WhatsApp; {country} is "Spain (+34)".
+    errWhatsappShort: 'This number is too short for {country}.',
+    errWhatsappLong: 'This number is too long for {country}.',
+    errWhatsappInvalid: "That number doesn't look right.",
+    whatsappCountry: 'Country code',
+    whatsappSearch: 'Search country or code',
+    whatsappNone: 'No country matches.',
     errConsent: 'Please accept the Privacy Policy to continue.',
     // Optional box under the consent, only shown while cookies are not accepted.
     metaConsent: 'Optional: accept Meta cookies so we can see which ad brought you here. You can change this any time under Cookies.',

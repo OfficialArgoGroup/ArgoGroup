@@ -44,9 +44,3 @@ export function companyOrWebsite(raw) {
   const company = raw.trim().slice(0, MAX_COMPANY)
   return { website: null, company: company || null }
 }
-
-/** Keeps digits and a leading +, so the CRM gets "+31612345678". */
-export function cleanPhone(raw) {
-  const value = raw.trim()
-  return value ? value.replace(/(?!^\+)[^\d]/g, '') : ''
-}
