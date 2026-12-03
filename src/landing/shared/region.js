@@ -10,9 +10,10 @@
 // the visitor gets the opt-in rule.
 
 import { CONSENT_KEY, getConsent } from '../../lib/consent.js'
+import { visitorCountry } from '../../lib/geoCountry.js'
 
-export const GEO_ENDPOINT = '/api/geo'
-const GEO_TIMEOUT_MS = 2500
+export { GEO_ENDPOINT } from '../../lib/geoCountry.js'
+
 const EVENT = 'argo:region'
 
 // EU member states, then the other EEA states (Iceland, Liechtenstein,
@@ -54,29 +55,9 @@ export function metaAllowed() {
   return region === 'opt-out' && choice !== 'rejected'
 }
 
-// Testing outside production: ?geo=US (or any code) on localhost or a Deploy
-// Preview stands in for the visitor's country. Ignored on groupargous.com.
-function testCountry() {
-  if (/(^|\.)groupargous\.com$/.test(window.location.hostname)) return null
-  return new URLSearchParams(window.location.search).get('geo')
-}
-
 async function lookUp() {
-  const forced = testCountry()
-  if (forced) return ruleFor(forced)
-  const controller = new AbortController()
-  const timer = window.setTimeout(() => controller.abort(), GEO_TIMEOUT_MS)
-  try {
-    const response = await fetch(GEO_ENDPOINT, { cache: 'no-store', signal: controller.signal })
-    if (!response.ok) return 'opt-in'
-    const { country } = await response.json()
-    return ruleFor(country)
-  } catch {
-    // No answer (vite dev has no /api/geo, or the network failed): be safe.
-    return 'opt-in'
-  } finally {
-    window.clearTimeout(timer)
-  }
+  // null (no answer, or vite dev without /api/geo) is unrecognised: opt-in.
+  return ruleFor(await visitorCountry())
 }
 
 /** Asks /api/geo once per page; resolves with the rule. */

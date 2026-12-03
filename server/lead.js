@@ -59,21 +59,16 @@ function customData(lead, variant) {
   return variant ? { content_category: category, variant } : { content_category: category }
 }
 
-// The ad landings, where a Spanish mobile or landline typed without a prefix
-// ("612 345 678") is sent to Meta as +34: 9 digits starting with 6, 7, 8 or 9.
-const SPAIN_PREFIX_PAGES = /^\/(digital-marketing|ai-technology|growth|systems)(\/|$)/
-
 /**
- * The phone as Meta matches it: digits only, with the country code. Only what
- * goes to Meta; the CRM keeps the number as the visitor typed it.
+ * The phone as Meta matches it: digits only, with the country code. Every
+ * form sends `telefono` in E.164 ("+34612345678"), with the country the
+ * visitor chose beside the number (src/lib/phone.js), so this only drops the
+ * "+". Anything else is not a number we can vouch for and is left out.
  */
-export function metaPhone(telefono, pathname) {
+export function metaPhone(telefono) {
   if (typeof telefono !== 'string') return ''
-  const raw = telefono.trim()
-  const digits = raw.replace(/\D/g, '')
-  const hasPrefix = raw.startsWith('+') || raw.startsWith('00')
-  if (!hasPrefix && /^[6-9]\d{8}$/.test(digits) && SPAIN_PREFIX_PAGES.test(pathname)) return `34${digits}`
-  return digits
+  const value = telefono.trim()
+  return /^\+[1-9]\d{6,14}$/.test(value) ? value.slice(1) : ''
 }
 
 /** Meta's normalisation: trimmed, lowercase; phones as digits with country code. */
@@ -91,7 +86,7 @@ export function metaLead(lead, request, context) {
   if (host(lead.pagina) !== host(request.url)) return null
 
   const email = lower(lead.email)
-  const phone = metaPhone(lead.telefono, new URL(lead.pagina).pathname)
+  const phone = metaPhone(lead.telefono)
   const names = lower(lead.nombre).split(/\s+/).filter(Boolean)
   const country = lower(context?.geo?.country?.code)
   const variant = typeof lead.variante === 'string' && /^[a-z0-9]{1,4}$/.test(lead.variante) ? lead.variante : undefined
@@ -104,7 +99,7 @@ export function metaLead(lead, request, context) {
     event_source_url: lead.pagina,
     user_data: {
       em: hashed(email.includes('@') ? email : ''),
-      ph: hashed(phone.length >= 8 ? phone : ''),
+      ph: hashed(phone),
       fn: hashed(names[0]),
       ln: hashed(names.length > 1 ? names[names.length - 1] : ''),
       country: hashed(/^[a-z]{2}$/.test(country) ? country : ''),

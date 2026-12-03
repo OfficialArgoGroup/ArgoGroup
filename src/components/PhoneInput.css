@@ -1,0 +1,168 @@
+/* The phone field with a country code (PhoneInput.jsx). Layout here; colours
+   from each form: the main site's contact form (.form-field, dark or cream
+   theme) and the landings' lead form (.lead-form). */
+
+.form-field .phone {
+  --phone-bg: var(--bg);
+  --phone-menu: var(--surface);
+  --phone-line: var(--border);
+  --phone-text: var(--text);
+  --phone-muted: var(--text-muted);
+  --phone-hover: var(--gold-15);
+  --phone-accent: var(--gold);
+}
+
+.lead-form .phone {
+  --phone-bg: var(--argo-cream-light);
+  --phone-menu: var(--argo-cream-light);
+  --phone-line: var(--field-line);
+  --phone-text: var(--ink);
+  --phone-muted: var(--ink-muted);
+  --phone-hover: rgba(196, 169, 85, 0.18);
+  --phone-accent: var(--argo-gold);
+}
+
+.phone {
+  position: relative;
+  /* Clear of the fixed header when the list scrolls the field up. */
+  scroll-margin-top: 96px;
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.phone > input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.phone .phone-country {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  min-width: 0;
+  min-height: 44px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The main site's inputs are styled by `.form-field input`: the button copies them. */
+.form-field .phone-country {
+  background: var(--phone-bg);
+  border: 1px solid var(--phone-line);
+  border-radius: var(--radius);
+  color: var(--phone-text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: normal;
+  padding: 0 0.75rem;
+  min-height: 48px;
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.form-field .phone-country:focus-visible,
+.form-field .phone[data-open] .phone-country {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-15);
+}
+
+.phone-flag {
+  font-size: 1.15em;
+  line-height: 1;
+  /* Emoji fonts first, so the flag shows wherever the system has one. */
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+}
+
+.phone-chevron {
+  opacity: 0.6;
+  transition: transform 150ms;
+}
+.phone[data-open] .phone-chevron { transform: rotate(180deg); }
+
+.phone-menu {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: min(340px, 55vh);
+  background: var(--phone-menu);
+  color: var(--phone-text);
+  border: 1px solid var(--phone-line);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+/* 16px: iOS zooms into any field with smaller text. */
+.phone-menu .phone-search {
+  flex: none;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--phone-line);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  box-shadow: none;
+  outline: none;
+}
+.phone-menu .phone-search:focus { box-shadow: none; outline: none; border-color: var(--phone-line); }
+
+.phone-list {
+  /* The options' offsetTop counts from here (PhoneInput.jsx scrolls the list). */
+  position: relative;
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.phone-list [role='option'] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.phone-list [role='option'][data-active='true'] { background: var(--phone-hover); }
+.phone-list [role='option'][aria-selected='true'] { font-weight: 600; }
+
+.phone-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.phone-code {
+  flex: none;
+  color: var(--phone-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.phone-none {
+  padding: 12px;
+  color: var(--phone-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 480px) {
+  .phone-country { padding-left: 10px; padding-right: 10px; gap: 4px; }
+  .phone-menu { max-height: min(320px, 50vh); }
+}

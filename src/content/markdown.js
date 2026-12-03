@@ -82,7 +82,7 @@ function serviceBody(index) {
     blocks.push(t.homeContact.sub)
     const f = t.contactForm
     // The same form as everywhere else (src/lib/contactFields.js).
-    const fields = ` — fields: ${f.name} (required), ${f.email} (required), ${f.phone} (required, at least 9 digits), ${f.company} (required), ${f.subject}, ${f.message}`
+    const fields = ` — fields: ${f.name} (required), ${f.email} (required), ${f.phone} (required, with its country code), ${f.company} (required), ${f.subject}, ${f.message}`
     blocks.push([
       `- Contact form: ${canonicalFor(SERVICE_PAGES[index].path)} (on this page${fields}) or ${canonicalFor('/contact')}`,
       `- Email: ${site.email}`,
@@ -123,7 +123,7 @@ function contactBody(t) {
     [
       `- ${f.name} (required)`,
       `- ${f.email} (required)`,
-      `- ${f.phone} (required, at least 9 digits)`,
+      `- ${f.phone} (required, with its country code)`,
       `- ${f.company} (required)`,
       `- ${f.subject}`,
       `- ${f.message}`,
@@ -274,7 +274,7 @@ export function agentInstructions(lang = 'en') {
     '',
     '## How to make contact',
     '',
-    `- Contact form: ${canonicalFor('/contact')} — fields: ${f.name} (required), ${f.email} (required), ${f.phone} (required, at least 9 digits), ${f.company} (required), ${f.subject}, ${f.message}, and a checkbox confirming the privacy policy has been read.`,
+    `- Contact form: ${canonicalFor('/contact')} — fields: ${f.name} (required), ${f.email} (required), ${f.phone} (required, with its country code), ${f.company} (required), ${f.subject}, ${f.message}, and a checkbox confirming the privacy policy has been read.`,
     `- Email: ${site.email}`,
     `- WhatsApp: ${site.whatsapp} (${site.telephoneDisplay})`,
     ...site.sameAs.map((url) => `- ${url.includes('linkedin') ? 'LinkedIn' : 'Instagram'}: ${url}`),

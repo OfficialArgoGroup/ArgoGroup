@@ -11,7 +11,7 @@ import vm from 'node:vm'
 
 import { createSiteServer } from '../scripts/serve.mjs'
 import { about, finalCta, form, hero, method, VARIANT_KEYS, work } from '../src/landing/growth/copy.js'
-import { cleanPhone, companyOrWebsite, emailType, normaliseWebsite } from '../src/landing/shared/fields.js'
+import { companyOrWebsite, emailType, normaliseWebsite } from '../src/landing/shared/fields.js'
 import { CAPI_ENDPOINT, PIXEL_ID } from '../src/landing/shared/tracking.js'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -121,12 +121,6 @@ test('only name, email, WhatsApp and the consent are required on the form', () =
   assert.ok(!('detail' in form.errors), 'no minimum length for the open answer')
   const source = read('src', 'landing', 'growth', 'LeadForm.jsx')
   assert.match(source, /const REQUIRED = \['name', 'email', 'whatsapp', 'consent'\]/, 'the progress bar counts only those')
-})
-
-test('a WhatsApp number keeps only digits and its leading +', () => {
-  assert.equal(cleanPhone('+31 6 1234 5678'), '+31612345678')
-  assert.equal(cleanPhone('(47) 912-34-567'), '4791234567')
-  assert.equal(cleanPhone(''), '')
 })
 
 test('email type separates free mailboxes from work domains', () => {
