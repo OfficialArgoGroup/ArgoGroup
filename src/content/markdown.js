@@ -177,7 +177,7 @@ export function llmsTxt(lang = 'en') {
     '',
     `> ${t.meta.description}`,
     '',
-    `${site.name} is a 360 growth partner (Growth Digital Marketing & AI Technology), working from Barcelona and Miami with clients worldwide, in English and Spanish. Services: digital marketing across every channel (strategy and planning, paid media, SEO, content, social media, email, conversion and tracking), AI systems and custom software (process automation, CRM and data, internal platforms and custom apps), and creative and brand (brand foundations, ad creative and content, websites and landing pages). It works around each client's methodology, and builds one with them where none exists. AI is one of the tools it uses, not the product it sells. Results are measured on what each new customer costs, not on clicks or leads.`,
+    `${site.name} is a 360 growth partner (Growth Digital Marketing & AI Technology), working from Barcelona and Miami with clients worldwide, in English and Spanish. Services: digital marketing across every channel (strategy and planning, paid media, SEO, content, social media, email, conversion and tracking), technology & AI (process automation, CRM and data, internal platforms and custom apps), and creative and brand (brand foundations, ad creative and content, websites and landing pages). It works around each client's methodology, and builds one with them where none exists. AI is one of the tools it uses, not the product it sells. Results are measured on what each new customer costs, not on clicks or leads.`,
     '',
     // llmstxt.org allows free-form markdown between the blockquote and the first
     // `##` section, but no headings there — so this guidance is bold-labelled

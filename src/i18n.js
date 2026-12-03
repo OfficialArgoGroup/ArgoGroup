@@ -21,7 +21,7 @@ export const translations = {
             'One growth plan across every channel: strategy, ads, SEO, content, social and email, measured on what each new customer costs.',
         },
         '/ai-technology': {
-          title: 'AI Systems and Custom Software | Group ARGO',
+          title: 'Technology & AI | Group ARGO',
           description:
             'Your way of working, turned into systems: internal platforms, CRM, automations and custom apps. AI is one of the tools, not the product.',
         },
@@ -172,7 +172,7 @@ export const translations = {
           ],
         },
         {
-          title: 'AI systems and custom software',
+          title: 'Technology & AI',
           summary: 'Your methodology, built into software',
           subtitle: 'We turn the way your business already works into systems: internal platforms, CRM, automations and custom apps. AI is one of the tools, not the product.',
           // «How we operate» on this service's page. Without it (digital
@@ -411,7 +411,7 @@ export const translations = {
             'Un solo plan de crecimiento en todos los canales: estrategia, anuncios, SEO, contenido, redes y email, medido por lo que cuesta cada cliente nuevo.',
         },
         '/ai-technology': {
-          title: 'Sistemas de IA y software a medida | Group ARGO',
+          title: 'Tecnología e IA | Group ARGO',
           description:
             'Tu forma de trabajar, convertida en sistemas: plataformas internas, CRM, automatizaciones y apps a medida. La IA es una herramienta, no el producto.',
         },
@@ -557,7 +557,7 @@ export const translations = {
           ],
         },
         {
-          title: 'Sistemas de IA y software a medida',
+          title: 'Tecnología e IA',
           summary: 'Tu metodología, convertida en software',
           subtitle: 'Convertimos la forma en que ya trabaja tu negocio en sistemas: plataformas internas, CRM, automatizaciones y apps a medida. La IA es una de las herramientas, no el producto.',
           method: [
