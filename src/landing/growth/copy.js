@@ -155,9 +155,15 @@ export const form = {
     phName: 'Your name',
     phEmail: 'you@company.com',
     phWebsite: 'Acme Clinic or acme.com',
-    phWhatsapp: '+31 6 1234 5678',
     errName: 'Please add your name.',
     errWhatsapp: 'Please add your WhatsApp number.',
+    // The country code selector beside WhatsApp; {country} is "Spain (+34)".
+    errWhatsappShort: 'This number is too short for {country}.',
+    errWhatsappLong: 'This number is too long for {country}.',
+    errWhatsappInvalid: "That number doesn't look right.",
+    whatsappCountry: 'Country code',
+    whatsappSearch: 'Search country or code',
+    whatsappNone: 'No country matches.',
     errConsent: 'Please accept the Privacy Policy to continue.',
     // Optional box under the consent, only shown while cookies are not accepted.
     metaConsent: 'Optional: accept Meta cookies so we can see which ad brought you here. You can change this any time under Cookies.',

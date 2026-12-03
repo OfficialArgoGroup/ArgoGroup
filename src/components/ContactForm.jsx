@@ -7,8 +7,10 @@ import { contentNameFor } from '../lib/contentName.js'
 import { ATTRIBUTION_PARAMS, attributionNow } from '../lib/landing.js'
 import { track } from '../lib/pixel'
 import { newEventId } from '../landing/shared/attribution.js'
-import { cleanPhone } from '../landing/shared/fields.js'
 import { fieldError, REQUIRED } from '../lib/contactFields.js'
+import { toE164 } from '../lib/phone.js'
+import { usePhoneCountry } from '../lib/usePhoneCountry.js'
+import PhoneInput from './PhoneInput'
 import { sendLead } from '../landing/shared/submit.js'
 
 const EMPTY = { name: '', email: '', phone: '', company: '', subject: '', message: '' }
@@ -27,6 +29,7 @@ export default function ContactForm({ servicio = 'otro' }) {
   const f = t.contactForm
 
   const [values, setValues] = useState(EMPTY)
+  const [country, setCountry, keepCountry] = usePhoneCountry()
   const [agreed, setAgreed] = useState(false)
   const [trap, setTrap] = useState('')
   const [errors, setErrors] = useState({})
@@ -40,9 +43,9 @@ export default function ContactForm({ servicio = 'otro' }) {
     opened.current = { at: Date.now(), id: newEventId() }
   }, [])
 
-  const errorFor = (name, value = values[name], consent = agreed) => {
+  const errorFor = (name, value = values[name], consent = agreed, phoneCountry = country) => {
     if (name === 'consent') return consent ? null : f.err_consent
-    return fieldError(name, value, f)
+    return fieldError(name, value, f, { country: phoneCountry, lang })
   }
 
   const handleChange = (event) => {
@@ -56,6 +59,21 @@ export default function ContactForm({ servicio = 'otro' }) {
   const handleBlur = (event) => {
     const { name, value } = event.target
     setErrors((previous) => ({ ...previous, [name]: errorFor(name, value) }))
+  }
+
+  // The phone comes from PhoneInput: the number as typed, and its country.
+  const handlePhone = (value) => {
+    setValues((previous) => ({ ...previous, phone: value }))
+    setErrors((previous) => (previous.phone ? { ...previous, phone: errorFor('phone', value) } : previous))
+  }
+
+  const handleCountry = (code) => {
+    setCountry(code)
+    setErrors((previous) => (previous.phone ? { ...previous, phone: errorFor('phone', values.phone, agreed, code) } : previous))
+  }
+
+  const handlePhoneBlur = () => {
+    setErrors((previous) => ({ ...previous, phone: errorFor('phone') }))
   }
 
   const handleConsent = (event) => {
@@ -92,7 +110,8 @@ export default function ContactForm({ servicio = 'otro' }) {
     const lead = {
       nombre: values.name.trim(),
       email: values.email.trim(),
-      telefono: cleanPhone(values.phone) || undefined,
+      // Always E.164 ("+34612345678"): the country selected and the number.
+      telefono: toE164(values.phone, country),
       empresa: values.company.trim() || undefined,
       // The form does not ask which service; the CRM needs one. A service
       // page sends its own (src/services.js), elsewhere it is 'otro'. The
@@ -149,7 +168,28 @@ export default function ContactForm({ servicio = 'otro' }) {
     <form className="form-grid" onSubmit={handleSubmit} noValidate>
       <Field label={f.name} type="text" autoComplete="name" required={REQUIRED.includes('name')} {...fieldProps('name')} />
       <Field label={f.email} type="email" autoComplete="email" inputMode="email" required={REQUIRED.includes('email')} {...fieldProps('email')} />
-      <Field label={f.phone} type="tel" autoComplete="tel" inputMode="tel" required={REQUIRED.includes('phone')} {...fieldProps('phone')} />
+      <div className={errors.phone ? 'form-field has-error' : 'form-field'}>
+        <label htmlFor="f-phone">
+          <span>{f.phone}</span>
+          <span className="req" aria-hidden="true"> *</span>
+        </label>
+        <PhoneInput
+          id="f-phone"
+          name="phone"
+          value={values.phone}
+          onChange={handlePhone}
+          country={country}
+          onCountryChange={handleCountry}
+          lang={lang}
+          labels={{ country: f.phone_country, search: f.phone_search, none: f.phone_none }}
+          inputClassName={errors.phone ? 'invalid' : undefined}
+          invalid={Boolean(errors.phone)}
+          required
+          onFocus={keepCountry}
+          onBlur={handlePhoneBlur}
+        />
+        <span className="field-error" role="alert">{errors.phone}</span>
+      </div>
       <Field label={f.company} type="text" autoComplete="organization" required={REQUIRED.includes('company')} {...fieldProps('company')} />
       <Field label={f.subject} type="text" full required={REQUIRED.includes('subject')} {...fieldProps('subject')} />
       <Field label={f.message} textarea full required={REQUIRED.includes('message')} {...fieldProps('message')} />

@@ -302,28 +302,30 @@ test('the page asks /api/lead for the Meta Lead with a header, never in the CRM 
   assert.equal(withIt.init.body, JSON.stringify(payload), 'the body is the CRM contract, unchanged')
 })
 
-test('a Spanish number typed without a prefix goes to Meta with +34, on the four ad landings only', () => {
-  for (const path of ['/digital-marketing', '/ai-technology', '/growth', '/systems', '/growth/es']) {
-    assert.equal(metaPhone('612345678', path), '34612345678', path)
+test('Meta gets the E.164 number without the +, and nothing that is not E.164', () => {
+  assert.equal(metaPhone('+34612345678'), '34612345678')
+  assert.equal(metaPhone('+13055551234'), '13055551234')
+  assert.equal(metaPhone(' +447911123456 '), '447911123456')
+  // No more guessing: the old +34 rule for 9 digits without a prefix is gone.
+  for (const notE164 of ['612345678', '0034612345678', '+34 612 345 678', '+0612345678', '+123', '', undefined]) {
+    assert.equal(metaPhone(notE164), '', String(notE164))
   }
-  assert.equal(metaPhone('912345678', '/growth'), '34912345678', 'landlines too')
-  assert.equal(metaPhone('+34612345678', '/growth'), '34612345678', 'already has a prefix')
-  assert.equal(metaPhone('+1612345678', '/growth'), '1612345678', 'another country is left alone')
-  assert.equal(metaPhone('0034612345678', '/growth'), '0034612345678', 'a 00 prefix is not doubled')
-  assert.equal(metaPhone('512345678', '/growth'), '512345678', 'does not start with 6–9')
-  assert.equal(metaPhone('61234567', '/growth'), '61234567', 'not 9 digits')
-  assert.equal(metaPhone('612345678', '/'), '612345678', 'not an ad landing')
-  for (const typed of ['612 345 678', '712-345-678', '812.345.678', '(9) 12345678']) {
-    assert.equal(metaPhone(typed, '/ai-technology'), `34${typed.replace(/\D/g, '')}`, `${typed} as typed`)
-  }
-  assert.equal(metaPhone(undefined, '/growth'), '')
 })
 
-test('the CRM keeps the number as typed; Meta gets the +34 hash', async () => {
+test('the CRM and Meta get the same E.164 number from the landing', async () => {
   enableMeta()
-  const payload = { ...landingLead(), telefono: '612345678' }
+  const payload = crmPayload({ landing: 'growth', values: { ...values, whatsapp: '612 34 56 78' }, phoneCountry: 'ES', context, ids: {}, consentText: 'x' })
+  assert.equal(payload.telefono, '+34612345678')
   await lead(post(payload, withConsent), {})
-  assert.equal(JSON.parse(calls[0].init.body).telefono, '612345678', 'the CRM body is unchanged')
+  assert.equal(JSON.parse(calls[0].init.body).telefono, '+34612345678', 'the CRM body is the E.164 number')
   const [sent] = JSON.parse(metaCalls()[0].init.body).data
   assert.deepEqual(sent.user_data.ph, [sha('34612345678')])
+  assert.ok(!metaCalls()[0].init.body.includes('612345678'), 'no readable phone reaches Meta')
+})
+
+test('a US number on the landing goes as +1, whatever the page', () => {
+  const payload = crmPayload({ landing: 'systems', values: { ...values, whatsapp: '(305) 555-1234' }, phoneCountry: 'US', context, ids: {}, consentText: 'x' })
+  assert.equal(payload.telefono, '+13055551234')
+  const pasted = crmPayload({ landing: 'systems', values: { ...values, whatsapp: '+34 612 345 678' }, phoneCountry: 'US', context, ids: {}, consentText: 'x' })
+  assert.equal(pasted.telefono, '+34612345678', 'a number with its own prefix keeps it')
 })

@@ -3,7 +3,10 @@ import { captureAttribution, metaIds, newEventId } from '../shared/attribution.j
 import { Vary } from './chrome.jsx'
 import { form as copy, PRIVACY_URL, WHATSAPP_URL } from './copy.js'
 import { crmPayload } from '../shared/crm.js'
-import { cleanPhone, EMAIL_RE } from '../shared/fields.js'
+import { EMAIL_RE } from '../shared/fields.js'
+import { whatsappError } from '../shared/whatsapp.js'
+import PhoneInput from '../../components/PhoneInput.jsx'
+import { usePhoneCountry } from '../../lib/usePhoneCountry.js'
 import { sendLead } from '../shared/submit.js'
 import { setTrackingContext, track, trackingActive } from '../shared/tracking.js'
 import { useMetaConsentBox } from '../shared/useMetaConsentBox.js'
@@ -30,11 +33,11 @@ const QUESTIONS = Object.entries(
   }, {}),
 ).map(([text, keys]) => [keys, text])
 
-function errorFor(name, values) {
+function errorFor(name, values, country) {
   switch (name) {
     case 'name': return values.name.trim() ? null : copy.added.errName
     case 'email': return EMAIL_RE.test(values.email.trim()) ? null : copy.errors.email
-    case 'whatsapp': return cleanPhone(values.whatsapp).replace('+', '').length >= 8 ? null : copy.added.errWhatsapp
+    case 'whatsapp': return whatsappError(values.whatsapp, country, copy.added)
     case 'consent': return values.consent ? null : copy.added.errConsent
     default: return null
   }
@@ -78,6 +81,8 @@ export default function LeadForm() {
   // The optional fields (company, the open question) wait behind a link.
   const [more, setMore] = useState(false)
   const metaBox = useMetaConsentBox()
+  // The WhatsApp field's country code (+34, or +1 in English or from the US).
+  const [country, setCountry, keepCountry] = usePhoneCountry()
   const formRef = useRef(null)
 
   // Attribution and the lead's event_id exist only in the browser.
@@ -100,13 +105,18 @@ export default function LeadForm() {
     const next = { ...values, [name]: value }
     setValues(next)
     // Only re-check a field already showing an error, so typing never raises one mid-word.
-    if (errors[name]) setErrors((current) => ({ ...current, [name]: errorFor(name, next) }))
+    if (errors[name]) setErrors((current) => ({ ...current, [name]: errorFor(name, next, country) }))
   }
 
   const blur = (event) => {
     const { name, value } = event.target
     if (!value.trim()) return
-    setErrors((current) => ({ ...current, [name]: errorFor(name, values) }))
+    setErrors((current) => ({ ...current, [name]: errorFor(name, values, country) }))
+  }
+
+  const chooseCountry = (code) => {
+    setCountry(code)
+    if (errors.whatsapp) setErrors((current) => ({ ...current, whatsapp: errorFor('whatsapp', values, code) }))
   }
 
   const fieldProps = (name) => ({
@@ -122,7 +132,7 @@ export default function LeadForm() {
     event.preventDefault()
     if (status === 'sending') return
 
-    const found = Object.fromEntries(ORDER.map((name) => [name, errorFor(name, values)]).filter(([, message]) => message))
+    const found = Object.fromEntries(ORDER.map((name) => [name, errorFor(name, values, country)]).filter(([, message]) => message))
     setErrors(found)
     const first = ORDER.find((name) => found[name])
     if (first) {
@@ -143,6 +153,7 @@ export default function LeadForm() {
     const payload = crmPayload({
       landing: 'growth',
       values,
+      phoneCountry: country,
       context,
       ids,
       consentText: copy.consent.join(''),
@@ -175,12 +186,35 @@ export default function LeadForm() {
     <form ref={formRef} className="lead-form" onSubmit={submit} noValidate data-started={started ? 'true' : undefined} data-more={more ? 'true' : undefined}>
       {/* Fills as the required fields become valid. Decorative: the fields say the rest. */}
       <div className="form-progress" aria-hidden="true">
-        <span style={{ '--p': REQUIRED.filter((name) => !errorFor(name, values)).length / REQUIRED.length }} />
+        <span style={{ '--p': REQUIRED.filter((name) => !errorFor(name, values, country)).length / REQUIRED.length }} />
       </div>
       <div className="form-grid">
         <Field label={copy.added.name} required autoComplete="name" placeholder={copy.added.phName} {...fieldProps('name')} />
         <Field label={copy.added.email} required type="email" inputMode="email" autoComplete="email" placeholder={copy.added.phEmail} help={copy.help.email} {...fieldProps('email')} />
-        <Field label={copy.added.whatsapp} required type="tel" inputMode="tel" autoComplete="tel" placeholder={copy.added.phWhatsapp} {...fieldProps('whatsapp')} />
+        <div className="field">
+          <label className="field-label" htmlFor="f-whatsapp">
+            {copy.added.whatsapp}
+            <span className="req" aria-hidden="true"> *</span>
+          </label>
+          <PhoneInput
+            id="f-whatsapp"
+            name="whatsapp"
+            value={values.whatsapp}
+            onChange={(value) => update('whatsapp', value)}
+            country={country}
+            onCountryChange={chooseCountry}
+            lang="en"
+            labels={{ country: copy.added.whatsappCountry, search: copy.added.whatsappSearch, none: copy.added.whatsappNone }}
+            inputClassName="input"
+            buttonClassName="input"
+            invalid={Boolean(errors.whatsapp)}
+            describedBy={errors.whatsapp ? 'f-whatsapp-error' : undefined}
+            required
+            onFocus={() => { markStarted(); keepCountry() }}
+            onBlur={blur}
+          />
+          {errors.whatsapp && <p className="field-error" id="f-whatsapp-error">{errors.whatsapp}</p>}
+        </div>
         {!more && (
           <button type="button" className="more-toggle linklike" onClick={openMore}>{copy.added.more}</button>
         )}

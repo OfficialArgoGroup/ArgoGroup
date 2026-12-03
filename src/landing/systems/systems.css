@@ -20,6 +20,8 @@
 @import '../shared/thank-you.css';
 /* Trial: the cream theme, active with <html data-theme="cream">. */
 @import '../shared/cream.css';
+/* The WhatsApp field's country code selector (components/PhoneInput.jsx). */
+@import '../../components/PhoneInput.css';
 
 @font-face {
   font-family: 'Cormorant Garamond';

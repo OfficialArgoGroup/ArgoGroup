@@ -54,6 +54,9 @@ export default function PrivacyPolicy() {
                 <span className="legal-term">Landing page forms:</span> When you fill out the form on one of our landing pages, we collect your name, email address, WhatsApp number, company website and your answer about your business. We also record the exact consent text you saw beside the checkbox and when you accepted it.
               </li>
               <li>
+                <span className="legal-term">Phone country code:</span> Every form stores your phone or WhatsApp number in international format, with the country code you choose beside it. That selector starts on Spain (+34), or on the United States (+1) if your browser is in English or you are visiting from the US. To know that, the page looks at your browser's language and asks our server for your country, which our hosting provider derives from your IP address; we do not store it.
+              </li>
+              <li>
                 <span className="legal-term">How you reached us:</span> With any of our forms we also record the page you sent it from, the website that referred you (its domain only), the campaign details in the link (UTM parameters), the click identifiers that Meta and Google add to their ad links (fbclid, gclid), on our landing pages which version of the page you saw and, if the Meta Pixel was active for you, the Meta identifiers described in section 11 (fbc, fbp).
               </li>
               <li>

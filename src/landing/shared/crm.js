@@ -4,7 +4,8 @@
 // Both landings send the same shape; `servicio` and `formulario` tell them
 // apart in the CRM.
 
-import { cleanPhone, companyOrWebsite } from './fields.js'
+import { companyOrWebsite } from './fields.js'
+import { toE164 } from '../../lib/phone.js'
 
 export const CRM_FORMS = {
   growth: { servicio: 'marketing_digital', formulario: 'landing-marketing-digital' },
@@ -15,9 +16,10 @@ const orNothing = (value) => value || undefined
 
 /**
  * values: the form's fields; context: attribution, event id and load time;
- * ids: Meta's fbc and fbp; consentText: the exact text beside the checkbox.
+ * ids: Meta's fbc and fbp; consentText: the exact text beside the checkbox;
+ * phoneCountry: the country code selected beside WhatsApp (ISO, e.g. 'ES').
  */
-export function crmPayload({ landing, values, context, ids, consentText, variant }) {
+export function crmPayload({ landing, values, phoneCountry = 'ES', context, ids, consentText, variant }) {
   const { servicio, formulario } = CRM_FORMS[landing]
   // Both optional: the field takes a company name or a website, and the open
   // answer may be empty (the CRM accepts `mensaje` missing).
@@ -28,7 +30,8 @@ export function crmPayload({ landing, values, context, ids, consentText, variant
   return {
     nombre: values.name.trim(),
     email: values.email.trim(),
-    telefono: cleanPhone(values.whatsapp),
+    // Always E.164 ("+34612345678"): the country selected and the number.
+    telefono: toE164(values.whatsapp, phoneCountry),
     empresa: orNothing(company),
     mensaje: orNothing(openAnswer),
     servicio,
