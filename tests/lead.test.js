@@ -327,3 +327,35 @@ test('the CRM keeps the number as typed; Meta gets the +34 hash', async () => {
   const [sent] = JSON.parse(metaCalls()[0].init.body).data
   assert.deepEqual(sent.user_data.ph, [sha('34612345678')])
 })
+
+test('every way the Meta Lead is not sent says why in the log, without personal data', async () => {
+  const lines = []
+  const realLog = console.log
+  const realWarn = console.warn
+  console.log = (line) => lines.push(String(line))
+  console.warn = (line) => lines.push(String(line))
+  try {
+    enableMeta()
+    await lead(post(landingLead(), { 'User-Agent': 'test-agent' }), {})
+    await lead(post({ ...landingLead(), pagina: 'https://evil.example/growth' }, withConsent), {})
+    delete process.env.META_CAPI_TOKEN
+    await lead(post(landingLead(), withConsent), {})
+    enableMeta()
+    await lead(post(landingLead(), withConsent), {})
+  } finally {
+    console.log = realLog
+    console.warn = realWarn
+  }
+  assert.ok(lines.includes('[lead] Meta Lead not sent: no Meta consent on this visit'), lines.join('\n'))
+  assert.ok(lines.some((line) => line.startsWith('[lead] Meta Lead not sent: not a lead we can vouch for (form landing-marketing-digital, page host evil.example, request host www.groupargous.com)')))
+  assert.ok(lines.includes('[lead] Meta Lead not sent: META_PIXEL_ID or META_CAPI_TOKEN missing on this Worker'))
+  assert.ok(lines.some((line) => line.startsWith(`[meta] Lead event_id=${context.eventId} live: sent, Meta said 200`)), 'the Lead that went, with its event_id')
+  assert.ok(!lines.join('\n').match(/lola|argo\.test|600000101|203\.0\.113/i), 'no name, email, phone or IP')
+})
+
+test('a production Lead never goes to Test events, even with META_TEST_EVENT_CODE left set', async () => {
+  enableMeta()
+  process.env.META_TEST_EVENT_CODE = 'TEST123'
+  await lead(post(landingLead(), withConsent), {})
+  assert.equal(JSON.parse(metaCalls()[0].init.body).test_event_code, undefined)
+})
