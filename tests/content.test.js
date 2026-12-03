@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import { htmlToMarkdown } from '../src/content/htmlToMarkdown.js'
 import { llmsTxt, markdownFor } from '../src/content/markdown.js'
 import { buildJsonLd, serializeJsonLd } from '../src/seo/jsonld.js'
-import { canonicalFor, markdownPathFor, routes, site } from '../src/site.js'
+import { canonicalFor, markdownPathFor, routes, site, urlFor } from '../src/site.js'
 import { translations } from '../src/i18n.js'
 import { SERVICE_PAGES } from '../src/services.js'
 
@@ -132,7 +132,11 @@ test('every route builds a valid graph, and only the homepage carries the FAQ', 
     const doc = buildJsonLd(route.path, translations.en.meta.pages[route.path])
     const page = doc['@graph'].find((node) => String(node['@id']).endsWith('#webpage'))
 
-    assert.equal(page.url, canonicalFor(route.path), `${route.path} webpage url`)
+    // The English graph describes the English page, under /en/.
+    assert.equal(page.url, urlFor(route.path, 'en'), `${route.path} webpage url`)
+    const es = buildJsonLd(route.path, translations.es.meta.pages[route.path], 'es')
+    const esPage = es['@graph'].find((node) => String(node['@id']).endsWith('#webpage'))
+    assert.equal(esPage.url, canonicalFor(route.path), `${route.path} Spanish webpage url`)
     assert.equal(page.name, translations.en.meta.pages[route.path].title)
     assert.equal(
       typesOf(doc).includes('FAQPage'),

@@ -7,7 +7,6 @@ import './styles/argo.css'
 // Trial: the cream theme, active with <html data-theme="cream"> (index.html).
 import './styles/cream.css'
 import App from './App.jsx'
-import { LangProvider } from './context/LangContext.jsx'
 import { captureLanding } from './lib/landing.js'
 
 // The campaign details of the URL the visitor landed on (src/lib/landing.js),
@@ -17,9 +16,7 @@ captureLanding()
 const app = (
   <StrictMode>
     <HelmetProvider>
-      <LangProvider>
-        <App />
-      </LangProvider>
+      <App />
     </HelmetProvider>
   </StrictMode>
 )

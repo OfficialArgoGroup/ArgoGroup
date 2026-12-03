@@ -3,7 +3,7 @@ import { useLang } from '../context/LangContext'
 import Reveal from '../components/Reveal'
 
 export default function About() {
-  const { t } = useLang()
+  const { t, to } = useLang()
   const a = t.about
 
   return (
@@ -45,7 +45,7 @@ export default function About() {
         <Reveal className="about-cta">
           <h2>{a.ctaTitle}</h2>
           <p>{a.ctaSub}</p>
-          <Link className="btn btn-gold" to="/contact">{a.cta}</Link>
+          <Link className="btn btn-gold" to={to('/contact')}>{a.cta}</Link>
         </Reveal>
       </div>
     </main>

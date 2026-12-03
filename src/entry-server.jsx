@@ -46,11 +46,11 @@ export function renderRoute(url) {
   const html = renderToString(
     <StrictMode>
       <HelmetProvider context={helmetContext}>
-        <LangProvider>
-          <StaticRouter location={url}>
+        <StaticRouter location={url}>
+          <LangProvider>
             <AppLayout showBanner={false} setShowBanner={noop} />
-          </StaticRouter>
-        </LangProvider>
+          </LangProvider>
+        </StaticRouter>
       </HelmetProvider>
     </StrictMode>,
   )
@@ -83,11 +83,11 @@ export function renderPageBody(url) {
   if (!Page) throw new Error(`No page component for ${url}`)
   return renderToStaticMarkup(
     <HelmetProvider context={{}}>
-      <LangProvider initialLang="en">
-        <StaticRouter location={url}>
+      <StaticRouter location={url}>
+        <LangProvider initialLang="en">
           <Page />
-        </StaticRouter>
-      </LangProvider>
+        </LangProvider>
+      </StaticRouter>
     </HelmetProvider>,
   )
 }

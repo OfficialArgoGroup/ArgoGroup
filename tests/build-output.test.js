@@ -7,7 +7,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 
-import { canonicalFor, markdownPathFor, routes, site } from '../src/site.js'
+import { LANGS, canonicalFor, localizedPath, markdownPathFor, routes, site, urlFor } from '../src/site.js'
 import { translations } from '../src/i18n.js'
 import { SERVICE_PAGES } from '../src/services.js'
 
@@ -262,16 +262,23 @@ test('legal markdown is generated from the rendered page, not a stub', () => {
 
 // ── 4. Machine-readable index ──────────────────────────────────────────────
 
-test('sitemap.xml lists the indexable routes and nothing else', () => {
+test('sitemap.xml lists the indexable routes in both languages and nothing else', () => {
   const sitemap = read('sitemap.xml')
   assert.match(sitemap, /^<\?xml version="1\.0" encoding="UTF-8"\?>/)
   assert.ok(sitemap.includes('http://www.sitemaps.org/schemas/sitemap/0.9'))
+  assert.ok(sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'))
 
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])
   assert.deepEqual(
     locations,
-    routes.filter((route) => route.sitemap).map((route) => canonicalFor(route.path)),
+    routes.filter((route) => route.sitemap).flatMap((route) => LANGS.map((lang) => urlFor(route.path, lang))),
   )
+  // Every entry lists its language versions and x-default (English).
+  const entries = sitemap.split('<url>').slice(1)
+  for (const entry of entries) {
+    for (const code of LANGS) assert.match(entry, new RegExp(`hreflang="${code}" href="https://`))
+    assert.match(entry, /hreflang="x-default" href="https:\/\/www\.groupargous\.com\/en\//)
+  }
   assert.ok(!locations.some((loc) => loc.endsWith('/thank-you')))
   for (const lastmod of [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)]) {
     assert.match(lastmod[1], /^\d{4}-\d{2}-\d{2}$/)
@@ -317,6 +324,56 @@ test('404.md is the same recovery information as markdown', () => {
   assert.ok(markdown.includes(`${site.origin}/llms.txt`))
   assert.ok(markdown.includes(`${site.origin}/sitemap.xml`))
   assert.ok(markdown.includes(canonicalFor('/contact')))
+})
+
+// ── Languages: Spanish at the original addresses, English under /en/ ───────
+
+const htmlIn = (path, lang) => {
+  const localized = localizedPath(path, lang)
+  return read(localized === '/' ? 'index.html' : localized.endsWith('/') ? `${localized.slice(1)}index.html` : `${localized.slice(1)}.html`)
+}
+
+test('every route is also prerendered in English under /en/', () => {
+  for (const route of routes) {
+    const html = htmlIn(route.path, 'en')
+    assert.match(html, /<html lang="en"/, `${route.path}: /en version has <html lang="en">`)
+    assert.ok(html.includes('content="en_US"'), `${route.path}: og:locale en_US`)
+    assert.ok(html.includes('"inLanguage": "en"'), `${route.path}: JSON-LD inLanguage en`)
+    assert.ok(html.includes(`<title>${translations.en.meta.pages[route.path].title.replace(/&/g, '&amp;')}</title>`), `${route.path}: English title`)
+    assert.ok(html.includes(`<link rel="canonical" href="${urlFor(route.path, 'en')}"/>`), `${route.path}: English canonical`)
+  }
+})
+
+test('indexable pages link both versions with hreflang and x-default to English', () => {
+  for (const route of routes.filter((r) => !r.noindex)) {
+    for (const lang of LANGS) {
+      const html = htmlIn(route.path, lang)
+      assert.ok(html.includes(`<link rel="canonical" href="${urlFor(route.path, lang)}"/>`), `${route.path} (${lang}): canonical to itself`)
+      for (const code of LANGS) {
+        assert.ok(html.includes(`<link rel="alternate" hrefLang="${code}" href="${urlFor(route.path, code)}"/>`), `${route.path} (${lang}): hreflang ${code}`)
+      }
+      assert.ok(html.includes(`<link rel="alternate" hrefLang="x-default" href="${urlFor(route.path, 'en')}"/>`), `${route.path} (${lang}): x-default`)
+      assert.ok(!html.includes('name="robots"'), `${route.path} (${lang}): indexable`)
+    }
+  }
+})
+
+test('the thank-you page is noindex in both languages, without hreflang', () => {
+  for (const lang of LANGS) {
+    const html = htmlIn('/thank-you', lang)
+    assert.match(html, /<meta name="robots" content="noindex, follow"\/>/, `/thank-you (${lang}) noindex`)
+    assert.ok(!/hrefLang=/.test(html), `/thank-you (${lang}) has no hreflang`)
+  }
+})
+
+test('internal links stay in the language of the page', () => {
+  for (const route of routes) {
+    const en = htmlIn(route.path, 'en')
+    const es = htmlIn(route.path, 'es')
+    const pagesHref = (html) => [...html.matchAll(/<a [^>]*href="(\/[^"]*)"/g)].map((m) => m[1])
+    for (const href of pagesHref(en)) assert.match(href, /^\/en\//, `${route.path} (en) links to ${href}`)
+    for (const href of pagesHref(es)) assert.doesNotMatch(href, /^\/en\//, `${route.path} (es) links to ${href}`)
+  }
 })
 
 test('the site opens in Spanish, with the markdown mirror still in English', () => {

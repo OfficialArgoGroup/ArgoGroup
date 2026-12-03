@@ -8,7 +8,7 @@ import { ArgoSymbol } from './Logo'
 import Reveal from './Reveal'
 
 export default function Footer({ setShowBanner }) {
-  const { t } = useLang()
+  const { t, to } = useLang()
 
   return (
     <footer className="footer">
@@ -16,7 +16,7 @@ export default function Footer({ setShowBanner }) {
         <div className="footer-grid">
           <Reveal className="footer-brand">
             {/* Primary logo, brandbook 01: the symbol, then GROUP over ARGO. */}
-            <Link className="lockup" to="/" aria-label={site.name}>
+            <Link className="lockup" to={to('/')} aria-label={site.name}>
               <ArgoSymbol className="lockup-mark" />
               <span className="lockup-text">
                 <span className="lockup-group">Group</span>
@@ -46,8 +46,8 @@ export default function Footer({ setShowBanner }) {
                   <AnchorLink id={section.id}>{t.nav[section.key]}</AnchorLink>
                 </li>
               ))}
-              <li><Link to="/about">{t.nav.about}</Link></li>
-              <li><Link to="/contact">{t.nav.contact}</Link></li>
+              <li><Link to={to('/about')}>{t.nav.about}</Link></li>
+              <li><Link to={to('/contact')}>{t.nav.contact}</Link></li>
             </ul>
           </Reveal>
 
@@ -64,9 +64,9 @@ export default function Footer({ setShowBanner }) {
         <div className="footer-bottom">
           <span>{t.footer.copy}</span>
           <div className="footer-legal">
-            <Link to="/privacy-policy">{t.footer.privacy}</Link>
-            <Link to="/terms-of-service">{t.footer.terms}</Link>
-            <Link to="/cookie-policy">{t.footer.cookies}</Link>
+            <Link to={to('/privacy-policy')}>{t.footer.privacy}</Link>
+            <Link to={to('/terms-of-service')}>{t.footer.terms}</Link>
+            <Link to={to('/cookie-policy')}>{t.footer.cookies}</Link>
             {/* Consent is revocable: this reopens the banner. */}
             <button type="button" onClick={() => setShowBanner(true)}>{t.footer.cookieSettings}</button>
           </div>

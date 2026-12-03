@@ -3,7 +3,7 @@ import { useLang } from '../context/LangContext'
 import { setConsent } from '../lib/consent'
 
 export default function CookieBanner({ showBanner, setShowBanner }) {
-  const { t, lang } = useLang()
+  const { t, lang, to } = useLang()
 
   const choose = (choice) => {
     // Saves the choice and tells the pixel (src/lib/pixel.js) straight away.
@@ -35,7 +35,7 @@ export default function CookieBanner({ showBanner, setShowBanner }) {
         <h2>{copy.title}</h2>
         <p>
           {copy.body}{' '}
-          <Link to="/cookie-policy">{t.footer.cookies}</Link>.
+          <Link to={to('/cookie-policy')}>{t.footer.cookies}</Link>.
         </p>
         <div className="cookie-actions">
           {/* Same style for both: declining is as easy and as visible as accepting. */}

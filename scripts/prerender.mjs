@@ -15,7 +15,7 @@ const SSR_ENTRY = join(ROOT, 'dist-ssr', 'entry-server.js')
 const load = (...segments) => import(pathToFileURL(join(ROOT, ...segments)).href)
 
 const { renderRoute, renderPageBody } = await import(pathToFileURL(SSR_ENTRY).href)
-const { site, routes, canonicalFor, markdownPathFor } = await load('src', 'site.js')
+const { site, routes, canonicalFor, markdownPathFor, LANGS, X_DEFAULT_LANG, localizedPath, urlFor } = await load('src', 'site.js')
 const { markdownFor, llmsTxt, llmsFullTxt, agentInstructions } = await load('src', 'content', 'markdown.js')
 
 const HEAD_START = '<!--head-start-->'
@@ -49,13 +49,15 @@ function splitHoistedHead(html) {
   return { head: match[0], body: html.slice(match[0].length) }
 }
 
-function renderHtml(path) {
+function renderHtml(path, lang) {
   const { head, body } = splitHoistedHead(renderRoute(path).html)
   const headStart = template.indexOf(HEAD_START)
   const headEnd = template.indexOf(HEAD_END) + HEAD_END.length
 
   // Function replacements: rendered markup may legitimately contain "$&".
+  // index.html carries the default language (es); each page gets its own.
   return (template.slice(0, headStart) + head + template.slice(headEnd))
+    .replace(/<html lang="[a-z-]+"/, `<html lang="${lang}"`)
     .replace(APP_HTML, () => body)
 }
 
@@ -66,7 +68,12 @@ for (const route of routes) {
   // `<slug>.html`, not `<slug>/index.html`: the host serves the former directly
   // at /slug with a 200, while the latter makes /slug a 301 to /slug/ — which
   // would put a redirect on every canonical URL and every sitemap entry.
-  write(route.path === '/' ? 'index.html' : `${route.slug}.html`, renderHtml(route.path))
+  // Spanish at the original addresses; English under /en/ (en/index.html is
+  // /en/, en/<slug>.html is /en/<slug>).
+  for (const lang of LANGS) {
+    const prefix = localizedPath('/', lang).slice(1)
+    write(route.path === '/' ? `${prefix}index.html` : `${prefix}${route.slug}.html`, renderHtml(localizedPath(route.path, lang), lang))
+  }
 
   const markdown = markdownFor(route.path, { lang: 'en', html: renderPageBody(route.path) })
   write(markdownPathFor(route.path).slice(1), markdown)
@@ -115,17 +122,25 @@ for (const route of routes) {
 // ── sitemap.xml ────────────────────────────────────────────────────────────
 const lastmod = new Date().toISOString().slice(0, 10)
 
+// Every indexable page in both languages, each entry listing its language
+// versions and x-default, the same hreflang the pages carry in <head>.
+const alternates = (route) => [
+  ...LANGS.map((code) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${urlFor(route.path, code)}"/>`),
+  `    <xhtml:link rel="alternate" hreflang="x-default" href="${urlFor(route.path, X_DEFAULT_LANG)}"/>`,
+]
+
 write('sitemap.xml', [
   '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...routes.filter((route) => route.sitemap).map((route) => [
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+  ...routes.filter((route) => route.sitemap).flatMap((route) => LANGS.map((lang) => [
     '  <url>',
-    `    <loc>${canonicalFor(route.path)}</loc>`,
+    `    <loc>${urlFor(route.path, lang)}</loc>`,
+    ...alternates(route),
     `    <lastmod>${lastmod}</lastmod>`,
     `    <changefreq>${route.changefreq}</changefreq>`,
     `    <priority>${route.priority}</priority>`,
     '  </url>',
-  ].join('\n')),
+  ].join('\n'))),
   '</urlset>',
   '',
 ].join('\n'))

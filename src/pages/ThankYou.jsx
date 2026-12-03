@@ -6,7 +6,7 @@ import { BigCheckIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon } from '../comp
 const external = { target: '_blank', rel: 'noopener noreferrer' }
 
 export default function ThankYou() {
-  const { t } = useLang()
+  const { t, to } = useLang()
 
   return (
     <main id="main" className="container thanks-page">
@@ -18,7 +18,7 @@ export default function ThankYou() {
         <a className="btn btn-ghost" href={site.sameAs[1]} {...external}><InstagramIcon /> Instagram</a>
         <a className="btn btn-ghost" href={site.sameAs[0]} {...external}><LinkedInIcon /> LinkedIn</a>
       </div>
-      <Link className="thanks-home" to="/">{t.thankYou.cta}</Link>
+      <Link className="thanks-home" to={to('/')}>{t.thankYou.cta}</Link>
     </main>
   )
 }

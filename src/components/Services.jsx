@@ -13,7 +13,7 @@ import { SERVICE_PAGES } from '../services.js'
  * line; `subtitle` is the longer one under the title on the service page.
  */
 export default function Services() {
-  const { t } = useLang()
+  const { t, to } = useLang()
 
   return (
     <section className="section services" id="services">
@@ -26,7 +26,7 @@ export default function Services() {
 
         <div className="service-tabs service-links">
           {t.services.items.map((service, index) => (
-            <Link key={service.title} className="service-tab service-link" to={SERVICE_PAGES[index].path}>
+            <Link key={service.title} className="service-tab service-link" to={to(SERVICE_PAGES[index].path)}>
               <span className="num">0{index + 1}</span>
               <span className="name">{service.title}</span>
               <span className="desc">{service.summary}</span>

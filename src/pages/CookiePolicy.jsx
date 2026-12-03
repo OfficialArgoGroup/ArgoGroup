@@ -62,12 +62,12 @@ const ITEMS = [
 ]
 
 export default function CookiePolicy() {
-  const { t } = useLang()
+  const { t, to } = useLang()
 
   return (
     <main id="main">
       <div className="container legal-page">
-        <Link className="legal-back" to="/">
+        <Link className="legal-back" to={to('/')}>
           <ChevronLeft size={16} /> {t.thankYou.cta}
         </Link>
 
@@ -84,7 +84,7 @@ export default function CookiePolicy() {
           <div>
             <h2>1. What This Policy Covers</h2>
             <p>
-              This policy explains the cookies and similar technologies, such as browser storage, that groupargous.com and its landing pages use: what each one does, who sets it, how long it lasts and how you can choose. It complements our <Link to="/privacy-policy">Privacy Policy</Link>.
+              This policy explains the cookies and similar technologies, such as browser storage, that groupargous.com and its landing pages use: what each one does, who sets it, how long it lasts and how you can choose. It complements our <Link to={to('/privacy-policy')}>Privacy Policy</Link>.
             </p>
           </div>
 
@@ -113,7 +113,7 @@ export default function CookiePolicy() {
               ))}
             </ul>
             <p>
-              When it is active (after you accept or, outside the EU/EEA, the UK and Switzerland, until you reject), the Meta Pixel also tells Meta which of our pages you visit and whether you send a form, and we may send the same events to Meta from our own servers (Meta Conversions API). For a form sent from one of our landing pages or from the contact form on this website, that server event carries your email address, phone number, name and country as one-way SHA-256 hashes, never in readable form, as described in our <Link to="/privacy-policy">Privacy Policy</Link>. If you are logged in to Facebook or Instagram, Meta may also read or set its own cookies on its own domains. How Meta uses this data is described in <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta's Privacy Policy</a>.
+              When it is active (after you accept or, outside the EU/EEA, the UK and Switzerland, until you reject), the Meta Pixel also tells Meta which of our pages you visit and whether you send a form, and we may send the same events to Meta from our own servers (Meta Conversions API). For a form sent from one of our landing pages or from the contact form on this website, that server event carries your email address, phone number, name and country as one-way SHA-256 hashes, never in readable form, as described in our <Link to={to('/privacy-policy')}>Privacy Policy</Link>. If you are logged in to Facebook or Instagram, Meta may also read or set its own cookies on its own domains. How Meta uses this data is described in <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta's Privacy Policy</a>.
             </p>
           </div>
 
