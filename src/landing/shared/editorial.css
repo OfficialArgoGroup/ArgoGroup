@@ -29,17 +29,21 @@ html:root {
   --serif: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --radius: 0;
-  --section-y: 96px;
-  --label: 0.6875rem;
-  --track: 0.22em;
+  --section-y: 48px;
+  --label: 0.72rem;
+  --track: 0.18em;
+  /* Bodoni Moda en semibold con tamaño óptico bajo: más cuerpo y menos
+     contraste, para que se lea bien. Inter y Playfair ignoran el eje. */
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 11;
 }
 @media (min-width: 768px) {
-  html:root { --section-y: 152px; }
+  html:root { --section-y: 76px; }
 }
 
-html:root body { font-size: 0.9375rem; line-height: 1.75; }
+html:root body { font-size: 1rem; line-height: 1.6; }
 
-/* ---------- Títulos: Didone, peso normal, grandes ---------- */
+/* ---------- Títulos: Didone en semibold ---------- */
 html:root :is(
   .hero-title,
   .section-title,
@@ -54,32 +58,32 @@ html:root :is(
   .about-closing,
   .journey-num
 ) {
-  font-weight: 400;
+  font-weight: 600;
 }
 html:root .hero-title {
-  font-size: clamp(2.6rem, 12.5vw, 3.4rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-html:root .section-title {
-  font-size: clamp(2.3rem, 9.5vw, 3rem);
+  font-size: clamp(2.3rem, 11vw, 2.9rem);
   line-height: 1.04;
   letter-spacing: -0.015em;
 }
-@media (min-width: 768px) {
-  html:root .hero-title { font-size: clamp(3.4rem, 5.6vw, 4.6rem); }
-  html:root .section-title { font-size: clamp(3rem, 5vw, 4.2rem); }
+html:root .section-title {
+  font-size: clamp(2rem, 8.5vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
 }
-html:root .lead { font-size: 0.9375rem; line-height: 1.8; margin-top: 24px; }
+@media (min-width: 768px) {
+  html:root .hero-title { font-size: clamp(3rem, 4.8vw, 3.9rem); }
+  html:root .section-title { font-size: clamp(2.5rem, 4.2vw, 3.3rem); }
+}
+html:root .lead { font-size: 1rem; line-height: 1.6; margin-top: 14px; }
 
 /* ---------- Etiquetas en mayúsculas pequeñas ---------- */
 html:root :is(.eyebrow, .cities, .meaning-title, .cities-line, .thanks-eyebrow, .thanks-label) {
   font-size: var(--label);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: var(--track);
   text-transform: uppercase;
 }
-html:root .eyebrow { margin-bottom: 20px; }
+html:root .eyebrow { margin-bottom: 12px; }
 html:root .hero .eyebrow::before { display: none; }
 
 /* ---------- Botones: rectos, borde fino, sin sombra ---------- */
@@ -88,9 +92,9 @@ html:root .tone-dark .btn {
   border-radius: 0;
   border-width: 1px;
   min-height: 52px;
-  padding: 14px 28px;
+  padding: 12px 24px;
   font-size: var(--label);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: var(--track);
   text-transform: uppercase;
   box-shadow: none;
@@ -106,13 +110,13 @@ html:root .tone-dark .btn-boom:hover {
   color: var(--argo-black);
   box-shadow: none;
   font-size: var(--label);
-  font-weight: 500;
+  font-weight: 600;
   transform: none;
 }
 html:root .btn-boom:hover { border-color: var(--argo-black); }
 html:root .hero-cta .btn { font-size: var(--label); }
 @media (max-width: 479px) {
-  html:root .lead-form .btn-block { font-size: min(var(--label), 2.9vw); letter-spacing: 0.16em; }
+  html:root .lead-form .btn-block { font-size: min(var(--label), 2.9vw); letter-spacing: 0.12em; }
 }
 
 /* ---------- Cuadros con fondo → líneas finas ---------- */
@@ -123,31 +127,37 @@ html:root .section.plate { border-top: 1px solid var(--line); }
   html:root .section.plate > .wrap { padding-left: var(--gutter); padding-right: var(--gutter); }
 }
 
-html:root .steps { gap: 0; margin-top: 48px; border-top: 1px solid var(--line-dark); }
+html:root .steps { gap: 0; margin-top: 24px; border-top: 1px solid var(--line-dark); }
 html:root .steps li,
 html:root .section[data-fold]:not([data-open]) .steps li {
   border: none;
   border-bottom: 1px solid var(--line-dark);
   border-radius: 0;
   background: none;
-  padding: 28px 0;
+  padding: 16px 0;
 }
 html:root .steps li:hover { background: none; translate: none; }
-html:root .steps h3 { font-size: 1.6rem; }
-html:root .proof { border-left: none; border-top: 1px solid var(--line-dark); padding: 32px 0 0; margin-top: 64px; }
-html:root .focus { border-left: none; border-top: 1px solid var(--line); padding: 24px 0 0; }
+html:root .steps h3 { font-size: 1.45rem; }
+html:root .steps p { line-height: 1.55; }
+html:root .proof { border-left: none; border-top: 1px solid var(--line-dark); padding: 20px 0 0; margin-top: 32px; }
+html:root .focus { border-left: none; border-top: 1px solid var(--line); padding: 16px 0 0; margin-top: 24px; }
+html:root .meaning { margin-top: 28px; }
+html:root .rows { margin-top: 20px; }
+html:root .rows li { padding: 12px 0; line-height: 1.55; }
+html:root .work-wrap { margin-top: 20px; }
 
 /* El formulario: sin halo ni sombra, esquinas rectas, campos con borde fino. */
 html:root .form-stage::before { display: none; }
 html:root .form-card,
-html:root .form-card[data-sheet] {
+html:root .form-card[data-sheet],
+html:root[data-theme] .form-card {
   border-radius: 0;
   box-shadow: none;
 }
 html:root .input { border-radius: 0; }
-html:root .field-label { font-size: var(--label); font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; }
+html:root .field-label { font-size: var(--label); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
 html:root .form-progress { border-radius: 0; height: 1px; }
-html:root .form-title { font-size: 1.9rem; }
+html:root .form-title { font-size: 1.7rem; }
 
 html:root .journey-num { border-radius: 0; }
 html:root .work-blob-shape { box-shadow: none; }
