@@ -1,0 +1,153 @@
+/* ============================================================
+   Ensayo (rama prueba/estilo-editorial): el estilo editorial de la web
+   principal (src/styles/editorial.css) aplicado a las landings /growth y
+   /systems. Solo tipografía, espacios y forma: ningún color nuevo, solo los
+   tokens de growth.css / systems.css.
+
+   Se importa al principio de growth.css y systems.css, así que sus reglas
+   van antes en la cascada: llevan `html:root` delante para ganar a las de
+   esos archivos. Para volver al diseño anterior, quitar los dos @import.
+   ============================================================ */
+
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('/fonts/bodoni-moda-latin-opsz-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
+}
+
+html:root {
+  --serif: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius: 0;
+  --section-y: 96px;
+  --label: 0.6875rem;
+  --track: 0.22em;
+}
+@media (min-width: 768px) {
+  html:root { --section-y: 152px; }
+}
+
+html:root body { font-size: 0.9375rem; line-height: 1.75; }
+
+/* ---------- Títulos: Didone, peso normal, grandes ---------- */
+html:root :is(
+  .hero-title,
+  .section-title,
+  .moved-line,
+  .form-title,
+  .ticker-row li,
+  .work-name,
+  .num,
+  .steps h3,
+  .proof-title,
+  .meaning-line,
+  .about-closing,
+  .journey-num
+) {
+  font-weight: 400;
+}
+html:root .hero-title {
+  font-size: clamp(2.6rem, 12.5vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+html:root .section-title {
+  font-size: clamp(2.3rem, 9.5vw, 3rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+@media (min-width: 768px) {
+  html:root .hero-title { font-size: clamp(3.4rem, 5.6vw, 4.6rem); }
+  html:root .section-title { font-size: clamp(3rem, 5vw, 4.2rem); }
+}
+html:root .lead { font-size: 0.9375rem; line-height: 1.8; margin-top: 24px; }
+
+/* ---------- Etiquetas en mayúsculas pequeñas ---------- */
+html:root :is(.eyebrow, .cities, .meaning-title, .cities-line, .thanks-eyebrow, .thanks-label) {
+  font-size: var(--label);
+  font-weight: 500;
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+}
+html:root .eyebrow { margin-bottom: 20px; }
+html:root .hero .eyebrow::before { display: none; }
+
+/* ---------- Botones: rectos, borde fino, sin sombra ---------- */
+html:root .btn,
+html:root .tone-dark .btn {
+  border-radius: 0;
+  border-width: 1px;
+  min-height: 52px;
+  padding: 14px 28px;
+  font-size: var(--label);
+  font-weight: 500;
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  box-shadow: none;
+}
+html:root .btn:hover { transform: none; }
+html:root .btn-boom,
+html:root .tone-dark .btn-boom,
+html:root .btn-boom:hover,
+html:root .tone-dark .btn-boom:hover {
+  min-height: 56px;
+  background: var(--argo-gold);
+  border-color: var(--argo-gold);
+  color: var(--argo-black);
+  box-shadow: none;
+  font-size: var(--label);
+  font-weight: 500;
+  transform: none;
+}
+html:root .btn-boom:hover { border-color: var(--argo-black); }
+html:root .hero-cta .btn { font-size: var(--label); }
+@media (max-width: 479px) {
+  html:root .lead-form .btn-block { font-size: min(var(--label), 2.9vw); letter-spacing: 0.16em; }
+}
+
+/* ---------- Cuadros con fondo → líneas finas ---------- */
+/* Los bloques redondeados de «método» y el cierre: fuera; una línea arriba. */
+html:root .section.plate::after { display: none; }
+html:root .section.plate { border-top: 1px solid var(--line); }
+@media (max-width: 767px) {
+  html:root .section.plate > .wrap { padding-left: var(--gutter); padding-right: var(--gutter); }
+}
+
+html:root .steps { gap: 0; margin-top: 48px; border-top: 1px solid var(--line-dark); }
+html:root .steps li,
+html:root .section[data-fold]:not([data-open]) .steps li {
+  border: none;
+  border-bottom: 1px solid var(--line-dark);
+  border-radius: 0;
+  background: none;
+  padding: 28px 0;
+}
+html:root .steps li:hover { background: none; translate: none; }
+html:root .steps h3 { font-size: 1.6rem; }
+html:root .proof { border-left: none; border-top: 1px solid var(--line-dark); padding: 32px 0 0; margin-top: 64px; }
+html:root .focus { border-left: none; border-top: 1px solid var(--line); padding: 24px 0 0; }
+
+/* El formulario: sin halo ni sombra, esquinas rectas, campos con borde fino. */
+html:root .form-stage::before { display: none; }
+html:root .form-card,
+html:root .form-card[data-sheet] {
+  border-radius: 0;
+  box-shadow: none;
+}
+html:root .input { border-radius: 0; }
+html:root .field-label { font-size: var(--label); font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; }
+html:root .form-progress { border-radius: 0; height: 1px; }
+html:root .form-title { font-size: 1.9rem; }
+
+html:root .journey-num { border-radius: 0; }
+html:root .work-blob-shape { box-shadow: none; }
