@@ -6,6 +6,8 @@ import './index.css'
 import './styles/argo.css'
 // Trial: the cream theme, active with <html data-theme="cream"> (index.html).
 import './styles/cream.css'
+// Ensayo: estilo editorial (tipografía y forma, mismos colores). Quitar para volver.
+import './styles/editorial.css'
 import App from './App.jsx'
 import { captureLanding } from './lib/landing.js'
 

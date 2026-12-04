@@ -102,8 +102,11 @@ test('fonts are self-hosted: nothing is loaded from Google Fonts', () => {
   for (const source of [...Object.values(built), ...assets.map((file) => read('dist', 'assets', file))]) {
     assert.ok(!/fonts\.(googleapis|gstatic)\.com/.test(source))
   }
-  assert.match(built['/systems'], /\/fonts\/cormorant-garamond-latin-600-normal\.woff2/)
-  assert.match(built['/systems'], /\/fonts\/dm-sans-latin-wght-normal\.woff2/)
+  // The page preloads the two fonts it uses (Bodoni Moda and Inter), both from
+  // this domain, and no longer the Cormorant Garamond / DM Sans it stopped using.
+  assert.match(built['/systems'], /rel="preload" href="\/fonts\/bodoni-moda-latin-opsz-wght-normal\.woff2"/)
+  assert.match(built['/systems'], /rel="preload" href="\/fonts\/inter-latin-wght-normal\.woff2"/)
+  assert.doesNotMatch(built['/systems'], /rel="preload"[^>]*(cormorant|dm-sans)/)
 })
 
 test('the only ways out are the form, WhatsApp, email, Privacy and Terms', () => {

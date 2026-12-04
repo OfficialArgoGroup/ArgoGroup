@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useLang } from '../context/LangContext'
 import Reveal from '../components/Reveal'
+import TeamPhotos from '../components/TeamPhotos'
 
 export default function About() {
   const { t, to } = useLang()
@@ -14,10 +15,16 @@ export default function About() {
           <p className="section-sub">{a.sub}</p>
         </Reveal>
 
-        <div className="about-intro">
-          {a.intro.map((paragraph, index) => (
-            <Reveal as="p" delay={index * 90} key={paragraph}>{paragraph}</Reveal>
-          ))}
+        {/* The intro and, beside it, the team: one figure per person in
+            a.team, so a second photo only needs a second entry. */}
+        <div className="about-lead">
+          <div className="about-intro">
+            {a.intro.map((paragraph, index) => (
+              <Reveal as="p" delay={index * 90} key={paragraph}>{paragraph}</Reveal>
+            ))}
+          </div>
+
+          <TeamPhotos />
         </div>
 
         {/* Same card treatment as the Why ARGO grid. */}
@@ -29,18 +36,6 @@ export default function About() {
             </Reveal>
           ))}
         </div>
-
-        <Reveal className="facts">
-          <h2>{a.factsTitle}</h2>
-          <dl>
-            {a.facts.map((fact) => (
-              <div key={fact.label}>
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
 
         <Reveal className="about-cta">
           <h2>{a.ctaTitle}</h2>

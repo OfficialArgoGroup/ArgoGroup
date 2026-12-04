@@ -3,12 +3,12 @@ export const translations = {
     meta: {
       title: 'Group ARGO | Growth Digital Marketing & AI Technology',
       description:
-        'A 360 growth partner, not an agency: digital marketing, systems, custom software and brand, built around your business. Request a discovery call.',
+        'A 360 growth partner, not an agency: digital marketing, systems, custom technology and brand, built around your business. Request a discovery call.',
       pages: {
         '/': {
           title: 'Group ARGO | Growth Digital Marketing & AI Technology',
           description:
-            'A 360 growth partner, not an agency: digital marketing, systems, custom software and brand, built around your business. Request a discovery call.',
+            'A 360 growth partner, not an agency: digital marketing, systems, custom technology and brand, built around your business. Request a discovery call.',
         },
         '/about': {
           title: 'About Group ARGO | Growth Digital Marketing & AI Technology',
@@ -33,7 +33,7 @@ export const translations = {
         '/contact': {
           title: 'Contact Group ARGO | Growth Digital Marketing & AI',
           description:
-            'Talk to Group ARGO about growing your business: digital marketing, systems, custom software and brand. We reply within 24 hours.',
+            'Talk to Group ARGO about growing your business: digital marketing, systems, custom technology and brand. We reply within 24 hours.',
         },
         '/thank-you': {
           title: 'Thank You | Group ARGO',
@@ -69,16 +69,15 @@ export const translations = {
     },
     about: {
       title: 'About Group ARGO',
-      sub: 'A 360 growth partner: digital marketing, systems, custom software and brand, built around transparency, speed and direct access.',
+      sub: 'A 360 growth partner: digital marketing, systems, custom technology and brand, built around transparency, speed and direct access.',
       intro: [
-        'Group ARGO is a growth partner in digital marketing and AI technology. We can take on the CMO role and run all your digital marketing from one team: strategy, advertising, SEO, content, brand, systems and custom software. We also take on specific projects, shaped around what you need, without you having to outsource all your marketing. We always start from your methodology, and if you don\'t have one yet, we build it with you.',
+        'Group ARGO is a growth partner in digital marketing and AI technology. We can take on the CMO role and run all your digital marketing from one team: strategy, advertising, SEO, content, brand, systems and custom technology. We also take on specific projects, shaped around what you need, without you having to outsource all your marketing. We always start from your methodology, and if you don\'t have one yet, we build it with you.',
         'We work on Barcelona and Miami hours and serve clients worldwide online, in English and Spanish.',
-        'Hugo and Arnau lead ARGO together. You talk directly to the people doing the work, with no middlemen.',
       ],
       sections: [
         {
           title: 'What we do',
-          desc: 'Three connected practices: digital marketing across every channel (strategy, Meta, Google, TikTok and LinkedIn Ads, SEO, content, social and email); AI systems and custom software, from automations and CRM to internal platforms and apps; and creative and brand, from identity to the ads, websites and landing pages our campaigns use.',
+          desc: 'Three connected practices: digital marketing across every channel (strategy, Meta, Google, TikTok and LinkedIn Ads, SEO, content, social and email); AI systems and custom technology, from automations and CRM to internal platforms and apps; and creative and brand, from identity to the ads, websites and landing pages our campaigns use.',
         },
         {
           title: 'How we work',
@@ -93,6 +92,13 @@ export const translations = {
           desc: 'We don\'t work with fixed packages. First we understand your business, then we shape the scope, the tools and the pace around what you need, whether that\'s all your marketing or a specific project.',
         },
       ],
+      // The team beside the intro. Each entry adds a photo with its caption;
+      // the layout makes room for a second one without other changes.
+      // `photo` is the file name in public/team, without size or extension.
+      team: [
+        { name: 'Arnau Rodríguez', role: 'Founder', photo: 'arnau-rodriguez', alt: 'Portrait of Arnau Rodríguez, founder of Group ARGO' },
+        { name: 'Hugo Giménez', role: 'Founder', photo: 'hugo-gimenez', alt: 'Portrait of Hugo Giménez, founder of Group ARGO' },
+      ],
       factsTitle: 'At a glance',
       facts: [
         { label: 'Founders',       value: 'Hugo and Arnau' },
@@ -105,6 +111,8 @@ export const translations = {
       cta: 'Request a discovery call',
     },
     hero: {
+      // The brand motto: the same in both languages, never translated.
+      motto: 'Design Build Grow',
       badge: 'Barcelona · Miami',
       headline: 'ARGO',
       sub: 'One growth team for your marketing, your systems and your brand',
@@ -173,7 +181,7 @@ export const translations = {
         },
         {
           title: 'Technology & AI',
-          summary: 'Your methodology, built into software',
+          summary: 'We build the technology your business needs',
           subtitle: 'We turn the way your business already works into systems: internal platforms, CRM, automations and custom apps. AI is one of the tools, not the product.',
           // «How we operate» on this service's page. Without it (digital
           // marketing) the page uses the general one, t.methodology.items.
@@ -188,13 +196,13 @@ export const translations = {
               heading: 'Process automation',
               headline: 'Less manual work, fewer things falling through the cracks',
               items: [
-                'Automated workflows connecting the tools you already use (n8n, Make, HubSpot)',
+                'Automated workflows connecting the tools you already use',
                 'Leads captured, assigned and followed up without copying data by hand',
                 'Reports and alerts that build themselves',
               ],
             },
             {
-              heading: 'Custom software and internal platforms',
+              heading: 'Custom technology and internal platforms',
               headline: 'Built around your method, not the other way round',
               items: [
                 'Internal platforms, dashboards and apps designed for how your team actually works',
@@ -271,7 +279,7 @@ export const translations = {
       title: 'Why ARGO',
       accent: 'ARGO',
       intro: [
-        'We are a 360 growth partner, not an agency: we take on the CMO role, decide what matters and in what order, and build what that decision needs, from campaigns to systems, software and brand.',
+        'We are a 360 growth partner, not an agency: we take on the CMO role, decide what matters and in what order, and build what that decision needs, from campaigns to systems, custom technology and brand.',
         'Agencies sell closed packages and the client adapts to them. We work the other way around: around your methodology, and if you don\'t have one yet, we build it with you.',
         'You talk directly to the people doing the work. We work from the Barcelona and Miami time zones and serve clients online, worldwide.',
       ],
@@ -325,7 +333,7 @@ export const translations = {
         },
         {
           q: 'Is ARGO an AI company?',
-          a: 'No. We\'re a growth partner. AI is one of the tools we use inside campaigns, systems and software, not the product we sell.',
+          a: 'No. We\'re a growth partner. AI is one of the tools we use inside campaigns, systems and custom technology, not the product we sell.',
         },
         {
           q: 'Do you build the landing pages for your campaigns?',
@@ -394,12 +402,12 @@ export const translations = {
     meta: {
       title: 'Group ARGO | Marketing digital de crecimiento y tecnología de IA',
       description:
-        'Un socio de crecimiento 360, no una agencia: marketing digital, sistemas, software a medida y marca, alrededor de tu negocio. Pide una primera llamada.',
+        'Un socio de crecimiento 360, no una agencia: marketing digital, sistemas, tecnología a medida y marca, alrededor de tu negocio. Pide una primera llamada.',
       pages: {
         '/': {
           title: 'Group ARGO | Marketing digital y tecnología de IA',
           description:
-            'Un socio de crecimiento 360, no una agencia: marketing digital, sistemas, software a medida y marca, alrededor de tu negocio. Pide una primera llamada.',
+            'Un socio de crecimiento 360, no una agencia: marketing digital, sistemas, tecnología a medida y marca, alrededor de tu negocio. Pide una primera llamada.',
         },
         '/about': {
           title: 'Sobre Group ARGO | Marketing digital y tecnología de IA',
@@ -424,7 +432,7 @@ export const translations = {
         '/contact': {
           title: 'Contacta con Group ARGO | Marketing digital e IA',
           description:
-            'Habla con Group ARGO sobre cómo hacer crecer tu negocio: marketing digital, sistemas, software a medida y marca. Respondemos en 24 horas.',
+            'Habla con Group ARGO sobre cómo hacer crecer tu negocio: marketing digital, sistemas, tecnología a medida y marca. Respondemos en 24 horas.',
         },
         '/thank-you': {
           title: 'Gracias | Group ARGO',
@@ -460,16 +468,15 @@ export const translations = {
     },
     about: {
       title: 'Sobre Group ARGO',
-      sub: 'Un socio de crecimiento 360: marketing digital, sistemas, software a medida y marca, construido sobre transparencia, rapidez y acceso directo.',
+      sub: 'Un socio de crecimiento 360: marketing digital, sistemas, tecnología a medida y marca, construido sobre transparencia, rapidez y acceso directo.',
       intro: [
-        'Group ARGO es un socio de crecimiento en marketing digital y tecnología de IA. Podemos asumir el rol de CMO y llevar todo tu marketing digital desde un mismo equipo: estrategia, publicidad, SEO, contenido, marca, sistemas y software a medida. También trabajamos en proyectos concretos, adaptados a lo que necesitas, sin que tengas que externalizar todo tu marketing. Siempre partimos de tu metodología, y si aún no la tienes, la construimos contigo.',
+        'Group ARGO es un socio de crecimiento en marketing digital y tecnología de IA. Podemos asumir el rol de CMO y llevar todo tu marketing digital desde un mismo equipo: estrategia, publicidad, SEO, contenido, marca, sistemas y tecnología a medida. También trabajamos en proyectos concretos, adaptados a lo que necesitas, sin que tengas que externalizar todo tu marketing. Siempre partimos de tu metodología, y si aún no la tienes, la construimos contigo.',
         'Estamos en horario de Barcelona y Miami y trabajamos online con clientes de todo el mundo, en español y en inglés.',
-        'Hugo y Arnau lideran ARGO juntos. Hablas directamente con quienes hacen el trabajo, sin intermediarios.',
       ],
       sections: [
         {
           title: 'Qué hacemos',
-          desc: 'Tres áreas conectadas: marketing digital en todos los canales (estrategia, Meta, Google, TikTok y LinkedIn Ads, SEO, contenido, redes y email); sistemas de IA y software a medida, de las automatizaciones y el CRM a las plataformas internas y las apps; y creatividad y marca, de la identidad a los anuncios, webs y landings que usan nuestras campañas.',
+          desc: 'Tres áreas conectadas: marketing digital en todos los canales (estrategia, Meta, Google, TikTok y LinkedIn Ads, SEO, contenido, redes y email); sistemas de IA y tecnología a medida, de las automatizaciones y el CRM a las plataformas internas y las apps; y creatividad y marca, de la identidad a los anuncios, webs y landings que usan nuestras campañas.',
         },
         {
           title: 'Cómo trabajamos',
@@ -484,6 +491,10 @@ export const translations = {
           desc: 'No trabajamos con paquetes cerrados. Primero entendemos tu negocio y después adaptamos el alcance, las herramientas y el ritmo a lo que necesitas, ya sea todo tu marketing o un proyecto concreto.',
         },
       ],
+      team: [
+        { name: 'Arnau Rodríguez', role: 'Founder', photo: 'arnau-rodriguez', alt: 'Retrato de Arnau Rodríguez, fundador de Group ARGO' },
+        { name: 'Hugo Giménez', role: 'Founder', photo: 'hugo-gimenez', alt: 'Retrato de Hugo Giménez, fundador de Group ARGO' },
+      ],
       factsTitle: 'De un vistazo',
       facts: [
         { label: 'Fundadores',            value: 'Hugo y Arnau' },
@@ -496,6 +507,8 @@ export const translations = {
       cta: 'Pide una primera llamada',
     },
     hero: {
+      // The brand motto: the same in both languages, never translated.
+      motto: 'Design Build Grow',
       badge: 'Barcelona · Miami',
       headline: 'ARGO',
       sub: 'Un solo equipo de crecimiento para tu marketing, tus sistemas y tu marca',
@@ -559,7 +572,7 @@ export const translations = {
         },
         {
           title: 'Tecnología e IA',
-          summary: 'Tu metodología, convertida en software',
+          summary: 'Construimos la tecnología que tu negocio necesita',
           subtitle: 'Convertimos la forma en que ya trabaja tu negocio en sistemas: plataformas internas, CRM, automatizaciones y apps a medida. La IA es una de las herramientas, no el producto.',
           method: [
             { number: '01', title: 'Diagnosticar',      desc: 'Primero tus objetivos. Después tus procesos, tus herramientas, tus datos y dónde se atasca el trabajo o se hace a mano. Hacemos muchas preguntas, y algunas pueden alejarse de lo que venías a pedir.' },
@@ -572,13 +585,13 @@ export const translations = {
               heading: 'Automatización de procesos',
               headline: 'Menos trabajo manual y nada que se quede por el camino',
               items: [
-                'Flujos automáticos que conectan las herramientas que ya usas (n8n, Make, HubSpot)',
+                'Flujos automáticos que conectan las herramientas que ya usas',
                 'Contactos captados, asignados y con seguimiento, sin copiar datos a mano',
                 'Informes y avisos que se generan solos',
               ],
             },
             {
-              heading: 'Software a medida y plataformas internas',
+              heading: 'Tecnología a medida y plataformas internas',
               headline: 'Hecho alrededor de tu método, no al revés',
               items: [
                 'Plataformas internas, paneles y apps diseñados para cómo trabaja de verdad tu equipo',
@@ -655,7 +668,7 @@ export const translations = {
       title: '¿Por qué ARGO?',
       accent: 'ARGO',
       intro: [
-        'Somos un socio de crecimiento 360, no una agencia: asumimos el rol de CMO, decidimos qué importa y en qué orden, y construimos lo que esa decisión necesita, de las campañas a los sistemas, el software y la marca.',
+        'Somos un socio de crecimiento 360, no una agencia: asumimos el rol de CMO, decidimos qué importa y en qué orden, y construimos lo que esa decisión necesita, de las campañas a los sistemas, la tecnología a medida y la marca.',
         'Las agencias venden paquetes cerrados y el cliente se adapta a ellos. Nosotros trabajamos al revés: alrededor de tu metodología, y si todavía no la tienes, la construimos contigo.',
         'Hablas directamente con quienes hacen el trabajo. Trabajamos en los horarios de Barcelona y Miami, y atendemos online a clientes de todo el mundo.',
       ],
@@ -707,7 +720,7 @@ export const translations = {
         },
         {
           q: '¿ARGO es una empresa de IA?',
-          a: 'No. Somos un socio de crecimiento. La IA es una de las herramientas que usamos en campañas, sistemas y software, no el producto que vendemos.',
+          a: 'No. Somos un socio de crecimiento. La IA es una de las herramientas que usamos en campañas, sistemas y tecnología a medida, no el producto que vendemos.',
         },
         {
           q: '¿Hacéis vosotros las landings de las campañas?',

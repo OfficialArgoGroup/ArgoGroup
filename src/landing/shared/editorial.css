@@ -1,0 +1,178 @@
+/* ============================================================
+   Ensayo (rama prueba/estilo-editorial): el estilo editorial de la web
+   principal (src/styles/editorial.css) aplicado a las landings /growth y
+   /systems. Solo tipografía, espacios y forma: ningún color nuevo, solo los
+   tokens de growth.css / systems.css.
+
+   Se importa al principio de growth.css y systems.css, así que sus reglas
+   van antes en la cascada: llevan `html:root` delante para ganar a las de
+   esos archivos. Para volver al diseño anterior, quitar los dos @import.
+   ============================================================ */
+
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('/fonts/bodoni-moda-latin-opsz-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
+}
+
+html:root {
+  --serif: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius: 0;
+  --section-y: 48px;
+  --label: 0.72rem;
+  --track: 0.18em;
+  /* Bodoni Moda en semibold con tamaño óptico bajo: más cuerpo y menos
+     contraste, para que se lea bien. Inter y Playfair ignoran el eje. */
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 11;
+}
+@media (min-width: 768px) {
+  html:root { --section-y: 76px; }
+}
+
+html:root body { font-size: 1rem; line-height: 1.6; }
+
+/* ---------- Títulos: Didone en semibold ---------- */
+html:root :is(
+  .hero-title,
+  .section-title,
+  .moved-line,
+  .form-title,
+  .ticker-row li,
+  .work-name,
+  .num,
+  .steps h3,
+  .proof-title,
+  .meaning-line,
+  .about-closing,
+  .journey-num
+) {
+  font-weight: 600;
+}
+html:root .hero-title {
+  font-size: clamp(2.3rem, 11vw, 2.9rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+html:root .section-title {
+  font-size: clamp(2rem, 8.5vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+@media (min-width: 768px) {
+  html:root .hero-title { font-size: clamp(3rem, 4.8vw, 3.9rem); }
+  html:root .section-title { font-size: clamp(2.5rem, 4.2vw, 3.3rem); }
+}
+html:root .lead { font-size: 1rem; line-height: 1.6; margin-top: 14px; }
+
+/* ---------- Etiquetas en mayúsculas pequeñas ---------- */
+html:root :is(.eyebrow, .cities, .meaning-title, .cities-line, .thanks-eyebrow, .thanks-label) {
+  font-size: var(--label);
+  font-weight: 600;
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+}
+html:root .eyebrow { margin-bottom: 12px; }
+html:root .hero .eyebrow::before { display: none; }
+
+/* ---------- Botones: rectos, borde fino, sin sombra ---------- */
+html:root .btn,
+html:root .tone-dark .btn {
+  border-radius: 0;
+  border-width: 1px;
+  min-height: 52px;
+  padding: 12px 24px;
+  font-size: var(--label);
+  font-weight: 600;
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  box-shadow: none;
+}
+html:root .btn:hover { transform: none; }
+html:root .btn-boom,
+html:root .tone-dark .btn-boom,
+html:root .btn-boom:hover,
+html:root .tone-dark .btn-boom:hover {
+  min-height: 56px;
+  background: var(--argo-gold);
+  border-color: var(--argo-gold);
+  color: var(--argo-black);
+  box-shadow: none;
+  font-size: var(--label);
+  font-weight: 600;
+  transform: none;
+}
+html:root .btn-boom:hover { border-color: var(--argo-black); }
+html:root .hero-cta .btn { font-size: var(--label); }
+@media (max-width: 479px) {
+  html:root .lead-form .btn-block { font-size: min(var(--label), 2.9vw); letter-spacing: 0.12em; }
+}
+
+/* ---------- Cuadros con fondo → líneas finas ---------- */
+/* Los bloques redondeados de «método» y el cierre: fuera; una línea arriba. */
+html:root .section.plate::after { display: none; }
+html:root .section.plate { border-top: 1px solid var(--line); }
+@media (max-width: 767px) {
+  html:root .section.plate > .wrap { padding-left: var(--gutter); padding-right: var(--gutter); }
+}
+
+html:root .steps { gap: 0; margin-top: 24px; border-top: 1px solid var(--line-dark); }
+html:root .steps li,
+html:root .section[data-fold]:not([data-open]) .steps li {
+  border: none;
+  border-bottom: 1px solid var(--line-dark);
+  border-radius: 0;
+  background: none;
+  padding: 16px 0;
+}
+html:root .steps li:hover { background: none; translate: none; }
+html:root .steps h3 { font-size: 1.45rem; }
+html:root .steps p { line-height: 1.55; }
+html:root .proof { border-left: none; border-top: 1px solid var(--line-dark); padding: 20px 0 0; margin-top: 32px; }
+html:root .focus { border-left: none; border-top: 1px solid var(--line); padding: 16px 0 0; margin-top: 24px; }
+html:root .meaning { margin-top: 28px; }
+html:root .rows { margin-top: 20px; }
+html:root .rows li { padding: 12px 0; line-height: 1.55; }
+html:root .work-wrap { margin-top: 20px; }
+
+/* El formulario: sin halo ni sombra, esquinas rectas, campos con borde fino. */
+html:root .form-stage::before { display: none; }
+html:root .form-card,
+html:root .form-card[data-sheet],
+html:root[data-theme] .form-card {
+  border-radius: 0;
+  box-shadow: none;
+}
+html:root .input { border-radius: 0; }
+html:root .field-label { font-size: var(--label); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+html:root .form-progress { border-radius: 0; height: 1px; }
+html:root .form-title { font-size: 1.7rem; }
+
+html:root .journey-num { border-radius: 0; }
+html:root .work-blob-shape { box-shadow: none; }
+
+/* ---------- Revisión en todos los dispositivos ---------- */
+/* Texto corriente a 16 px como mínimo en móvil; la letra pequeña del pie, a 14. */
+@media (max-width: 767px) {
+  html:root :is(.hero-note, .wa-link, .points li, .form-sub, .more-toggle, .consent, .consent-optional, .see-more, .contact) { font-size: 1rem; }
+  html:root .cookie-bar { font-size: 0.875rem; }
+  html:root .footer-inner { font-size: 0.875rem; }
+}
+/* Zonas de toque de 44 px: el enlace de WhatsApp, los botones de cookies y,
+   en pantallas táctiles anchas, el desplegable del formulario. */
+html:root .wa-link { display: inline-flex; align-items: center; min-height: 44px; }
+html:root .cookie-btn { min-height: 44px; }
+@media (pointer: coarse) {
+  html:root .more-toggle { min-height: 44px; }
+}

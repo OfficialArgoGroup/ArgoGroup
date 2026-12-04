@@ -1,6 +1,7 @@
 import { useLang } from '../context/LangContext'
 import Reveal from './Reveal'
 import SectionTitle from './SectionTitle'
+import TeamPhotos from './TeamPhotos'
 import { icons } from './iconSet'
 
 // Positional, like SERVICE_ICONS in Services.jsx: presentation, not copy.
@@ -13,17 +14,22 @@ export default function WhyArgo() {
     <section className="section why" id="why-argo">
       <div className="container">
         <div className="why-grid">
-          <div>
-            <SectionTitle
-              eyebrow={t.whyArgo.eyebrow}
-              title={t.whyArgo.title}
-              accent={t.whyArgo.accent}
-            />
-            <div className="why-intro">
-              {t.whyArgo.intro.map((paragraph) => (
-                <Reveal as="p" key={paragraph}>{paragraph}</Reveal>
-              ))}
+          {/* Ensayo: el título y los párrafos, y a su derecha las fotos del
+              equipo (las mismas de Nosotros). */}
+          <div className="why-top">
+            <div>
+              <SectionTitle
+                eyebrow={t.whyArgo.eyebrow}
+                title={t.whyArgo.title}
+                accent={t.whyArgo.accent}
+              />
+              <div className="why-intro">
+                {t.whyArgo.intro.map((paragraph) => (
+                  <Reveal as="p" key={paragraph}>{paragraph}</Reveal>
+                ))}
+              </div>
             </div>
+            <TeamPhotos className="why-team" sizes="(max-width: 860px) 40vh, 14.25rem" lazy />
           </div>
 
           <div className="why-cards">

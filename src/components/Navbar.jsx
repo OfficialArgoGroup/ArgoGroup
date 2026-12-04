@@ -48,6 +48,20 @@ export default function Navbar() {
 
   const closeMenu = () => setMenuOpen(false)
 
+  // With the mobile menu open, Escape closes it and puts the focus back on the
+  // button that opened it, so a keyboard user does not lose their place.
+  const burgerRef = useRef(null)
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (event) => {
+      if (event.key !== 'Escape') return
+      setMenuOpen(false)
+      burgerRef.current?.focus()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [menuOpen])
+
   return (
     <>
       <nav className={scrolled ? 'nav scrolled' : 'nav'} id="nav" aria-label={site.name}>
@@ -82,6 +96,7 @@ export default function Navbar() {
               {t.nav.cta}
             </AnchorLink>
             <button
+              ref={burgerRef}
               className="nav-burger"
               aria-label={t.nav.cta}
               aria-expanded={menuOpen}
