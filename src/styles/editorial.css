@@ -817,3 +817,9 @@ body {
 .hero.hero-editorial {
   background: linear-gradient(to bottom, #f3efe6 0%, #f3efe6 82%, var(--bg) 100%);
 }
+
+/* ---------- Sin barra de desplazamiento lateral ---------- */
+/* La página se sigue desplazando igual (rueda, trackpad, teclado, táctil);
+   solo deja de verse la barra. */
+html { scrollbar-width: none; }
+::-webkit-scrollbar { display: none; width: 0; height: 0; }
