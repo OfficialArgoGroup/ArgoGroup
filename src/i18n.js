@@ -97,6 +97,7 @@ export const translations = {
       // `photo` is the file name in public/team, without size or extension.
       team: [
         { name: 'Arnau Rodríguez', role: 'Founder', photo: 'arnau-rodriguez', alt: 'Portrait of Arnau Rodríguez, founder of Group ARGO' },
+        { name: 'Hugo Giménez', role: 'Founder', photo: 'hugo-gimenez', alt: 'Portrait of Hugo Giménez, founder of Group ARGO' },
       ],
       factsTitle: 'At a glance',
       facts: [
@@ -492,6 +493,7 @@ export const translations = {
       ],
       team: [
         { name: 'Arnau Rodríguez', role: 'Founder', photo: 'arnau-rodriguez', alt: 'Retrato de Arnau Rodríguez, fundador de Group ARGO' },
+        { name: 'Hugo Giménez', role: 'Founder', photo: 'hugo-gimenez', alt: 'Retrato de Hugo Giménez, fundador de Group ARGO' },
       ],
       factsTitle: 'De un vistazo',
       facts: [
