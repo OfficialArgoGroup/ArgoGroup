@@ -810,3 +810,10 @@ body {
   .hero-h1 { margin-top: clamp(0.9rem, 2.5svh, 1.4rem); max-width: none; }
   .hero-cta { margin-top: clamp(1.1rem, 3svh, 1.75rem); }
 }
+
+/* ---------- Hero: fondo blanco roto ---------- */
+/* El primer pantallazo, en un blanco roto algo más cálido que el crema de
+   la web (#fbf9f5); al pie se funde con él, sin corte. */
+.hero.hero-editorial {
+  background: linear-gradient(to bottom, #f3efe6 0%, #f3efe6 82%, var(--bg) 100%);
+}
