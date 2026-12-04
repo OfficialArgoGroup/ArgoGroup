@@ -161,3 +161,18 @@ html:root .form-title { font-size: 1.7rem; }
 
 html:root .journey-num { border-radius: 0; }
 html:root .work-blob-shape { box-shadow: none; }
+
+/* ---------- Revisión en todos los dispositivos ---------- */
+/* Texto corriente a 16 px como mínimo en móvil; la letra pequeña del pie, a 14. */
+@media (max-width: 767px) {
+  html:root :is(.hero-note, .wa-link, .points li, .form-sub, .more-toggle, .consent, .consent-optional, .see-more, .contact) { font-size: 1rem; }
+  html:root .cookie-bar { font-size: 0.875rem; }
+  html:root .footer-inner { font-size: 0.875rem; }
+}
+/* Zonas de toque de 44 px: el enlace de WhatsApp, los botones de cookies y,
+   en pantallas táctiles anchas, el desplegable del formulario. */
+html:root .wa-link { display: inline-flex; align-items: center; min-height: 44px; }
+html:root .cookie-btn { min-height: 44px; }
+@media (pointer: coarse) {
+  html:root .more-toggle { min-height: 44px; }
+}
