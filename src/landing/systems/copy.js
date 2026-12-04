@@ -20,7 +20,7 @@ export const WHATSAPP_LINK = 'Prefer WhatsApp? Message us →'
 // Section 1 · Hero.
 export const hero = {
   eyebrow: 'ARGO · CUSTOM SYSTEMS, AI AND APPLICATIONS',
-  headline: 'Your methodology, built into software. Stronger, faster, and yours.',
+  headline: 'Your methodology, built into the technology your business needs. Stronger, faster, and yours.',
   subtitle: "Your company has its own way of working. We build the systems that run on it: internal platforms, custom applications and AI inside your processes, connected to the tools you already use, and built from scratch where the right one doesn't exist.",
   // Three differentiators, each with a gold mark: [title, line].
   points: [
@@ -74,7 +74,7 @@ export const work = {
   // [title, text]
   items: [
     ['Your own internal platform.', 'Departments, processes and data in one environment, organized the way your company already works.'],
-    ['Custom applications.', 'For what no software on the market covers.'],
+    ['Custom applications.', 'For what no tool on the market covers.'],
     ['AI inside your processes.', 'Systems that read, draft, sort and file as part of the work, not as a separate tool.'],
     // The brief's fourth block ends in a cut-off fragment ("nd cash in one
     // view, current without anyone exporting a spreadsheet."). Its start is
@@ -86,11 +86,11 @@ export const work = {
 
 // Section 3 · Method and approach.
 export const method = {
-  title: 'We start with how you work. Not with the software.',
+  title: 'We start with how you work. Not with the technology.',
   intro: 'Automating a broken process only makes it break faster. So before we build anything, we look at how your company works, and improve it where it needs it.',
   steps: [
     ['Understand.', 'Who does what, where decisions are made, where information gets stuck.'],
-    ['Rethink.', 'What should change in the process first. Sometimes the answer is a better method, not more software.'],
+    ['Rethink.', 'What should change in the process first. Sometimes the answer is a better method, not more technology.'],
     ['Build.', 'One department at a time, connected to your stack. In use early, not at the end of a long project.'],
     ['Evolve.', 'When your company changes, the system changes with it.'],
   ],
@@ -99,13 +99,13 @@ export const method = {
     ['Your methodology is the brief.', "We don't fit your company into a template. The way you work is what we build around, and improve."],
     ['Built on what you have.', "We keep the tools that work and connect them. We only replace what doesn't fit."],
     ['Delivered in stages.', 'You start using it early, one department at a time, and every stage is reviewed with you before the next.'],
-    ['AI is how we build, not what we sell.', "It's what makes custom software cost less than the problem it solves."],
+    ['AI is how we build, not what we sell.', "It's what makes custom technology cost less than the problem it solves."],
   ],
 }
 
 // Section 4 · Who we are.
 export const about = {
-  title: 'A partner that builds with you. Not a vendor that sells you software.',
+  title: 'A partner that builds with you. Not a vendor that sells you technology.',
   intro: 'ARGO designs and builds the systems companies run on, and the digital marketing on top of them. We operate between Barcelona and Miami, with clients across Europe and the US.',
   rows: [
     ['Scoped to your company.', "No packages and no fixed feature lists. Every proposal is written after we've understood how you operate, and priced for what you actually need."],

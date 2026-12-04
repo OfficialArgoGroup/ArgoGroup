@@ -256,7 +256,7 @@ export function agentInstructions(lang = 'en') {
     '',
     `- Name: ${site.name} (also written ${site.alternateNames.join(', ')})`,
     `- Canonical domain: ${site.url}`,
-    `- What it is: a 360 growth partner: digital marketing, systems and automation, custom software and apps, and brand and creative (descriptor: Growth Digital Marketing & AI Technology)`,
+    `- What it is: a 360 growth partner: digital marketing, systems and automation, custom platforms, tools and apps, and brand and creative (descriptor: Growth Digital Marketing & AI Technology)`,
     `- How it works: around each client's methodology (and builds one with them where none exists); AI is a tool, not the product; results measured on what each new customer costs`,
     `- Where: works from the Barcelona and Miami time zones; clients served online, worldwide`,
     `- Languages: English and Spanish`,
