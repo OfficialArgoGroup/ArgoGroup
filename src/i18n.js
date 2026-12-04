@@ -110,6 +110,8 @@ export const translations = {
       cta: 'Request a discovery call',
     },
     hero: {
+      // The brand motto: the same in both languages, never translated.
+      motto: 'Design. Build. Grow.',
       badge: 'Barcelona · Miami',
       headline: 'ARGO',
       sub: 'One growth team for your marketing, your systems and your brand',
@@ -503,6 +505,8 @@ export const translations = {
       cta: 'Pide una primera llamada',
     },
     hero: {
+      // The brand motto: the same in both languages, never translated.
+      motto: 'Design. Build. Grow.',
       badge: 'Barcelona · Miami',
       headline: 'ARGO',
       sub: 'Un solo equipo de crecimiento para tu marketing, tus sistemas y tu marca',

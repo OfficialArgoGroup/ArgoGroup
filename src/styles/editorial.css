@@ -715,3 +715,89 @@ body {
   .about-lead { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .team { grid-auto-columns: minmax(0, 40svh); }
 }
+
+/* ---------- Hero editorial (Design. Build. Grow.) ---------- */
+/* El lema llena el ancho del contenedor: su tamaño sale del ancho del propio
+   contenedor (unidades cqw). «Design. Build. Grow.» mide 9,47 veces el
+   tamaño de letra en la serif de títulos; se divide por 9,6 para dejar un
+   margen y que nunca desborde. En móvil, una palabra por línea: la más
+   larga («Design.») mide 3,44 veces. */
+.hero.hero-editorial {
+  min-height: 100svh;
+  padding-top: 72px;
+  padding-bottom: 0;
+  justify-content: center;
+  overflow: hidden;
+}
+.hero-editorial .hero-content {
+  container-type: inline-size;
+  display: block;
+  text-align: left;
+  padding-block: clamp(2rem, 6vh, 4rem);
+}
+.hero-motto {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--title-weight);
+  font-size: calc(100cqw / 9.6);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  white-space: nowrap;
+}
+.hero-motto span { display: inline; }
+
+.hero-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1.5rem 3rem;
+  margin-top: clamp(1.5rem, 4vh, 2.75rem);
+  padding-top: clamp(1.25rem, 3vh, 1.75rem);
+  border-top: 1px solid var(--gold);
+}
+.hero-h1 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-body);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-track);
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.hero-lede {
+  margin: 0;
+  max-width: 40rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+.hero-strip-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.9rem;
+}
+.hero-cities {
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+@media (max-width: 640px) {
+  .hero.hero-editorial { padding-top: 72px; justify-content: flex-start; }
+  .hero-editorial .hero-content { padding-block: 1.5rem 1.75rem; }
+  .hero-motto {
+    font-size: min(calc(100cqw / 3.55), 7.5rem);
+    line-height: 0.98;
+    white-space: normal;
+  }
+  .hero-motto span { display: block; }
+  .hero-strip { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 1.5rem; padding-top: 1.1rem; }
+  .hero-strip-side { align-items: stretch; }
+  .hero-strip-side .btn { width: 100%; }
+}
