@@ -823,3 +823,21 @@ body {
    solo deja de verse la barra. */
 html { scrollbar-width: none; }
 ::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* ---------- «¿Por qué ARGO?»: las fotos del equipo a la derecha ---------- */
+/* El título y los párrafos a la izquierda; las dos fotos (las de Nosotros,
+   más pequeñas) a la derecha, con el pie alineado con el último párrafo.
+   Por debajo de 860 px, las fotos van debajo del texto. */
+.why-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: end;
+}
+.why .why-team { grid-auto-columns: minmax(0, 14.25rem); gap: 1.25rem; }
+.why .why-team figcaption { letter-spacing: 0.14em; white-space: nowrap; }
+@media (max-width: 860px) {
+  .why-top { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .why .why-team { grid-auto-columns: minmax(0, 40svh); }
+  .why .why-team figcaption { white-space: normal; }
+}

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useLang } from '../context/LangContext'
 import Reveal from '../components/Reveal'
+import TeamPhotos from '../components/TeamPhotos'
 
 export default function About() {
   const { t, to } = useLang()
@@ -23,22 +24,7 @@ export default function About() {
             ))}
           </div>
 
-          <div className="team">
-            {a.team.map((person, index) => (
-              <Reveal as="figure" className="team-member" delay={150 + index * 110} key={person.name}>
-                <img
-                  src={`/team/${person.photo}-960.webp`}
-                  srcSet={`/team/${person.photo}-480.webp 480w, /team/${person.photo}-960.webp 960w`}
-                  sizes="(max-width: 860px) 40vh, 17rem"
-                  width="960"
-                  height="1200"
-                  alt={person.alt}
-                  decoding="async"
-                />
-                <figcaption>{person.name} — {person.role}</figcaption>
-              </Reveal>
-            ))}
-          </div>
+          <TeamPhotos />
         </div>
 
         {/* Same card treatment as the Why ARGO grid. */}
