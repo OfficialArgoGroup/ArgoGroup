@@ -749,11 +749,14 @@ body {
   white-space: nowrap;
 }
 .hero-motto span { display: inline; }
+/* La raya va de un lado a otro de la pantalla: sale del contenedor (el
+   hero recorta lo que sobra, así que no hay scroll lateral). */
 .hero-rule {
   display: block;
-  width: 3.5rem;
+  align-self: center;
+  width: 100vw;
   height: 1px;
-  margin: clamp(1.25rem, 3.5vh, 2rem) auto;
+  margin: clamp(1.25rem, 3.5vh, 2rem) 0;
   background: var(--gold);
 }
 .hero-brand {
