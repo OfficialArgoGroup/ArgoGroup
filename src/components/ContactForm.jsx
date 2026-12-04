@@ -73,7 +73,10 @@ export default function ContactForm({ servicio = 'otro' }) {
     }
     setErrors(found)
     if (Object.keys(found).length > 0) {
-      document.querySelector('.form-field.has-error input, .form-field.has-error textarea')?.focus()
+      // The first field with an error, by name and in this form: the error
+      // classes are not on the page yet (they arrive with the next render).
+      const first = Object.keys(found)[0]
+      event.currentTarget.querySelector(`[name="${first}"]`)?.focus()
       return
     }
 

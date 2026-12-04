@@ -925,3 +925,45 @@ body:has(.mobile-menu.open) .cookie-banner { visibility: hidden; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid .footer-brand { grid-column: 1 / -1; }
 }
+
+/* ---------- Contraste del dorado en texto pequeño ---------- */
+/* El dorado de la marca (#a8842a) da 3,3:1 sobre el crema: vale para títulos
+   grandes, rayas y fondos, no para texto pequeño (AA pide 4,5:1). El texto
+   pequeño en dorado usa este tono más oscuro, del mismo matiz (42°): 4,95:1
+   sobre el crema y 4,5:1 sobre el blanco roto del hero. Es el mismo criterio
+   que siguen las landings con --argo-gold-ink. */
+:root { --gold-text: #876820; }
+.eyebrow,
+.service-tab .num,
+.service-link .more,
+.feature-card .tagline,
+.form-field label .req,
+.form-consent a,
+.cookie-inner a,
+.legal-page a,
+.legal-back,
+.legal-back:hover,
+.lockup-line,
+.footer h4,
+.facts dt,
+.hero-sub2 strong,
+.why-intro p strong,
+.nav-dropdown-item:hover,
+.nav-dropdown-item:focus-visible,
+.nav-dropdown-item.active,
+.mobile-menu .mobile-menu-sub.active,
+.footer-col a:hover,
+.footer-legal a:hover,
+.footer-legal button:hover,
+.faq-q:hover,
+.marquee-item:hover,
+.thanks-home:hover,
+.btn-ghost:hover,
+:root[data-theme="cream"] .btn-ghost:hover { color: var(--gold-text); }
+/* Botones dorados: el fondo no cambia; el texto pasa del crema (3,3:1) al
+   negro de la web (5,2:1), como en los botones de las landings. */
+.btn-gold,
+.btn-gold:hover { color: var(--text); }
+/* Títulos de las páginas legales: de 23,2 a 24 px, el tamaño a partir del
+   cual un título cuenta como grande (3:1); así siguen en el dorado de siempre. */
+.legal-page h2 { font-size: 1.5rem; }
