@@ -6,8 +6,8 @@ import { ArrowIcon } from './icons'
 /**
  * Ensayo (prueba/estilo-editorial): el hero editorial, todo centrado. El
  * lema de marca en grande (no se traduce, y no es el H1); una raya dorada
- * corta; Group ARGO; la frase de qué es ARGO; el H1 en mayúsculas pequeñas,
- * y el botón principal.
+ * del ancho del lema con Group ARGO en medio; la frase de qué es ARGO; el H1
+ * en mayúsculas pequeñas, y el botón principal.
  *
  * Sin ondas, partículas, cifras, ciudades ni botón secundario. Las cifras siguen en
  * i18n.js: la versión Markdown de la home las usa (src/content/markdown.js).
@@ -27,9 +27,9 @@ export default function Hero() {
           ))}
         </p>
 
-        <span className="hero-rule hero-in" style={{ '--hero-delay': '120ms' }} aria-hidden="true" />
-
-        <p className="hero-brand hero-in" style={{ '--hero-delay': '200ms' }}>Group {t.hero.headline}</p>
+        {/* Group ARGO dentro de la raya dorada: las dos mitades de la raya son
+            ::before y ::after (editorial.css). */}
+        <p className="hero-brand hero-in" style={{ '--hero-delay': '150ms' }}>Group {t.hero.headline}</p>
         <p className="hero-lede hero-in" style={{ '--hero-delay': '280ms' }}>{t.hero.sub}</p>
 
         {/* El H1 de la página (para Google). El lema de arriba es solo visual. */}
