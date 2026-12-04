@@ -377,12 +377,18 @@ ul, ol { list-style: none; }
   transform: translateY(-8px);
   opacity: 0;
   pointer-events: none;
-  transition: transform var(--dur-med) var(--ease-out), opacity var(--dur-med) var(--ease-out);
+  /* Closed, it is also hidden from the keyboard and screen readers: without
+     this, Tab walked through its invisible links. `visibility` switches only
+     once the fade-out has ended, so closing still animates. */
+  visibility: hidden;
+  transition: transform var(--dur-med) var(--ease-out), opacity var(--dur-med) var(--ease-out), visibility 0s linear var(--dur-med);
 }
 .mobile-menu.open {
   transform: translateY(0);
   opacity: 1;
   pointer-events: auto;
+  visibility: visible;
+  transition: transform var(--dur-med) var(--ease-out), opacity var(--dur-med) var(--ease-out), visibility 0s;
 }
 .mobile-menu .nav-link {
   display: block;
