@@ -4,13 +4,12 @@ import AnchorLink from './AnchorLink'
 import { ArrowIcon } from './icons'
 
 /**
- * Ensayo (prueba/estilo-editorial): el hero editorial. Arriba, a todo el
- * ancho, el lema de marca (no se traduce, y no es el H1); pegado debajo, el
- * H1 como subtítulo. Al pie de la pantalla, tras una línea dorada, una
- * franja con la frase de qué es ARGO a la izquierda, y las ciudades y el
- * botón principal a la derecha.
+ * Ensayo (prueba/estilo-editorial): el hero editorial, todo centrado. El
+ * lema de marca en grande (no se traduce, y no es el H1); una raya dorada
+ * corta; Group ARGO; la frase de qué es ARGO; el H1 en mayúsculas pequeñas,
+ * y el botón principal.
  *
- * Sin ondas, partículas, cifras ni botón secundario. Las cifras siguen en
+ * Sin ondas, partículas, cifras, ciudades ni botón secundario. Las cifras siguen en
  * i18n.js: la versión Markdown de la home las usa (src/content/markdown.js).
  */
 export default function Hero() {
@@ -28,20 +27,19 @@ export default function Hero() {
           ))}
         </p>
 
-        {/* El H1 de la página, como subtítulo del lema. */}
-        <h1 className="hero-h1 hero-in" style={{ '--hero-delay': '120ms' }}>{t.hero.sub2}</h1>
+        <span className="hero-rule hero-in" style={{ '--hero-delay': '120ms' }} aria-hidden="true" />
 
-        <div className="hero-strip hero-in" style={{ '--hero-delay': '250ms' }}>
-          <div className="hero-strip-main">
-            <p className="hero-lede">{t.hero.sub}</p>
-          </div>
-          <div className="hero-strip-side">
-            <span className="hero-cities">{t.hero.badge}</span>
-            <AnchorLink id="contact" className="btn btn-gold">
-              <span>{t.hero.cta1}</span>
-              <ArrowIcon />
-            </AnchorLink>
-          </div>
+        <p className="hero-brand hero-in" style={{ '--hero-delay': '200ms' }}>Group {t.hero.headline}</p>
+        <p className="hero-lede hero-in" style={{ '--hero-delay': '280ms' }}>{t.hero.sub}</p>
+
+        {/* El H1 de la página (para Google). El lema de arriba es solo visual. */}
+        <h1 className="hero-h1 hero-in" style={{ '--hero-delay': '360ms' }}>{t.hero.sub2}</h1>
+
+        <div className="hero-cta hero-in" style={{ '--hero-delay': '440ms' }}>
+          <AnchorLink id="contact" className="btn btn-gold">
+            <span>{t.hero.cta1}</span>
+            <ArrowIcon />
+          </AnchorLink>
         </div>
       </div>
     </header>
