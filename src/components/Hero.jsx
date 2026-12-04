@@ -5,9 +5,10 @@ import { ArrowIcon } from './icons'
 
 /**
  * Ensayo (prueba/estilo-editorial): el hero editorial. Arriba, a todo el
- * ancho, el lema de marca (no se traduce, y no es el H1); debajo, tras una
- * línea dorada, una franja con el H1 y la frase de qué es ARGO a la
- * izquierda, y las ciudades y el botón principal a la derecha.
+ * ancho, el lema de marca (no se traduce, y no es el H1); pegado debajo, el
+ * H1 como subtítulo. Al pie de la pantalla, tras una línea dorada, una
+ * franja con la frase de qué es ARGO a la izquierda, y las ciudades y el
+ * botón principal a la derecha.
  *
  * Sin ondas, partículas, cifras ni botón secundario. Las cifras siguen en
  * i18n.js: la versión Markdown de la home las usa (src/content/markdown.js).
@@ -27,9 +28,11 @@ export default function Hero() {
           ))}
         </p>
 
+        {/* El H1 de la página, como subtítulo del lema. */}
+        <h1 className="hero-h1 hero-in" style={{ '--hero-delay': '120ms' }}>{t.hero.sub2}</h1>
+
         <div className="hero-strip hero-in" style={{ '--hero-delay': '250ms' }}>
           <div className="hero-strip-main">
-            <h1 className="hero-h1">{t.hero.sub2}</h1>
             <p className="hero-lede">{t.hero.sub}</p>
           </div>
           <div className="hero-strip-side">
