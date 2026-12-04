@@ -960,10 +960,6 @@ body:has(.mobile-menu.open) .cookie-banner { visibility: hidden; }
 .thanks-home:hover,
 .btn-ghost:hover,
 :root[data-theme="cream"] .btn-ghost:hover { color: var(--gold-text); }
-/* Botones dorados: el fondo no cambia; el texto pasa del crema (3,3:1) al
-   negro de la web (5,2:1), como en los botones de las landings. */
-.btn-gold,
-.btn-gold:hover { color: var(--text); }
 /* Títulos de las páginas legales: de 23,2 a 24 px, el tamaño a partir del
    cual un título cuenta como grande (3:1); así siguen en el dorado de siempre. */
 .legal-page h2 { font-size: 1.5rem; }
