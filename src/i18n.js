@@ -112,7 +112,7 @@ export const translations = {
     },
     hero: {
       // The brand motto: the same in both languages, never translated.
-      motto: 'Design. Build. Grow.',
+      motto: 'Design Build Grow',
       badge: 'Barcelona · Miami',
       headline: 'ARGO',
       sub: 'One growth team for your marketing, your systems and your brand',
@@ -508,7 +508,7 @@ export const translations = {
     },
     hero: {
       // The brand motto: the same in both languages, never translated.
-      motto: 'Design. Build. Grow.',
+      motto: 'Design Build Grow',
       badge: 'Barcelona · Miami',
       headline: 'ARGO',
       sub: 'Un solo equipo de crecimiento para tu marketing, tus sistemas y tu marca',
