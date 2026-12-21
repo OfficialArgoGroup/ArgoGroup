@@ -61,10 +61,54 @@ test('it sends the event to Meta with the IP, the user agent and the shared even
   assert.equal(calls[0].body.test_event_code, undefined)
 })
 
-test('the test event code routes events to Test events', async () => {
+const PREVIEW = 'https://fix-capi-produccion-argo-web.sweet-poetry-73fa.workers.dev'
+const postTo = (site, body, headers = {}) => new Request(`${site}/api/event`, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json', Origin: site, 'User-Agent': 'test-agent', ...headers },
+  body: JSON.stringify(body),
+})
+
+test('on a preview, the test event code routes events to Test events', async () => {
   process.env.META_TEST_EVENT_CODE = 'TEST123'
-  await relay(post(event()), {})
+  await relay(postTo(PREVIEW, event({ event_source_url: `${PREVIEW}/growth` })), {})
   assert.equal(calls[0].body.test_event_code, 'TEST123')
+})
+
+test('on a preview, a request can bring its own test event code', async () => {
+  await relay(postTo(PREVIEW, event({ event_source_url: `${PREVIEW}/growth` }), { 'X-Argo-Test-Event-Code': 'TEST98765' }), {})
+  assert.equal(calls[0].body.test_event_code, 'TEST98765')
+  await relay(postTo(PREVIEW, event({ event_source_url: `${PREVIEW}/growth` }), { 'X-Argo-Test-Event-Code': 'no spaces; or quotes"' }), {})
+  assert.equal(calls[1].body.test_event_code, undefined, 'only a plain code')
+})
+
+test('production never sends to Test events, even with the variable or the header set', async () => {
+  // Previews share production's variables: a code left over from a preview
+  // test must not send every live Lead to Test events.
+  process.env.META_TEST_EVENT_CODE = 'TEST123'
+  await relay(post(event(), { 'X-Argo-Test-Event-Code': 'TEST98765' }), {})
+  assert.equal(calls[0].body.test_event_code, undefined)
+  await relay(postTo('https://groupargous.com', event({ event_source_url: 'https://groupargous.com/growth' })), {})
+  assert.equal(calls[1].body.test_event_code, undefined, 'the bare domain too')
+})
+
+test('every send is logged with the event_id, the status and Meta\'s trace, and nothing personal', async () => {
+  const lines = []
+  const realLog = console.log
+  const realWarn = console.warn
+  console.log = (line) => lines.push(line)
+  console.warn = (line) => lines.push(line)
+  try {
+    reply = () => new Response('{"events_received":1,"fbtrace_id":"AbC123"}', { status: 200 })
+    await relay(post(event()), {})
+    reply = () => new Response('{"error":{"message":"Error validating access token: Session has expired","type":"OAuthException","code":190,"error_subcode":463,"fbtrace_id":"XyZ789"}}', { status: 400 })
+    assert.equal((await relay(post(event()), {})).status, 502)
+  } finally {
+    console.log = realLog
+    console.warn = realWarn
+  }
+  assert.equal(lines[0], '[meta] Contact event_id=6f1c2a3b-0000-4000-8000-000000000001 live: sent, Meta said 200 events_received=1 fbtrace_id=AbC123')
+  assert.equal(lines[1], '[meta] Contact event_id=6f1c2a3b-0000-4000-8000-000000000001 live: refused, Meta said 400 code=190 subcode=463 type=OAuthException message="Error validating access token: Session has expired" fbtrace_id=XyZ789')
+  assert.ok(!lines.join('\n').includes('test-token'), 'never the token')
 })
 
 test('without the Pixel or the token it contacts nobody', async () => {
@@ -96,4 +140,14 @@ test('a Meta error or an unreachable Meta is 502, and the page never waits on it
   assert.equal((await relay(post(event()), {})).status, 502)
   globalThis.fetch = async () => { throw new TypeError('fetch failed') }
   assert.equal((await relay(post(event()), {})).status, 502)
+})
+
+test('previews say whether Meta is set up and took the event; production says nothing', async () => {
+  const onPreview = () => relay(postTo(PREVIEW, event({ event_source_url: `${PREVIEW}/growth` }), { 'X-Argo-Test-Event-Code': 'TEST98765' }), {})
+  assert.equal((await onPreview()).headers.get('X-Argo-Meta'), 'sent')
+  reply = () => new Response('{"error":{"code":190}}', { status: 400 })
+  assert.equal((await onPreview()).headers.get('X-Argo-Meta'), 'refused')
+  delete process.env.META_CAPI_TOKEN
+  assert.equal((await onPreview()).headers.get('X-Argo-Meta'), 'off')
+  assert.equal((await relay(post(event()), {})).headers.get('X-Argo-Meta'), null)
 })

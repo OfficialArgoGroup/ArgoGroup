@@ -13,12 +13,18 @@
 // Served at /api/event by server/worker.js. Environment: see server/meta.js. Without META_PIXEL_ID and
 // META_CAPI_TOKEN it answers 204 and contacts nobody.
 
-import { host, metaConfigured, postToMeta, shortText } from './meta.js'
+import { host, isProduction, metaConfigured, postToMeta, shortText } from './meta.js'
 
 const ALLOWED_EVENTS = new Set(['PageView', 'ViewContent', 'Scroll50', 'FormStart', 'Contact'])
 const MAX_BODY = 4 * 1024
 
-const done = (status) => new Response(null, { status, headers: { 'Cache-Control': 'no-store' } })
+const done = (status, meta) => {
+  const headers = { 'Cache-Control': 'no-store' }
+  // Previews only, to check the Worker's Meta settings from outside:
+  // X-Argo-Meta says off (no Pixel id or token), sent or refused.
+  if (meta) headers['X-Argo-Meta'] = meta
+  return new Response(null, { status, headers })
+}
 
 /** Only flat, small custom data: strings and numbers. */
 function cleanCustomData(data) {
@@ -36,7 +42,8 @@ export default async (request, context) => {
   const origin = request.headers.get('origin')
   if (origin && host(origin) !== ownHost) return done(403)
 
-  if (!metaConfigured()) return done(204)
+  const preview = !isProduction(request.url)
+  if (!metaConfigured()) return done(204, preview ? 'off' : undefined)
 
   const raw = await request.text()
   if (Buffer.byteLength(raw, 'utf8') > MAX_BODY) return done(413)
@@ -65,7 +72,8 @@ export default async (request, context) => {
       fbp: shortText(event.user_data?.fbp),
     },
     custom_data: cleanCustomData(event.custom_data),
-  })
-  return done(sent ? 204 : 502)
+  }, request)
+  const outcome = sent ? 'sent' : 'refused'
+  return done(sent ? 204 : 502, preview ? outcome : undefined)
 }
 
