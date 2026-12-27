@@ -66,6 +66,13 @@ export const translations = {
       contact: 'Contact',
       cta: 'Get in touch',
     },
+    // The call to action, wherever it appears: the closing block of /about and
+    // the button of the homepage hero.
+    cta: {
+      title: 'Tell us about your project',
+      sub: 'We\'ll reply within 24 hours with the next step.',
+      button: 'Let\'s start working together',
+    },
     about: {
       title: 'About Group ARGO',
       sub: 'A 360 growth partner: digital marketing, systems, custom technology and brand, built around transparency, speed and direct access.',
@@ -76,7 +83,7 @@ export const translations = {
       sections: [
         {
           title: 'What we do',
-          desc: 'Three connected practices: digital marketing across every channel (strategy, Meta, Google, TikTok and LinkedIn Ads, SEO, content, social and email); AI systems and custom technology, from automations and CRM to internal platforms and apps; and creative and brand, from identity to the ads, websites and landing pages our campaigns use.',
+          desc: 'Three connected practices: digital marketing across every channel (strategy, Meta, Google, TikTok and LinkedIn Ads, SEO, content, social and email); custom processes, systems and applications, from automations and CRM to internal platforms and apps; and creative and brand, from identity to the ads, websites and landing pages our campaigns use.',
         },
         {
           title: 'How we work',
@@ -105,13 +112,6 @@ export const translations = {
         { label: 'Languages',     value: 'English and Spanish' },
         { label: 'Response time', value: 'Within 24 hours' },
       ],
-      ctaTitle: 'Want to talk?',
-      ctaSub: 'Tell us about your business and we will get back to you within 24 hours.',
-      cta: 'Request a discovery call',
-      // The Work section, at the end of the page. One entry per project, the same in
-      // both languages: { client, sector, done, image, alt }. `image` is a path
-      // in public/, such as '/work/name.webp'. Whatever is missing shows as
-      // `pending`.
     },
     hero: {
       // The brand motto: the same in both languages, never translated.
@@ -120,7 +120,6 @@ export const translations = {
       headline: 'ARGO',
       sub: 'One growth team for your marketing, your systems and your brand',
       sub2: 'Growth Digital Marketing & AI Technology',
-      cta1: 'Request a discovery call',
       cta2: 'Services',
       stats: [
         { value: 'Direct', label: 'No account managers in between' },
@@ -508,6 +507,11 @@ export const translations = {
       contact: 'Contacto',
       cta: 'Contáctanos',
     },
+    cta: {
+      title: 'Cuéntanos tu proyecto',
+      sub: 'Te respondemos en menos de 24 horas con el siguiente paso.',
+      button: 'Empecemos a trabajar juntos',
+    },
     about: {
       title: 'Sobre Group ARGO',
       sub: 'Un socio de crecimiento 360: marketing digital, sistemas, tecnología a medida y marca, construido sobre transparencia, rapidez y acceso directo.',
@@ -518,7 +522,7 @@ export const translations = {
       sections: [
         {
           title: 'Qué hacemos',
-          desc: 'Tres áreas conectadas: marketing digital en todos los canales (estrategia, Meta, Google, TikTok y LinkedIn Ads, SEO, contenido, redes y email); sistemas de IA y tecnología a medida, de las automatizaciones y el CRM a las plataformas internas y las apps; y creatividad y marca, de la identidad a los anuncios, webs y landings que usan nuestras campañas.',
+          desc: 'Tres áreas conectadas: marketing digital en todos los canales (estrategia, Meta, Google, TikTok y LinkedIn Ads, SEO, contenido, redes y email); procesos, sistemas y aplicaciones a medida, de las automatizaciones y el CRM a las plataformas internas y las apps; y creatividad y marca, de la identidad a los anuncios, webs y landings que usan nuestras campañas.',
         },
         {
           title: 'Cómo trabajamos',
@@ -544,10 +548,6 @@ export const translations = {
         { label: 'Idiomas',             value: 'Inglés y español' },
         { label: 'Tiempo de respuesta', value: 'Menos de 24 horas' },
       ],
-      ctaTitle: '¿Hablamos?',
-      ctaSub: 'Háblanos de tu negocio y te responderemos en menos de 24 horas.',
-      cta: 'Pide una primera llamada',
-      // The Work section, at the end of the page.
     },
     hero: {
       // The brand motto: the same in both languages, never translated.
@@ -556,7 +556,6 @@ export const translations = {
       headline: 'ARGO',
       sub: 'Un solo equipo de crecimiento para tu marketing, tus sistemas y tu marca',
       sub2: 'Marketing digital de crecimiento y tecnología de IA',
-      cta1: 'Pide una primera llamada',
       cta2: 'Servicios',
       stats: [
         { value: 'Directo', label: 'Sin account managers de por medio' },

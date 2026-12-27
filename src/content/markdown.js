@@ -101,8 +101,8 @@ function aboutBody(t) {
     ...a.sections.map((section) => `### ${section.title}\n\n${section.desc}`),
     `### ${a.factsTitle}`,
     a.facts.map((fact) => `- **${fact.label}:** ${fact.value}`).join('\n'),
-    `### ${a.ctaTitle}`,
-    `${a.ctaSub} ${canonicalFor('/contact')}`,
+    `### ${t.cta.title}`,
+    `${t.cta.sub} ${canonicalFor('/contact')}`,
   ]
 }
 

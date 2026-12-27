@@ -38,9 +38,9 @@ export default function About() {
         </div>
 
         <Reveal className="about-cta">
-          <h2>{a.ctaTitle}</h2>
-          <p>{a.ctaSub}</p>
-          <Link className="btn btn-gold" to={to('/contact')}>{a.cta}</Link>
+          <h2>{t.cta.title}</h2>
+          <p>{t.cta.sub}</p>
+          <Link className="btn btn-gold" to={to('/contact')}>{t.cta.button}</Link>
         </Reveal>
       </div>
     </main>
