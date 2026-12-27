@@ -1011,9 +1011,10 @@ body:has(.mobile-menu.open) .cookie-banner { visibility: hidden; }
    cual un título cuenta como grande (3:1); así siguen en el dorado de siempre. */
 .legal-page h2 { font-size: 1.5rem; }
 
-/* ---------- Herramientas (/ai-technology) ----------
+/* ---------- Herramientas (/digital-marketing y /ai-technology) ----------
    --k escala a la vez logos, texto, huecos y duración, así la velocidad es la
-   misma en móvil. Duración = ancho de una lista / velocidad. */
+   misma en móvil. Duración = ancho de una lista (--list, src/tools.js) / --speed
+   en px por segundo. */
 .service-page:has(+ .tools) { padding-bottom: 0; }
 .tools { --k: 1; padding-block: 3rem; }
 .tools-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; line-height: 1.2; margin-bottom: 1.75rem; }
@@ -1028,10 +1029,10 @@ body:has(.mobile-menu.open) .cookie-banner { visibility: hidden; }
 .tools-row {
   display: flex;
   width: max-content;
-  animation: tools-scroll calc(var(--tools-time) * var(--k)) linear infinite;
+  animation: tools-scroll calc(var(--list) / var(--speed) * var(--k) * 1s) linear infinite;
 }
-.tools-row:nth-child(1) { --tools-time: 27.6s; }
-.tools-row:nth-child(2) { --tools-time: 36.2s; }
+.tools-row:nth-child(1) { --speed: 60; }
+.tools-row:nth-child(2) { --speed: 50; }
 .tools-list { display: flex; flex: none; list-style: none; margin: 0; padding: 0; }
 .tool {
   display: flex;

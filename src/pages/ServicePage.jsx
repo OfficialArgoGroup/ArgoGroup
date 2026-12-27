@@ -8,7 +8,7 @@ import { SERVICE_PAGES } from '../services.js'
 
 /**
  * A service's own page (/digital-marketing, /ai-technology, /creative-brand):
- * its cards, the tools strip if it has one (AI & Technology), then its own steps («How we operate»), then the site's contact form, sent with the service as `servicio`.
+ * its cards, the tools strip if it has one, then its own steps («How we operate»), then the site's contact form, sent with the service as `servicio`.
  */
 export default function ServicePage({ index }) {
   const { t } = useLang()
@@ -38,7 +38,7 @@ export default function ServicePage({ index }) {
         </div>
       </section>
 
-      {service.toolsTitle && <Tools title={service.toolsTitle} />}
+      {page.tools && <Tools title={service.toolsTitle} rows={page.tools} />}
 
       <Methodology items={service.method} heading={service.methodTitle} />
 

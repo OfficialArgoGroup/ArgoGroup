@@ -210,6 +210,7 @@ export const translations = {
               ],
             },
           ],
+          toolsTitle: 'Platforms and tools we work with',
           methodTitle: { title: 'How we run your marketing', accent: 'run' },
           method: [
             { number: '01', title: 'Analyze', desc: 'We review your channels, your competitors, your tracking and what each customer costs you today.' },
@@ -650,6 +651,7 @@ export const translations = {
               ],
             },
           ],
+          toolsTitle: 'Plataformas y herramientas con las que trabajamos',
           methodTitle: { title: 'Cómo trabajamos tu marketing', accent: 'trabajamos' },
           method: [
             { number: '01', title: 'Analizar', desc: 'Revisamos tus canales, tu competencia, la medición y lo que te cuesta hoy cada cliente.' },
