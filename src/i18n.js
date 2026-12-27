@@ -307,7 +307,7 @@ export const translations = {
           methodTitle: { title: 'How we create your brand', accent: 'create' },
           method: [
             { number: '01', title: 'Audit', desc: 'We review your brand image, your digital presence and your organic content.' },
-            { number: '02', title: 'Define', desc: 'We create the identity, tone and brand book that guide everything else.' },
+            { number: '02', title: 'Define', desc: 'We create the identity, tone and brandbook that guide everything else.' },
             { number: '03', title: 'Build', desc: 'On that foundation, we prepare your website, social media, organic content and creative.' },
             { number: '04', title: 'Activate', desc: 'Once the brand is ready, we move on to paid media to extend its reach.' },
           ],
