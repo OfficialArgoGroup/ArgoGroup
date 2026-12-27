@@ -355,7 +355,7 @@ export const translations = {
       items: [
         {
           q: 'How do we get started?',
-          a: 'We start with a 30–45 minute discovery call to understand your business. It\'s not a sales call. You then fill in a short briefing, we send a proposal within 48 hours of receiving it, and we go through it on a review call. Once you say yes, execution begins within days.',
+          a: 'We start with a discovery call to understand your business. You then fill in a short briefing, we send a proposal within 48 hours of receiving it, and we go through it on a review call. Once you say yes, execution begins within days.',
         },
         {
           q: 'Who will I be working with day-to-day?',
@@ -394,11 +394,11 @@ export const translations = {
     homeContact: {
       title: 'Find out what to fix first.',
       accent: 'first',
-      sub: "Tell us about your business and we'll get back to you within 24 hours to set up a 30–45 minute discovery call. It's not a sales call.",
+      sub: "Tell us about your business and we'll get back to you within 24 hours to set up a discovery call.",
     },
     contactPage: {
       title: "Let's talk",
-      sub: 'We reply within 24 hours. Next comes a 30–45 minute discovery call, which is not a sales call. You then fill in a short briefing, we send a proposal within 48 hours of receiving it, and we go through it together on a review call.',
+      sub: 'We reply within 24 hours. Next comes a discovery call. You then fill in a short briefing, we send a proposal within 48 hours of receiving it, and we go through it together on a review call.',
       whatsapp: 'WhatsApp',
       linkedin: 'LinkedIn',
     },
@@ -784,7 +784,7 @@ export const translations = {
       items: [
         {
           q: '¿Cómo empezamos?',
-          a: 'Empezamos con una primera llamada de 30–45 minutos para entender tu negocio. No es una llamada de venta. Después rellenas un briefing corto, te enviamos la propuesta como máximo 48 horas después de recibirlo y la revisamos juntos en otra llamada. Si dices que sí, empezamos a ejecutar en pocos días.',
+          a: 'Empezamos con una primera llamada para entender tu negocio. Después rellenas un briefing corto, te enviamos la propuesta como máximo 48 horas después de recibirlo y la revisamos juntos en otra llamada. Si dices que sí, empezamos a ejecutar en pocos días.',
         },
         {
           q: '¿Con quién trabajaré en el día a día?',
@@ -823,11 +823,11 @@ export const translations = {
     homeContact: {
       title: 'Descubre qué arreglar primero.',
       accent: 'primero',
-      sub: 'Háblanos de tu negocio y te responderemos en menos de 24 horas para fijar una primera llamada de 30–45 minutos. No es una llamada de venta.',
+      sub: 'Háblanos de tu negocio y te responderemos en menos de 24 horas para fijar una primera llamada.',
     },
     contactPage: {
       title: 'Hablemos',
-      sub: 'Respondemos en menos de 24 horas. Después viene una primera llamada de 30–45 minutos, que no es de venta. Luego rellenas un briefing corto, te enviamos la propuesta como máximo 48 horas después de recibirlo y la revisamos juntos en otra llamada.',
+      sub: 'Respondemos en menos de 24 horas. Después viene una primera llamada. Luego rellenas un briefing corto, te enviamos la propuesta como máximo 48 horas después de recibirlo y la revisamos juntos en otra llamada.',
       whatsapp: 'WhatsApp',
       linkedin: 'LinkedIn',
     },

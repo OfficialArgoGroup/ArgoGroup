@@ -240,7 +240,7 @@ const OUTSIDE_SCOPE = [
 
 const HOW_TO_ENGAGE = [
   'Include the business and market, the channels and approximate monthly ad spend in play, the CRM and tools already in use, and the outcome being targeted. That is what the first call covers, so a message containing it shortens the process.',
-  'The process: a reply within 24 hours, a 30–45 minute discovery call (not a sales call), a short briefing, a proposal within 48 hours of receiving the briefing, and a review call. Execution begins within days of agreeing the plan.',
+  'The process: a reply within 24 hours, a discovery call, a short briefing, a proposal within 48 hours of receiving the briefing, and a review call. Execution begins within days of agreeing the plan.',
   'Pricing: a one-time setup fee plus a monthly fee, adapted to each plan, with the ad budget separate from the fees. No price is given before the discovery call.',
 ]
 
