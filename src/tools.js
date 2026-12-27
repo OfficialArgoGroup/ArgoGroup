@@ -28,6 +28,7 @@ export const TOOLS = {
   'Make': { logo: 'make', w: 34, h: 24 },
   'Meta Ads': { logo: 'meta', w: 35, h: 23 },
   'n8n': { logo: 'n8n', w: 50, h: 20 },
+  'Netlify': { logo: 'netlify', w: 28, h: 28 },
   'Next.js': { logo: 'nextjs', w: 28, h: 28 },
   'Notion': { logo: 'notion', w: 27, h: 28 },
   'Pipedrive': { logo: 'pipedrive', w: 28, h: 28 },
@@ -60,11 +61,11 @@ export const MARKETING_TOOLS = [
 
 export const TECHNOLOGY_TOOLS = [
   {
-    width: 2034,
-    names: ['n8n', 'Claude', 'HubSpot', 'Notion', 'HeyGen', 'Remotion', 'WhatsApp', 'Supabase', 'Codex', 'Google Sheets', 'Higgsfield'],
+    width: 2198,
+    names: ['n8n', 'Claude', 'HubSpot', 'Higgsfield', 'Notion', 'HeyGen', 'Remotion', 'WhatsApp', 'Supabase', 'Codex', 'Google Sheets', 'Netlify'],
   },
   {
     width: 2195,
-    names: ['Make', 'Pipedrive', 'Claude Code', 'GitHub', 'ElevenLabs', 'HyperFrames', 'Next.js', 'ChatGPT', 'Google Analytics', 'Vercel', 'Tag Manager'],
+    names: ['Make', 'ElevenLabs', 'Pipedrive', 'Claude Code', 'GitHub', 'HyperFrames', 'Next.js', 'ChatGPT', 'Google Analytics', 'Vercel', 'Tag Manager'],
   },
 ]
