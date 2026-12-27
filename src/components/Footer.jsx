@@ -1,15 +1,11 @@
 import { Link } from 'react-router-dom'
 import { useLang } from '../context/LangContext'
-import AnchorLink from './AnchorLink'
-import { MENU } from '../sections.js'
-import { InstagramIcon, LinkedInIcon, WhatsAppIcon } from './icons'
+import { InstagramIcon, LinkedInIcon } from './icons'
 import { site } from '../site.js'
 import { ArgoSymbol } from './Logo'
 import Reveal from './Reveal'
 
-const LINKS = MENU.filter(({ footer }) => footer)
-
-/** Two rows: logo, links and contact; then the small print (stacked and centred on phones). */
+/** Two rows: logo and contact details; then the small print (stacked and centred on phones). */
 export default function Footer({ setShowBanner }) {
   const { t, to } = useLang()
 
@@ -26,26 +22,18 @@ export default function Footer({ setShowBanner }) {
             </span>
           </Link>
 
-          <nav className="footer-links" aria-label={t.footer.navLabel}>
-            {LINKS.map(({ key, page, section }) => (section
-              ? <AnchorLink key={key} id={section} page={page}>{t.nav[key]}</AnchorLink>
-              : <Link key={key} to={to(page)}>{t.nav[key]}</Link>))}
-            <Link to={to('/contact')}>{t.nav.contact}</Link>
-          </nav>
+          <a className="footer-contact" href={`mailto:${site.email}`}>
+            <span className="footer-label">Email</span>
+            <span>{site.email}</span>
+          </a>
+          <a className="footer-contact" href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+            <span className="footer-label">WhatsApp</span>
+            <span>{site.telephoneDisplay}</span>
+          </a>
 
-          <div className="footer-contact">
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-            <div className="footer-social">
-              <a href={site.sameAs[0]} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <LinkedInIcon />
-              </a>
-              <a href={site.sameAs[1]} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                <InstagramIcon />
-              </a>
-              <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-                <WhatsAppIcon />
-              </a>
-            </div>
+          <div className="footer-social">
+            <a href={site.sameAs[0]} target="_blank" rel="noopener noreferrer"><LinkedInIcon />LinkedIn</a>
+            <a href={site.sameAs[1]} target="_blank" rel="noopener noreferrer"><InstagramIcon />Instagram</a>
           </div>
         </Reveal>
 

@@ -433,7 +433,6 @@ export const translations = {
       cta:      'Back to home',
     },
     footer: {
-      navLabel:     'Navigation',
       copy:         '© 2026 Group ARGO · Growth Digital Marketing & AI Technology · Barcelona · Miami',
       privacy:      'Privacy Policy',
       terms:        'Terms of Service',
@@ -863,7 +862,6 @@ export const translations = {
       cta:      'Volver al inicio',
     },
     footer: {
-      navLabel:     'Navegación',
       copy:         '© 2026 Group ARGO · Growth Digital Marketing & AI Technology · Barcelona · Miami',
       privacy:      'Política de Privacidad',
       terms:        'Términos de Servicio',
