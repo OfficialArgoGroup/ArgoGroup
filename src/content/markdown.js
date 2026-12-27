@@ -94,6 +94,8 @@ function serviceBody(index) {
 
 function aboutBody(t) {
   const a = t.about
+  // Only real projects: the empty slots are not content.
+  const work = a.work.items.filter((item) => item.client)
   return [
     `## ${a.title}`,
     a.sub,
@@ -103,6 +105,8 @@ function aboutBody(t) {
     a.facts.map((fact) => `- **${fact.label}:** ${fact.value}`).join('\n'),
     `### ${a.ctaTitle}`,
     `${a.ctaSub} ${canonicalFor('/contact')}`,
+    work.length > 0 && `### ${a.work.title}`,
+    ...work.map((item) => `- **${item.client}** (${item.sector}): ${item.done}`),
   ]
 }
 

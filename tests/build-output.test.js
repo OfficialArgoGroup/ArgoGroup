@@ -96,6 +96,20 @@ test('the about page states who, what and where in the raw HTML', () => {
   assert.match(htmlFor('/about'), /"@type": "AboutPage"/, '/about must be typed as AboutPage in JSON-LD')
 })
 
+test('header, mobile menu and footer carry the same six links, in both languages', () => {
+  const paths = ['/digital-marketing', '/ai-technology', '/creative-brand', '/about', '/about#work', '/#faq']
+  for (const [page, prefix] of [['/', ''], ['/about', ''], ['/en/', '/en'], ['/en/about', '/en']]) {
+    const html = page === '/en/' ? read('en/index.html') : htmlFor(page)
+    for (const path of paths) {
+      const links = html.split(`href="${prefix}${path}"`).length - 1
+      assert.ok(links >= 3, `${page}: ${prefix}${path} must be in the header, the mobile menu and the footer`)
+    }
+  }
+  assert.match(htmlFor('/about'), /id="work"/)
+  assert.match(htmlFor('/en/about'), /id="work"/)
+  assert.match(htmlFor('/'), /id="faq"/)
+})
+
 test('the about page is reachable from every other page', () => {
   // A trust anchor nothing links to is one agents will not find.
   for (const route of routes.filter((r) => r.path !== '/thank-you')) {

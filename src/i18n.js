@@ -58,12 +58,12 @@ export const translations = {
       },
     },
     nav: {
-      services: 'Services',
-      method: 'How we operate',
-      why: 'Why ARGO',
-      testimonials: 'Testimonials',
-      faq: 'FAQ',
+      marketing: 'Digital marketing',
+      technology: 'Technology & AI',
+      creative: 'Creative & brand',
       about: 'About',
+      work: 'Work',
+      faq: 'FAQs',
       contact: 'Contact',
       cta: 'Get in touch',
     },
@@ -109,6 +109,16 @@ export const translations = {
       ctaTitle: 'Want to talk?',
       ctaSub: 'Tell us about your business and we will get back to you within 24 hours.',
       cta: 'Request a discovery call',
+      // The Work section, at the end of the page. One entry per project, the same in
+      // both languages: { client, sector, done, image, alt }. `image` is a path
+      // in public/, such as '/work/name.webp'. Whatever is missing shows as
+      // `pending`.
+      work: {
+        title: 'Work',
+        pending: 'Pending',
+        labels: { client: 'Client', sector: 'Sector', done: 'What we did' },
+        items: [{}, {}, {}],
+      },
     },
     hero: {
       // The brand motto: the same in both languages, never translated.
@@ -461,12 +471,12 @@ export const translations = {
       },
     },
     nav: {
-      services: 'Servicios',
-      method: 'Cómo trabajamos',
-      why: 'Por qué ARGO',
-      testimonials: 'Testimonios',
-      faq: 'FAQ',
+      marketing: 'Marketing digital',
+      technology: 'Tecnología e IA',
+      creative: 'Creatividad y marca',
       about: 'Nosotros',
+      work: 'Trabajos',
+      faq: 'FAQs',
       contact: 'Contacto',
       cta: 'Contáctanos',
     },
@@ -509,6 +519,13 @@ export const translations = {
       ctaTitle: '¿Hablamos?',
       ctaSub: 'Háblanos de tu negocio y te responderemos en menos de 24 horas.',
       cta: 'Pide una primera llamada',
+      // The Work section, at the end of the page.
+      work: {
+        title: 'Trabajos',
+        pending: 'Pendiente',
+        labels: { client: 'Cliente', sector: 'Sector', done: 'Qué hicimos' },
+        items: [{}, {}, {}],
+      },
     },
     hero: {
       // The brand motto: the same in both languages, never translated.

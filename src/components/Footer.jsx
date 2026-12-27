@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useLang } from '../context/LangContext'
 import AnchorLink from './AnchorLink'
-import { SECTIONS } from '../sections.js'
+import { MENU } from '../sections.js'
 import { InstagramIcon, LinkedInIcon, WhatsAppIcon } from './icons'
 import { site } from '../site.js'
 import { ArgoSymbol } from './Logo'
@@ -41,12 +41,13 @@ export default function Footer({ setShowBanner }) {
           <Reveal className="footer-col" delay={120}>
             <h4>{t.footer.navTitle}</h4>
             <ul>
-              {SECTIONS.map((section) => (
-                <li key={section.id}>
-                  <AnchorLink id={section.id}>{t.nav[section.key]}</AnchorLink>
+              {MENU.map(({ key, page, section }) => (
+                <li key={key}>
+                  {section
+                    ? <AnchorLink id={section} page={page}>{t.nav[key]}</AnchorLink>
+                    : <Link to={to(page)}>{t.nav[key]}</Link>}
                 </li>
               ))}
-              <li><Link to={to('/about')}>{t.nav.about}</Link></li>
               <li><Link to={to('/contact')}>{t.nav.contact}</Link></li>
             </ul>
           </Reveal>

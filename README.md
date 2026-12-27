@@ -52,7 +52,9 @@ Si abres el proyecto con Claude Code, cada vez que empiezas una sesión descarga
 |---|---|
 | Textos de la web (home, servicios, About, contacto, títulos y descripciones de Google) | `src/i18n.js` |
 | Datos de la empresa (email, teléfono, WhatsApp, dirección web) | `src/site.js` |
-| Secciones de la home y su orden | `src/pages/Home.jsx`, `src/sections.js` |
+| Secciones de la home y su orden | `src/pages/Home.jsx` |
+| Enlaces del menú y del pie | `src/sections.js` (textos en `src/i18n.js`, `nav`) |
+| Proyectos de «Trabajos» (al final de Nosotros) | `src/i18n.js`, `about.work`, en los dos idiomas (imágenes en `public/work/`) |
 | Páginas de cada servicio (`/digital-marketing`, `/ai-technology`, `/creative-brand`): URL y valor `servicio` para el CRM | `src/services.js`, `src/pages/ServicePage.jsx` (textos en `src/i18n.js`) |
 | Páginas | `src/pages/` |
 | Piezas de la página (menú, hero, servicios, formulario, banner de cookies, pie…) | `src/components/` |
