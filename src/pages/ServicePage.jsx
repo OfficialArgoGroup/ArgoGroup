@@ -1,6 +1,5 @@
 import { useLang } from '../context/LangContext'
 import Reveal from '../components/Reveal'
-import { FeatureCard } from '../components/Services'
 import SectionTitle from '../components/SectionTitle'
 import Methodology from '../components/Methodology'
 import ContactCard from '../components/ContactCard'
@@ -8,8 +7,8 @@ import { SERVICE_PAGES } from '../services.js'
 
 /**
  * A service's own page (/digital-marketing, /ai-technology, /creative-brand):
- * what the homepage used to show for it, then «How we operate» for that
- * service, then the site's contact form, sent with the service as `servicio`.
+ * its strategy and what it includes, then its own steps (Methodology), then the
+ * site's contact form, sent with the service as `servicio`.
  */
 export default function ServicePage({ index }) {
   const { t } = useLang()
@@ -27,20 +26,7 @@ export default function ServicePage({ index }) {
           </Reveal>
 
           <p className="service-intro">{service.subtitle}</p>
-          {service.groups ? (
-            <StrategyAndGroups service={service} />
-          ) : (
-            <div className="section-grid">
-              {service.sections.map((section, sectionIndex) => (
-                <FeatureCard
-                  key={section.heading}
-                  icon={page.icons[sectionIndex]}
-                  section={section}
-                  order={sectionIndex}
-                />
-              ))}
-            </div>
-          )}
+          <StrategyAndGroups service={service} />
         </div>
       </section>
 
@@ -55,7 +41,7 @@ export default function ServicePage({ index }) {
   )
 }
 
-/** Digital marketing: the strategy, then organic and paid with equal weight. */
+/** The strategy, then the service's groups side by side with equal weight. */
 function StrategyAndGroups({ service }) {
   const { strategy, groups } = service
 
@@ -68,6 +54,7 @@ function StrategyAndGroups({ service }) {
         {groups.map((group) => (
           <Reveal as="section" className="feature-card" key={group.title}>
             <h2>{group.title}</h2>
+            {group.intro && <p>{group.intro}</p>}
             <ul>
               {group.items.map((item) => (
                 <li key={item.name}><strong>{item.name}:</strong> {item.desc}</li>

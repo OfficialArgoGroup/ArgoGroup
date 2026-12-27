@@ -277,8 +277,9 @@ body {
   margin-bottom: clamp(2rem, 4vw, 3rem);
 }
 
-/* Marketing digital: la estrategia y, debajo, Orgánico y Paid con el mismo
-   peso: dos columnas iguales en ordenador, uno debajo del otro en móvil. */
+/* La estrategia y, debajo, los bloques del servicio con el mismo peso:
+   columnas iguales en ordenador, uno debajo del otro en móvil. Con tres
+   bloques, las columnas empiezan a 1024px: antes no caben bien. */
 .service-strategy {
   border-top: var(--hairline);
   padding-top: 1.35rem;
@@ -290,7 +291,10 @@ body {
   gap: clamp(2.5rem, 5vw, 4rem);
 }
 @media (min-width: 768px) {
-  .service-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-groups:not(:has(> :nth-child(3))) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .service-groups:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(1.5rem, 3vw, 2.75rem); }
 }
 .service-groups h2 {
   font-family: var(--font-display);
@@ -299,6 +303,7 @@ body {
   line-height: 1.15;
   color: var(--text);
 }
+.service-groups .feature-card > p { margin-top: 0.6rem; color: var(--text-soft); }
 .service-groups strong { font-weight: 600; color: var(--text); }
 
 /* Tarjetas → bloques con línea encima. */
