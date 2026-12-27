@@ -256,13 +256,20 @@ body {
 }
 
 /* ---------- Página de servicio ---------- */
+/* Del header (72px, fijo) al título: 40px en móvil y 72px en ordenador. */
+.page.service-page { padding-top: calc(72px + 2.5rem); }
+.service-page h1.section-title { margin-top: 0; }
 .service-page .section-head { margin-bottom: 1.25rem; }
 .service-intro {
   font-size: clamp(1.25rem, 2.2vw, 1.6rem);
   font-weight: 500;
   line-height: 1.4;
   max-width: 48rem;
-  margin-bottom: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 2.5rem;
+}
+@media (min-width: 768px) {
+  .page.service-page { padding-top: calc(72px + 4.5rem); }
+  .service-intro { margin-bottom: 3.5rem; }
 }
 /* En ordenador, todo el ancho del contenido y dos líneas como mucho. */
 @media (min-width: 1024px) {

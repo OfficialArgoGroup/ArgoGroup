@@ -20,7 +20,6 @@ export default function ServicePage({ index }) {
       <section className="page services service-page">
         <div className="container">
           <Reveal className="section-head">
-            <span className="eyebrow">{t.services.eyebrow}</span>
             <h1 className="section-title">{service.title}</h1>
           </Reveal>
 
