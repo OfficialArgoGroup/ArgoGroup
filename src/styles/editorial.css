@@ -595,18 +595,69 @@ main.contact { padding-top: calc(72px + var(--section-y)); }
 #work { scroll-margin-top: calc(72px + 1.5rem - var(--section-y)); }
 
 /* ---------- Pie ---------- */
-.footer { padding-top: 2.5rem; }
-.footer-grid { padding-bottom: 1.5rem; }
-.lockup-line { margin-top: 0.8rem; }
-.footer-tagline { margin-top: 0.6rem; }
-.footer-social { margin-top: 1rem; }
-.lockup-argo { font-family: var(--font-logo); }
-.footer h4 { font-size: var(--label-size); font-weight: var(--label-weight); letter-spacing: var(--label-track); margin-bottom: 0.7rem; }
-.footer-col ul { gap: 0.3rem; }
-.footer-col a,
-.footer-col .loc { font-size: 0.93rem; }
-.footer-col a:hover { padding-left: 0; }
-.footer-bottom { border-color: var(--border); font-size: 0.78rem; letter-spacing: 0.06em; padding-block: 0.9rem; }
+/* Dos filas: logo, enlaces y contacto; debajo, la letra pequeña. Mismos márgenes
+   laterales que la cabecera. Todo cabe en una línea por fila desde 1181px, donde
+   empieza el menú de ordenador; en tablet la segunda fila va en dos líneas, y por
+   debajo de 1024px todo se apila centrado. */
+.footer { border-top: 1px solid var(--border); }
+.footer a,
+.footer button { color: var(--text-muted); transition: color var(--dur-fast); }
+.footer-main {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  column-gap: 1.5rem;
+  padding-block: 1.25rem;
+  font-size: 0.93rem;
+}
+/* El logo principal (brandbook 01): símbolo y GROUP sobre ARGO, a 40px. */
+.lockup { display: inline-flex; align-items: center; justify-self: start; gap: 0.8rem; }
+.lockup-mark { height: 2.5rem; width: auto; color: var(--cream); }
+.lockup-text { display: flex; flex-direction: column; gap: 0.15rem; line-height: 1; }
+.lockup-group { font-size: 0.5rem; font-weight: 500; letter-spacing: 0.42em; text-transform: uppercase; }
+.lockup-argo { font-family: var(--font-logo); font-size: 1.43rem; font-weight: 600; letter-spacing: 0.2em; color: var(--text); }
+.footer-links { display: flex; gap: 2rem; }
+.footer-contact { display: flex; align-items: center; justify-self: end; gap: 0.75rem; }
+.footer-links a,
+.footer-contact a { display: inline-flex; align-items: center; min-height: 44px; }
+/* Zona de 44px por icono; el margen deja el último dibujo en el borde. */
+.footer-social { display: flex; margin-right: -13px; }
+.footer-social a { width: 44px; justify-content: center; }
+.footer-social svg { width: 18px; height: 18px; }
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+  border-top: 1px solid var(--border);
+  padding-block: 0.9rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.footer-legal { display: flex; gap: 1.5rem; }
+.footer-legal button { font-size: inherit; }
+@media (min-width: 1181px) {
+  .footer .container { max-width: none; padding-inline: 2.5rem; }
+  .footer-bottom { white-space: nowrap; }
+}
+@media (max-width: 1180px) {
+  .footer-main { column-gap: 1rem; }
+  .footer-links { gap: 1.25rem; }
+  .footer-bottom p { padding-bottom: 0.5rem; }
+  .footer-bottom { flex-direction: column-reverse; text-align: center; }
+}
+@media (max-width: 1023px) {
+  .footer-main { grid-template-columns: 1fr; justify-items: center; padding-block: 1.5rem 0.5rem; }
+  .lockup { justify-self: center; margin-bottom: 0.5rem; }
+  .footer-links { flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; }
+  .footer-contact { flex-direction: column; justify-self: center; gap: 0; }
+  .footer-social { margin-right: 0; }
+  .footer-legal { flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; }
+}
+/* Dos y dos en móvil, en los dos idiomas. */
+@media (max-width: 640px) {
+  .footer-legal { max-width: 20rem; }
+}
 .social-btn { border-radius: 0; border-color: var(--border); }
 .social-btn:hover { transform: none; box-shadow: none; }
 
@@ -707,10 +758,6 @@ main.contact { padding-top: calc(72px + var(--section-y)); }
   .work { margin-top: 1.75rem; }
   .about-cta { padding-top: 1.75rem; }
   .facts dl { gap: 0.6rem; }
-
-  /* Pie. */
-  .footer { padding-top: 2rem; }
-  .footer-grid { gap: 1.25rem; padding-bottom: 1rem; }
 }
 
 /* Portátiles bajos (≤ 760px de alto): el hero entero, cifras incluidas. */
@@ -911,9 +958,7 @@ html { scrollbar-width: none; }
   .faq-a-inner p,
   .channel .ch-value,
   .form-consent,
-  .footer-tagline,
-  .footer-col a,
-  .footer-col .loc,
+  .footer-main,
   .cookie-inner p,
   .about-intro p,
   .feature-card li { font-size: 1rem; }
@@ -928,7 +973,9 @@ html { scrollbar-width: none; }
   .brand { min-width: 44px; }
   .nav-link { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
   .nav .btn { min-height: 44px; }
-  .footer-legal { flex-wrap: wrap; column-gap: 1.5rem; row-gap: 0; }
+  .footer .lockup { min-height: 44px; }
+  .footer-links a { min-width: 44px; justify-content: center; }
+  .footer-bottom { padding-block: 0.25rem; }
   .footer-legal a,
   .footer-legal button { display: inline-flex; align-items: center; min-height: 44px; }
 }
@@ -963,20 +1010,6 @@ body:has(.mobile-menu.open) .cookie-banner { visibility: hidden; }
   .hero-cta { margin-top: 0.9rem; }
 }
 
-/* Pie en pantallas táctiles: cada enlace mide justo 44 px de alto (antes,
-   unos 56), así la lista no queda tan suelta. */
-@media (pointer: coarse) {
-  .footer-col ul a,
-  .footer-col ul .loc { display: flex; align-items: center; min-height: 44px; padding-block: 0; }
-  .footer-col ul { gap: 0; }
-}
-/* Tablet: la marca arriba y Navegación y Contacto en dos columnas, en lugar
-   de todo en una columna larga. */
-@media (min-width: 641px) and (max-width: 1023px) {
-  .footer-grid { grid-template-columns: 1fr 1fr; }
-  .footer-grid .footer-brand { grid-column: 1 / -1; }
-}
-
 /* ---------- Contraste del dorado en texto pequeño ---------- */
 /* El dorado de la marca (#a8842a) da 3,3:1 sobre el crema: vale para títulos
    grandes, rayas y fondos, no para texto pequeño (AA pide 4,5:1). El texto
@@ -994,14 +1027,11 @@ body:has(.mobile-menu.open) .cookie-banner { visibility: hidden; }
 .legal-page a,
 .legal-back,
 .legal-back:hover,
-.lockup-line,
-.footer h4,
 .facts dt,
 .hero-sub2 strong,
 .why-intro p strong,
-.footer-col a:hover,
-.footer-legal a:hover,
-.footer-legal button:hover,
+.footer a:hover,
+.footer button:hover,
 .faq-q:hover,
 .marquee-item:hover,
 .thanks-home:hover,

@@ -1294,94 +1294,6 @@ ul, ol { list-style: none; }
 }
 .form-success p { color: var(--text-muted); max-width: 26rem; }
 
-/* ---------- Footer ---------- */
-.footer {
-  border-top: 1px solid var(--border-soft);
-  background: var(--surface);
-  padding-top: 4rem;
-}
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr;
-  gap: clamp(2rem, 5vw, 4rem);
-  padding-bottom: 3rem;
-}
-/* Primary logo, brandbook 01: the crescent symbol, then GROUP (tracked
-   Inter) over ARGO (Playfair SemiBold), no rule between. The gold descriptor
-   sits underneath, outside the logo's clear space. */
-.lockup {
-  display: inline-flex;
-  align-items: center;
-  gap: 1.1rem;
-  color: var(--cream);
-}
-.lockup-mark { height: 3.4rem; width: auto; }
-.lockup-text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  line-height: 1;
-}
-.lockup-group {
-  font-size: 0.66rem;
-  font-weight: 500;
-  letter-spacing: 0.42em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-.lockup-argo {
-  font-family: var(--font-display);
-  font-size: 1.95rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  color: var(--text);
-}
-.lockup-line {
-  margin-top: 1.2rem;
-  font-size: 0.66rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-.footer-tagline { margin-top: 1rem; color: var(--text-muted); max-width: 24rem; font-size: 0.95rem; }
-.footer-social { display: flex; gap: 0.7rem; margin-top: 1.5rem; }
-
-.footer h4 {
-  font-size: 0.78rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 1.2rem;
-  font-weight: 600;
-}
-.footer-col ul { display: grid; gap: 0.7rem; }
-.footer-col a {
-  color: var(--text-muted);
-  font-size: 0.93rem;
-  transition: color var(--dur-fast), padding-left var(--dur-fast) var(--ease-out);
-}
-.footer-col a:hover { color: var(--gold); padding-left: 5px; }
-.footer-col .loc { color: var(--text-muted); font-size: 0.93rem; }
-
-.footer-bottom {
-  border-top: 1px solid var(--border-soft);
-  padding-block: 1.4rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  font-size: 0.83rem;
-  color: var(--text-muted);
-}
-.footer-legal { display: flex; gap: 1.5rem; }
-
-.footer-legal a,
-.footer-legal button { color: var(--text-muted); font-size: inherit; transition: color var(--dur-fast); }
-.footer-legal a:hover,
-.footer-legal button:hover { color: var(--gold); }
-
 /* ---------- Botón flotante WhatsApp ---------- */
 .wa-float {
   position: fixed;
@@ -1536,7 +1448,6 @@ ul, ol { list-style: none; }
 
   .contact-card { grid-template-columns: 1fr; }
   .t-slide { flex-basis: 100%; }
-  .footer-grid { grid-template-columns: 1fr; gap: 2.25rem; }
   .method-item { grid-template-columns: 3.6rem 1fr; gap: 1.1rem; }
 }
 
@@ -1791,24 +1702,6 @@ html.static-test .hero { min-height: 820px; }
 @media (pointer: coarse) {
   .lang-toggle button { min-height: 44px; }
 }
-/* Los enlaces del footer miden 18px de alto: con la separación del grid dan
-   unos 37px de zona pulsable, por debajo del mínimo cómodo en pantalla táctil.
-   Se les da altura real sin tocar el ritmo visual en escritorio. */
-@media (pointer: coarse) {
-  .footer-col ul { gap: 0; }
-  .footer-col ul a,
-  .footer-col ul .loc {
-    display: block;
-    padding-block: 0.7rem;
-  }
-  .footer-legal a,
-  .footer-legal button {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-}
-
 /* En pantalla táctil la casilla de consentimiento y el "volver" de las páginas
    legales son los dos controles sueltos que se quedaban pequeños. La etiqueta
    de la casilla ya es pulsable; esto es para quien apunta a la casilla. */
