@@ -62,7 +62,6 @@ export const translations = {
       technology: 'Technology & AI',
       creative: 'Creative & brand',
       about: 'About',
-      work: 'Work',
       faq: 'FAQs',
       contact: 'Contact',
       cta: 'Get in touch',
@@ -113,12 +112,6 @@ export const translations = {
       // both languages: { client, sector, done, image, alt }. `image` is a path
       // in public/, such as '/work/name.webp'. Whatever is missing shows as
       // `pending`.
-      work: {
-        title: 'Work',
-        pending: 'Pending',
-        labels: { client: 'Client', sector: 'Sector', done: 'What we did' },
-        items: [{}, {}, {}],
-      },
     },
     hero: {
       // The brand motto: the same in both languages, never translated.
@@ -512,7 +505,6 @@ export const translations = {
       technology: 'Tecnología e IA',
       creative: 'Creatividad y marca',
       about: 'Nosotros',
-      work: 'Trabajos',
       faq: 'FAQs',
       contact: 'Contacto',
       cta: 'Contáctanos',
@@ -557,12 +549,6 @@ export const translations = {
       ctaSub: 'Háblanos de tu negocio y te responderemos en menos de 24 horas.',
       cta: 'Pide una primera llamada',
       // The Work section, at the end of the page.
-      work: {
-        title: 'Trabajos',
-        pending: 'Pendiente',
-        labels: { client: 'Cliente', sector: 'Sector', done: 'Qué hicimos' },
-        items: [{}, {}, {}],
-      },
     },
     hero: {
       // The brand motto: the same in both languages, never translated.

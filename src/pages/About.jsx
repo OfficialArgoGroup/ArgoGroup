@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useLang } from '../context/LangContext'
 import Reveal from '../components/Reveal'
-import SectionTitle from '../components/SectionTitle'
 import TeamPhotos from '../components/TeamPhotos'
 
 export default function About() {
@@ -43,36 +42,7 @@ export default function About() {
           <p>{a.ctaSub}</p>
           <Link className="btn btn-gold" to={to('/contact')}>{a.cta}</Link>
         </Reveal>
-
-        <Work work={a.work} />
       </div>
     </main>
-  )
-}
-
-/** The projects. What is not in src/i18n.js yet shows as pending. */
-function Work({ work }) {
-  const { title, pending, labels, items } = work
-
-  return (
-    <section className="work" id="work">
-      <SectionTitle center title={title} />
-      <div className="work-grid">
-        {items.map((item, index) => (
-          <Reveal as="article" className="work-item" delay={index * 110} key={index}>
-            {item.image
-              ? <img className="work-image" src={item.image} alt={item.alt ?? ''} loading="lazy" decoding="async" />
-              : <div className="work-image">{pending}</div>}
-            <h3><span className="sr-only">{labels.client}: </span>{item.client ?? pending}</h3>
-            <dl>
-              <dt>{labels.sector}</dt>
-              <dd>{item.sector ?? pending}</dd>
-              <dt>{labels.done}</dt>
-              <dd>{item.done ?? pending}</dd>
-            </dl>
-          </Reveal>
-        ))}
-      </div>
-    </section>
   )
 }

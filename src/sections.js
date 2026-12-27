@@ -7,7 +7,6 @@ export const MENU = [
   { key: 'technology', page: '/ai-technology' },
   { key: 'creative', page: '/creative-brand' },
   { key: 'about', page: '/about', footer: true },
-  { key: 'work', page: '/about', section: 'work', footer: true },
   { key: 'faq', page: '/', section: 'faq', footer: true },
 ]
 

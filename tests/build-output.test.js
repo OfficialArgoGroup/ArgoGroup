@@ -96,8 +96,8 @@ test('the about page states who, what and where in the raw HTML', () => {
   assert.match(htmlFor('/about'), /"@type": "AboutPage"/, '/about must be typed as AboutPage in JSON-LD')
 })
 
-test('header and mobile menu carry the same six links, and the footer the last three, in both languages', () => {
-  const paths = ['/digital-marketing', '/ai-technology', '/creative-brand', '/about', '/about#work', '/#faq']
+test('header and mobile menu carry the same five links, and the footer the last two, in both languages', () => {
+  const paths = ['/digital-marketing', '/ai-technology', '/creative-brand', '/about', '/#faq']
   for (const [page, prefix] of [['/', ''], ['/about', ''], ['/en/', '/en'], ['/en/about', '/en']]) {
     const html = page === '/en/' ? read('en/index.html') : htmlFor(page)
     for (const path of paths) {
@@ -105,12 +105,10 @@ test('header and mobile menu carry the same six links, and the footer the last t
       assert.ok(links >= 2, `${page}: ${prefix}${path} must be in the header and the mobile menu`)
     }
     const footer = html.slice(html.indexOf('<footer class="footer"'), html.indexOf('</footer>'))
-    for (const path of ['/about', '/about#work', '/#faq', '/contact']) {
+    for (const path of ['/about', '/#faq', '/contact']) {
       assert.ok(footer.includes(`href="${prefix}${path}"`), `${page}: ${prefix}${path} must be in the footer`)
     }
   }
-  assert.match(htmlFor('/about'), /id="work"/)
-  assert.match(htmlFor('/en/about'), /id="work"/)
   assert.match(htmlFor('/'), /id="faq"/)
 })
 
