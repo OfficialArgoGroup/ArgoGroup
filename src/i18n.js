@@ -3,12 +3,12 @@ export const translations = {
     meta: {
       title: 'Group ARGO | Growth Digital Marketing & AI Technology',
       description:
-        'A 360 growth partner, not an agency: digital marketing, systems, custom technology and brand, built around your business. Request a discovery call.',
+        'A 360 growth partner, not an agency: digital marketing, systems, custom technology and brand, built around your business. Tell us about your project.',
       pages: {
         '/': {
           title: 'Group ARGO | Growth Digital Marketing & AI Technology',
           description:
-            'A 360 growth partner, not an agency: digital marketing, systems, custom technology and brand, built around your business. Request a discovery call.',
+            'A 360 growth partner, not an agency: digital marketing, systems, custom technology and brand, built around your business. Tell us about your project.',
         },
         '/about': {
           title: 'About Group ARGO | Growth Digital Marketing & AI Technology',
@@ -444,12 +444,12 @@ export const translations = {
     meta: {
       title: 'Group ARGO | Marketing digital de crecimiento y tecnología de IA',
       description:
-        'Un socio de crecimiento 360, no una agencia: marketing digital, sistemas, tecnología a medida y marca, alrededor de tu negocio. Pide una primera llamada.',
+        'Un socio de crecimiento 360, no una agencia: marketing digital, sistemas, tecnología a medida y marca, alrededor de tu negocio. Cuéntanos tu proyecto.',
       pages: {
         '/': {
           title: 'Group ARGO | Marketing digital y tecnología de IA',
           description:
-            'Un socio de crecimiento 360, no una agencia: marketing digital, sistemas, tecnología a medida y marca, alrededor de tu negocio. Pide una primera llamada.',
+            'Un socio de crecimiento 360, no una agencia: marketing digital, sistemas, tecnología a medida y marca, alrededor de tu negocio. Cuéntanos tu proyecto.',
         },
         '/about': {
           title: 'Sobre Group ARGO | Marketing digital y tecnología de IA',
