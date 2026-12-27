@@ -5,11 +5,12 @@ import SectionTitle from './SectionTitle'
 /**
  * «How we operate»: the four steps side by side (stacked on phones, see
  * .method-list in argo.css). The homepage shows the general steps; a service
- * page passes its own.
+ * page passes its own, and its own heading (`heading`: { title, accent }).
  */
-export default function Methodology({ items }) {
+export default function Methodology({ items, heading }) {
   const { t } = useLang()
   const steps = items ?? t.methodology.items
+  const { title, accent } = heading ?? t.methodology
 
   return (
     <section className="section method" id="how-we-operate">
@@ -17,8 +18,8 @@ export default function Methodology({ items }) {
         <SectionTitle
           center
           eyebrow={t.methodology.eyebrow}
-          title={t.methodology.title}
-          accent={t.methodology.accent}
+          title={title}
+          accent={accent}
         />
 
         <div className="method-list">

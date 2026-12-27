@@ -156,7 +156,13 @@ test('each service page has its cards, its own «How we operate» and the contac
     const html = htmlFor(page.path)
     const text = visibleText(html)
     assert.match(html, new RegExp(`<h1[^>]*>${service.title}</h1>`), `${page.path}: the service is the H1`)
-    for (const section of service.sections) {
+    if (service.strategy) assert.ok(text.includes(service.strategy.text), `${page.path}: missing the strategy`)
+    for (const group of service.groups ?? []) {
+      assert.ok(html.includes(`<h2>${group.title}</h2>`), `${page.path}: missing block ${group.title}`)
+      for (const item of group.items) assert.ok(text.includes(item.desc), `${page.path}: missing ${item.name}`)
+    }
+    if (service.methodTitle) assert.ok(html.includes(`aria-label="${service.methodTitle.title}"`), `${page.path}: missing its own steps heading`)
+    for (const section of service.sections ?? []) {
       assert.ok(text.includes(section.heading), `${page.path}: missing card ${section.heading}`)
     }
     for (const step of service.method ?? t.methodology.items) {

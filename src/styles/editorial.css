@@ -277,6 +277,30 @@ body {
   margin-bottom: clamp(2rem, 4vw, 3rem);
 }
 
+/* Marketing digital: la estrategia y, debajo, Orgánico y Paid con el mismo
+   peso: dos columnas iguales en ordenador, uno debajo del otro en móvil. */
+.service-strategy {
+  border-top: var(--hairline);
+  padding-top: 1.35rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.service-strategy .section-title { margin-top: 0; }
+.service-groups {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+@media (min-width: 768px) {
+  .service-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.service-groups h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  font-weight: var(--title-weight);
+  line-height: 1.15;
+  color: var(--text);
+}
+.service-groups strong { font-weight: 600; color: var(--text); }
+
 /* Tarjetas → bloques con línea encima. */
 .section-grid { gap: clamp(2rem, 3.5vw, 2.75rem) clamp(1.5rem, 4vw, 3.5rem); }
 .feature-card,

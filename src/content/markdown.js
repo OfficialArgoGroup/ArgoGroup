@@ -61,9 +61,9 @@ function homeBody(t) {
   return blocks
 }
 
-function methodBlocks(t, items) {
+function methodBlocks(t, items, title = t.methodology.title) {
   return [
-    `## ${t.methodology.title}`,
+    `## ${title}`,
     items.map((item) => `### ${item.number}. ${item.title}\n\n${item.desc}`).join('\n\n'),
   ]
 }
@@ -72,12 +72,17 @@ function serviceBody(index) {
   return (t) => {
     const service = t.services.items[index]
     const blocks = [`## ${service.title}`, `_${service.subtitle}_`]
-    for (const section of service.sections) {
+    if (service.strategy) blocks.push(`### ${service.strategy.title}`, service.strategy.text)
+    for (const group of service.groups ?? []) {
+      blocks.push(`### ${group.title}`)
+      blocks.push(group.items.map((item) => `- **${item.name}:** ${item.desc}`).join('\n'))
+    }
+    for (const section of service.sections ?? []) {
       blocks.push(`### ${section.heading}`)
       blocks.push(section.headline)
       blocks.push(section.items.map((item) => `- ${item}`).join('\n'))
     }
-    blocks.push(...methodBlocks(t, service.method ?? t.methodology.items))
+    blocks.push(...methodBlocks(t, service.method ?? t.methodology.items, service.methodTitle?.title))
     blocks.push(`## ${t.homeContact.title}`)
     blocks.push(t.homeContact.sub)
     const f = t.contactForm

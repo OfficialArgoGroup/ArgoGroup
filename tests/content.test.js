@@ -176,6 +176,11 @@ test('every service has a page, and English and Spanish have the same steps', ()
     const es = translations.es.services.items[index]
     assert.equal(Boolean(service.method), Boolean(es.method), `${service.title}: own steps in one language only`)
     if (service.method) assert.equal(service.method.length, es.method.length)
+    assert.deepEqual(
+      service.groups?.map((group) => group.items.length),
+      es.groups?.map((group) => group.items.length),
+      `${service.title}: different blocks in English and Spanish`,
+    )
   })
 })
 

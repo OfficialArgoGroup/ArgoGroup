@@ -16,9 +16,9 @@ export const translations = {
             'Group ARGO is a 360 growth partner for digital marketing and AI technology, working with businesses worldwide from Barcelona and Miami.',
         },
         '/digital-marketing': {
-          title: 'Digital Marketing | Group ARGO',
+          title: 'Digital Marketing: Organic and Paid | Group ARGO',
           description:
-            'One growth plan across every channel: strategy, ads, SEO, content, social and email, measured on what each new customer costs.',
+            'One plan for organic and paid: strategy, social media, content, SEO and GEO, email, Social Ads, SEM and AI ads.',
         },
         '/ai-technology': {
           title: 'Technology & AI | Group ARGO',
@@ -139,52 +139,54 @@ export const translations = {
           // `summary`: the short line on the homepage block. `subtitle`: the
           // line under the title on the service's own page.
           summary: '360 growth across every channel, measured on what each customer costs',
-          subtitle: 'One growth plan across every channel: strategy, ads, SEO, content, social and email, measured on what each new customer costs.',
-          sections: [
+          subtitle: 'One plan for organic and paid.',
+          // Digital marketing has its own structure (src/pages/ServicePage.jsx):
+          // `strategy`, then `groups` side by side, instead of `sections`.
+          strategy: {
+            title: 'Marketing strategy',
+            accent: 'strategy',
+            text: 'We study your business, your competitors and your numbers. From there we set the channels, the messages, the budget and the goals for each quarter.',
+          },
+          groups: [
             {
-              heading: 'Strategy and planning',
-              headline: 'A plan built around your business, not around a channel',
+              title: 'Organic',
               items: [
-                'We start from your goals, margins and sales cycle, and decide which channels deserve your budget',
-                'A quarterly plan aligned with your sales calendar, launches and seasonality',
-                'Clear targets from day one: cost per customer, not clicks or followers',
+                { name: 'Content strategy', desc: 'we define the topics, the formats and the role of each platform.' },
+                { name: 'Social media', desc: 'we plan, adapt and publish content on each channel, and review what works.' },
+                { name: 'Creation and editing', desc: 'we turn your material into videos, designs and copy ready to publish.' },
+                { name: 'Processes', desc: 'we organize the calendar, reviews and publishing so content goes out consistently.' },
+                { name: 'Brand', desc: 'we create or apply your brandbook so everything is recognizably yours.' },
+                { name: 'SEO and GEO', desc: 'we work on your website, content and data so you show up on Google and in ChatGPT and Gemini answers.' },
+                { name: 'Email marketing', desc: 'we design campaigns and automated sequences for every stage of the customer journey.' },
               ],
             },
             {
-              heading: 'Paid media',
-              headline: 'All your ad spend tied to a result',
+              title: 'Paid',
               items: [
-                'Meta, Google, TikTok and LinkedIn Ads, chosen by where your customers are',
-                'Campaigns reviewed every day: budget, audiences and creative adjusted as the data comes in',
-                'Ads, messages and audiences tested against each other to find what brings customers',
+                { name: 'Social Ads', desc: 'we create and manage campaigns on Meta, TikTok and LinkedIn, depending on where your customers are.' },
+                { name: 'SEM', desc: 'we choose the searches, write the ads and adjust the bids in Google Ads.' },
+                { name: 'AI ads', desc: 'we set up and manage campaigns on ChatGPT and Copilot.' },
+                { name: 'Sales funnels', desc: 'we design the whole journey, from the ad to the landing page, the follow-up and the sale.' },
+                { name: 'Ad content', desc: 'we design and edit each piece for its format and placement.' },
+                { name: 'Testing and optimization', desc: 'we compare messages, audiences and creatives, and move the budget toward what works.' },
+                { name: 'Ongoing analysis', desc: 'we measure every campaign through to the sale and explain it in a clear report.' },
               ],
             },
-            {
-              heading: 'Organic growth',
-              headline: 'Demand that keeps coming without paying for every click',
-              items: [
-                'SEO and content that reach people already searching for what you sell',
-                'Social media and content creation that keep your brand present between campaigns',
-                'Email and automated sequences that turn contacts into repeat customers',
-              ],
-            },
-            {
-              heading: 'Conversion and measurement',
-              headline: 'Traffic only matters if it becomes revenue',
-              items: [
-                'Landing pages and forms designed and built to convert',
-                'Tracking set up properly (pixel, conversions API, CRM) so every sale traces back to its source',
-                'Monthly reporting in plain language: what worked, what didn\'t and what we change next',
-              ],
-            },
+          ],
+          // «How we operate» on this service's page: `method` are its steps and
+          // `methodTitle` its heading. Without them, the general t.methodology.
+          methodTitle: { title: 'How we run your marketing', accent: 'run' },
+          method: [
+            { number: '01', title: 'Analyze', desc: 'We review your channels, your competitors, your tracking and what each customer costs you today.' },
+            { number: '02', title: 'Plan', desc: 'We decide what to work on in organic and paid, with goals, a budget and a calendar.' },
+            { number: '03', title: 'Launch', desc: 'We get the tracking, website and content ready. Then we switch on the campaigns.' },
+            { number: '04', title: 'Optimize', desc: 'We test, compare and shift the effort toward what brings in customers.' },
           ],
         },
         {
           title: 'Technology & AI',
           summary: 'We build the technology your business needs',
           subtitle: 'We turn the way your business already works into systems: internal platforms, CRM, automations and custom apps. AI is one of the tools, not the product.',
-          // «How we operate» on this service's page. Without it (digital
-          // marketing) the page uses the general one, t.methodology.items.
           method: [
             { number: '01', title: 'Diagnose',             desc: 'Your goals first. Then your processes, your tools, your data and where work gets stuck or done by hand. We ask a lot of questions, and some may move away from what you came to ask for.' },
             { number: '02', title: 'Decide and design',    desc: 'What to automate, what to connect, what to build from scratch and what to leave as it is. If a tool you already have covers it, we say so.' },
@@ -415,9 +417,9 @@ export const translations = {
             'Group ARGO es un socio de crecimiento 360 en marketing digital y tecnología de IA. Trabajamos desde Barcelona y Miami con clientes de todo el mundo, en inglés y español.',
         },
         '/digital-marketing': {
-          title: 'Marketing digital | Group ARGO',
+          title: 'Marketing digital: orgánico y paid | Group ARGO',
           description:
-            'Un solo plan de crecimiento en todos los canales: estrategia, anuncios, SEO, contenido, redes y email, medido por lo que cuesta cada cliente nuevo.',
+            'Un solo plan para lo orgánico y lo pagado: estrategia, redes, contenido, SEO y GEO, email, Social Ads, SEM y anuncios en IA.',
         },
         '/ai-technology': {
           title: 'Tecnología e IA | Group ARGO',
@@ -530,44 +532,44 @@ export const translations = {
         {
           title: 'Marketing digital',
           summary: 'Crecimiento 360 en todos los canales, medido por lo que cuesta cada cliente',
-          subtitle: 'Un solo plan de crecimiento en todos los canales: estrategia, anuncios, SEO, contenido, redes y email, medido por lo que cuesta cada cliente nuevo.',
-          sections: [
+          subtitle: 'Un solo plan para lo orgánico y lo pagado.',
+          strategy: {
+            title: 'Estrategia de marketing',
+            accent: 'marketing',
+            text: 'Estudiamos tu negocio, tu competencia y tus números. Con eso definimos los canales, los mensajes, el presupuesto y los objetivos de cada trimestre.',
+          },
+          groups: [
             {
-              heading: 'Estrategia y planificación',
-              headline: 'Un plan pensado para tu negocio, no para un canal',
+              title: 'Orgánico',
               items: [
-                'Partimos de tus objetivos, tus márgenes y tu ciclo de venta, y decidimos qué canales merecen tu presupuesto',
-                'Un plan trimestral alineado con tu calendario de ventas, tus lanzamientos y tu estacionalidad',
-                'Objetivos claros desde el primer día: coste por cliente, no clics ni seguidores',
+                { name: 'Estrategia de contenido', desc: 'definimos los temas, los formatos y el papel de cada plataforma.' },
+                { name: 'Redes sociales', desc: 'planificamos, adaptamos y publicamos el contenido en cada canal, y revisamos qué funciona.' },
+                { name: 'Creación y edición', desc: 'convertimos tu material en vídeos, diseños y textos listos para publicar.' },
+                { name: 'Procesos', desc: 'organizamos calendario, revisiones y publicación para que el contenido salga con constancia.' },
+                { name: 'Marca', desc: 'creamos o aplicamos tu brandbook para que todo se reconozca como tuyo.' },
+                { name: 'SEO y GEO', desc: 'trabajamos la web, los contenidos y los datos para que aparezcas en Google y en las respuestas de ChatGPT y Gemini.' },
+                { name: 'Email marketing', desc: 'diseñamos campañas y secuencias automáticas para cada momento del cliente.' },
               ],
             },
             {
-              heading: 'Publicidad',
-              headline: 'Cada euro invertido en anuncios, ligado a un resultado',
+              title: 'Paid',
               items: [
-                'Meta, Google, TikTok y LinkedIn Ads, elegidos según dónde están tus clientes',
-                'Campañas revisadas cada día: presupuesto, audiencias y creatividades ajustados según llegan los datos',
-                'Anuncios, mensajes y audiencias enfrentados entre sí para encontrar lo que trae clientes',
+                { name: 'Social Ads', desc: 'creamos y gestionamos campañas en Meta, TikTok y LinkedIn, según dónde esté tu cliente.' },
+                { name: 'SEM', desc: 'seleccionamos búsquedas, escribimos los anuncios y ajustamos las pujas en Google Ads.' },
+                { name: 'Anuncios en IA', desc: 'preparamos y gestionamos campañas en ChatGPT y Copilot.' },
+                { name: 'Funnels de venta', desc: 'diseñamos el recorrido completo, del anuncio a la landing, el seguimiento y la venta.' },
+                { name: 'Contenido para ads', desc: 'diseñamos y editamos cada pieza para su formato y ubicación.' },
+                { name: 'Testeo y optimización', desc: 'comparamos mensajes, audiencias y creatividades, y movemos el presupuesto hacia lo que funciona.' },
+                { name: 'Análisis constante', desc: 'medimos cada campaña hasta la venta y te lo explicamos en un informe claro.' },
               ],
             },
-            {
-              heading: 'Crecimiento orgánico',
-              headline: 'Demanda que sigue llegando sin pagar por cada clic',
-              items: [
-                'SEO y contenido que llegan a quien ya busca lo que vendes',
-                'Redes sociales y creación de contenido que mantienen tu marca presente entre campañas',
-                'Email y secuencias automáticas que convierten contactos en clientes que repiten',
-              ],
-            },
-            {
-              heading: 'Conversión y medición',
-              headline: 'El tráfico solo importa si se convierte en ventas',
-              items: [
-                'Landings y formularios diseñados y construidos para convertir',
-                'Medición bien configurada (píxel, API de conversiones, CRM) para que cada venta se pueda seguir hasta su origen',
-                'Un informe mensual en lenguaje claro: qué ha funcionado, qué no y qué cambiamos ahora',
-              ],
-            },
+          ],
+          methodTitle: { title: 'Cómo trabajamos tu marketing', accent: 'trabajamos' },
+          method: [
+            { number: '01', title: 'Analizar', desc: 'Revisamos tus canales, tu competencia, la medición y lo que te cuesta hoy cada cliente.' },
+            { number: '02', title: 'Planificar', desc: 'Decidimos qué trabajar en orgánico y en paid, con objetivos, presupuesto y calendario.' },
+            { number: '03', title: 'Lanzar', desc: 'Preparamos la medición, la web y el contenido. Después activamos las campañas.' },
+            { number: '04', title: 'Optimizar', desc: 'Probamos, comparamos y movemos el esfuerzo hacia lo que trae clientes.' },
           ],
         },
         {

@@ -6,12 +6,12 @@
 // and brand yet, so it goes as 'otro'; `pagina` (the page's URL) still tells
 // the three pages apart. Pending: add 'creatividad_marca' in argo-planning.
 //
-// `icons` are presentation, not copy: one per card, in order.
+// `icons` are presentation, not copy: one per card, in order (digital marketing
+// has no cards, see `groups` in src/i18n.js).
 export const SERVICE_PAGES = [
   {
     path: '/digital-marketing',
     crm: 'marketing_digital',
-    icons: ['target', 'sliders', 'trending', 'chart'],
   },
   {
     path: '/ai-technology',

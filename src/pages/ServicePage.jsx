@@ -1,6 +1,7 @@
 import { useLang } from '../context/LangContext'
 import Reveal from '../components/Reveal'
 import { FeatureCard } from '../components/Services'
+import SectionTitle from '../components/SectionTitle'
 import Methodology from '../components/Methodology'
 import ContactCard from '../components/ContactCard'
 import { SERVICE_PAGES } from '../services.js'
@@ -26,20 +27,24 @@ export default function ServicePage({ index }) {
           </Reveal>
 
           <p className="service-intro">{service.subtitle}</p>
-          <div className="section-grid">
-            {service.sections.map((section, sectionIndex) => (
-              <FeatureCard
-                key={section.heading}
-                icon={page.icons[sectionIndex]}
-                section={section}
-                order={sectionIndex}
-              />
-            ))}
-          </div>
+          {service.groups ? (
+            <StrategyAndGroups service={service} />
+          ) : (
+            <div className="section-grid">
+              {service.sections.map((section, sectionIndex) => (
+                <FeatureCard
+                  key={section.heading}
+                  icon={page.icons[sectionIndex]}
+                  section={section}
+                  order={sectionIndex}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
-      <Methodology items={service.method} />
+      <Methodology items={service.method} heading={service.methodTitle} />
 
       <section className="section contact" id="contact">
         <div className="container">
@@ -47,5 +52,30 @@ export default function ServicePage({ index }) {
         </div>
       </section>
     </main>
+  )
+}
+
+/** Digital marketing: the strategy, then organic and paid with equal weight. */
+function StrategyAndGroups({ service }) {
+  const { strategy, groups } = service
+
+  return (
+    <>
+      <div className="service-strategy">
+        <SectionTitle title={strategy.title} accent={strategy.accent} sub={strategy.text} />
+      </div>
+      <div className="service-groups">
+        {groups.map((group) => (
+          <Reveal as="section" className="feature-card" key={group.title}>
+            <h2>{group.title}</h2>
+            <ul>
+              {group.items.map((item) => (
+                <li key={item.name}><strong>{item.name}:</strong> {item.desc}</li>
+              ))}
+            </ul>
+          </Reveal>
+        ))}
+      </div>
+    </>
   )
 }
