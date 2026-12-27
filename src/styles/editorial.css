@@ -23,7 +23,8 @@
   --title-weight: 600;
   --radius: 0;
   --radius-lg: 0;
-  --section-y: clamp(3.5rem, 7.5vw, 6.25rem);
+  /* Aire arriba y abajo de cada sección: 64px, y 44px en móvil (más abajo). */
+  --section-y: 4rem;
   --label-size: 0.72rem;
   --label-weight: 600;
   --label-track: 0.2em;
@@ -66,7 +67,7 @@ body {
 }
 .section-title {
   font-size: clamp(2.2rem, 5.6vw, 4.25rem);
-  margin-top: 0.9rem;
+  margin-top: 0;
 }
 .page h1.section-title { font-size: clamp(2.5rem, 6.5vw, 5rem); }
 .contact-info .section-title { font-size: clamp(2rem, 4.2vw, 3.2rem); }
@@ -77,8 +78,9 @@ body {
   line-height: 1.65;
   max-width: 36rem;
 }
-.section-head { margin-bottom: clamp(2rem, 4vw, 3.25rem); }
-.page .section-head { margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem); }
+/* Del título a su contenido: 32px, y 24px en móvil. */
+.section-head,
+.page .section-head { margin-bottom: 2rem; }
 
 /* ---------- Botones ---------- */
 .btn {
@@ -258,7 +260,6 @@ body {
 /* ---------- Página de servicio ---------- */
 /* Del header (72px, fijo) al título: 40px en móvil y 72px en ordenador. */
 .page.service-page { padding-top: calc(72px + 2.5rem); }
-.service-page h1.section-title { margin-top: 0; }
 .service-page .section-head { margin-bottom: 1.25rem; }
 .service-intro {
   font-size: clamp(1.25rem, 2.2vw, 1.6rem);
@@ -277,14 +278,14 @@ body {
 }
 
 /* Tarjetas → bloques con línea encima. */
-.section-grid { gap: clamp(2rem, 3.5vw, 2.75rem) clamp(1.5rem, 4vw, 3.5rem); }
+.section-grid { gap: clamp(2rem, 5vw, 2.5rem) clamp(1.5rem, 4vw, 3.5rem); }
 .feature-card,
 .why-card,
 .t-card {
   border: none;
   border-top: var(--hairline);
   background: none;
-  padding: 1.35rem 0 0;
+  padding: 1.1rem 0 0;
   overflow: visible;
 }
 .feature-card:hover,
@@ -305,7 +306,7 @@ body {
   justify-content: flex-start;
   background: none;
   border: none;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.5rem;
 }
 .feature-icon svg { width: 20px; height: 20px; stroke-width: 1.5; }
 
@@ -320,7 +321,7 @@ body {
   letter-spacing: -0.005em;
 }
 .feature-card .tagline {
-  margin-top: 0.45rem;
+  margin-top: 0.3rem;
   font-family: var(--font-body);
   font-size: var(--label-size);
   font-weight: var(--label-weight);
@@ -328,7 +329,7 @@ body {
   line-height: 1.55;
   text-transform: uppercase;
 }
-.feature-card ul { margin-top: 0.9rem; gap: 0.5rem; }
+.feature-card ul { margin-top: 0.65rem; gap: 0.35rem; }
 .feature-card li { font-size: 0.95rem; line-height: 1.55; }
 /* Raya dorada en lugar del tick, como la que abre la entradilla de las
    páginas de servicio. Va arriba a la izquierda, en la primera línea. */
@@ -345,7 +346,7 @@ body {
 /* ---------- Cómo trabajamos ---------- */
 .method-list { gap: clamp(1.25rem, 3vw, 2.25rem); }
 .method-item,
-.method-item:last-child { border-color: var(--border); padding-top: 1.25rem; gap: 0.75rem; }
+.method-item:last-child { border-color: var(--border); padding-top: 1rem; gap: 0.5rem; }
 .method-num {
   font-weight: var(--title-weight);
   font-size: clamp(2.2rem, 4vw, 3rem);
@@ -356,15 +357,16 @@ body {
   .method-list { row-gap: 1.5rem; }
 }
 @media (max-width: 640px) {
+  .method-list { row-gap: 0; }
   .method-item,
-  .method-item:last-child { padding: 1.25rem 0; gap: 0.9rem; }
+  .method-item:last-child { padding: 0.9rem 0; gap: 0.9rem; }
 }
 
 /* ---------- Why ARGO ---------- */
 /* Una sola columna: arriba, a todo el ancho, el título y la entradilla;
    debajo, los cuatro bloques en una fila, alineados arriba y de la misma
    altura. */
-.why-grid { grid-template-columns: minmax(0, 1fr); gap: clamp(1.75rem, 3vw, 2.5rem); }
+.why-grid { grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 2.5vw, 2rem); }
 .why .section-head { margin-bottom: 1rem; }
 .why-intro { max-width: 52rem; }
 .why-intro p { font-size: 0.98rem; line-height: 1.6; margin-bottom: 0.5rem; }
@@ -457,7 +459,7 @@ body {
   color: var(--gold);
 }
 .faq-a-inner p { padding: 0 0 1rem; font-size: 0.98rem; line-height: 1.6; }
-.faq-q { padding: 0.85rem 0; }
+.faq-q { padding: 0.6rem 0; }
 /* Escritorio: el título a la izquierda y las nueve preguntas a la derecha,
    para que la sección entera quepa en una pantalla. */
 @media (min-width: 1024px) {
@@ -476,20 +478,26 @@ body {
 .contact::after { display: none; }
 .contact-card {
   border: none;
-  border-top: var(--hairline);
   background: none;
-  padding: clamp(1.75rem, 3.5vw, 2.75rem) 0 0;
-  gap: clamp(2rem, 5vw, 4rem);
+  padding: 0;
+  gap: clamp(1.75rem, 5vw, 4rem);
 }
+/* Una sola línea entre secciones. Tras «Cómo trabajamos» ya está la de esa
+   sección; tras las preguntas, la del formulario (y la lista no cierra con otra). */
+.faq-item:last-child { border-bottom: none; }
+.faq + .contact { padding-top: 0; }
+.faq + .contact .contact-card { border-top: var(--hairline); padding-top: var(--section-y); }
+/* /contact: la sección empieza debajo de la cabecera fija. */
+main.contact { padding-top: calc(72px + var(--section-y)); }
 .contact-card::before { display: none; }
-.contact-info .section-sub { margin-bottom: 1.25rem; }
+.contact-info .section-sub { margin-top: 0.75rem; margin-bottom: 1rem; }
 .contact-channels { gap: 0; border-top: var(--hairline); }
 .channel,
 :root[data-theme="cream"] .channel {
   border: none;
   border-bottom: var(--hairline);
   background: none;
-  padding: 0.75rem 0;
+  padding: 0.5rem 0;
 }
 .channel:hover { transform: none; background: none; }
 .channel .ch-icon {
@@ -503,7 +511,9 @@ body {
 .channel .ch-value { font-weight: 500; }
 
 /* Formulario: campos rectos, borde fino, sin relleno. */
-.form-grid { gap: 1rem 1.1rem; }
+.form-grid { gap: 0.75rem 1.1rem; }
+.form-field { gap: 0.3rem; }
+.form-field textarea { min-height: 96px; }
 .form-field label {
   font-size: var(--label-size);
   font-weight: var(--label-weight);
@@ -524,7 +534,7 @@ body {
 
 /* ---------- Sobre nosotros ---------- */
 .about-intro p { font-size: 1.02rem; line-height: 1.7; max-width: 46rem; margin-bottom: 0.9rem; }
-.about-cards { gap: 1.75rem clamp(1.5rem, 4vw, 3rem); margin-top: clamp(2.25rem, 4.5vw, 3.5rem); }
+.about-cards { gap: 1.75rem clamp(1.5rem, 4vw, 3rem); margin-top: 2.5rem; }
 .facts {
   margin-top: clamp(2.25rem, 4.5vw, 3.5rem);
   padding: 1.4rem 0 0;
@@ -538,15 +548,15 @@ body {
 .facts dt { font-size: 0.68rem; font-weight: var(--label-weight); letter-spacing: 0.18em; margin-bottom: 0.3rem; }
 .facts dd { font-size: 0.98rem; }
 .about-cta {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-  padding-top: clamp(2rem, 4vw, 3rem);
+  margin-top: 2.5rem;
+  padding-top: 2.5rem;
   border-color: var(--border);
 }
-.about-cta h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0.8rem; }
-.about-cta p { margin-bottom: 1.5rem; }
+.about-cta h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0.5rem; }
+.about-cta p { margin-bottom: 1.1rem; }
 
 /* ---------- Trabajos (al final de Nosotros) ---------- */
-.work { margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: var(--section-y); border-top: var(--hairline); }
+.work { margin-top: 2.5rem; padding-top: var(--section-y); border-top: var(--hairline); }
 .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); }
 .work-image {
   display: flex;
@@ -559,7 +569,7 @@ body {
   color: var(--text-muted);
 }
 .work-item h3 {
-  margin: 1.1rem 0 0.7rem;
+  margin: 0.8rem 0 0.4rem;
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 2vw, 1.6rem);
   font-weight: var(--title-weight);
@@ -573,26 +583,30 @@ body {
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-.work-item dd { margin-bottom: 0.7rem; color: var(--text-muted); }
+.work-item dd { margin-bottom: 0.4rem; color: var(--text-muted); }
 @media (max-width: 767px) {
   .work-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 }
 
-/* Los enlaces «Trabajos» y «FAQs» dejan el título justo debajo de la cabecera
-   fija (72px): se descuenta el aire que ya tiene la sección por arriba. */
-#work,
-#faq { scroll-margin-top: calc(72px + 1.5rem - var(--section-y)); }
+/* Los enlaces a una sección (Trabajos, FAQs, Contáctanos…) dejan su título
+   24px por debajo de la cabecera fija (72px): se descuenta el aire que ya
+   tiene la sección por arriba. */
+.section[id],
+#work { scroll-margin-top: calc(72px + 1.5rem - var(--section-y)); }
 
 /* ---------- Pie ---------- */
-.footer { padding-top: clamp(2.75rem, 5vw, 4rem); }
-.footer-grid { padding-bottom: 2.5rem; }
+.footer { padding-top: 2.5rem; }
+.footer-grid { padding-bottom: 1.5rem; }
+.lockup-line { margin-top: 0.8rem; }
+.footer-tagline { margin-top: 0.6rem; }
+.footer-social { margin-top: 1rem; }
 .lockup-argo { font-family: var(--font-logo); }
-.footer h4 { font-size: var(--label-size); font-weight: var(--label-weight); letter-spacing: var(--label-track); margin-bottom: 1rem; }
-.footer-col ul { gap: 0.55rem; }
+.footer h4 { font-size: var(--label-size); font-weight: var(--label-weight); letter-spacing: var(--label-track); margin-bottom: 0.7rem; }
+.footer-col ul { gap: 0.3rem; }
 .footer-col a,
 .footer-col .loc { font-size: 0.93rem; }
 .footer-col a:hover { padding-left: 0; }
-.footer-bottom { border-color: var(--border); font-size: 0.78rem; letter-spacing: 0.06em; padding-block: 1.25rem; }
+.footer-bottom { border-color: var(--border); font-size: 0.78rem; letter-spacing: 0.06em; padding-block: 0.9rem; }
 .social-btn { border-radius: 0; border-color: var(--border); }
 .social-btn:hover { transform: none; box-shadow: none; }
 
@@ -613,7 +627,7 @@ body {
 .thanks-page h1 { font-size: clamp(2.3rem, 5vw, 3.5rem); }
 
 /* Páginas interiores: menos aire arriba. */
-.page { padding-top: clamp(6.5rem, 10vw, 8.5rem); }
+.page { padding-top: calc(72px + 4rem); }
 
 /* ---------- Aviso de cookies ---------- */
 .cookie-inner,
@@ -627,9 +641,12 @@ body {
 .cookie-actions .btn { font-size: var(--label-size); }
 
 /* Móvil: aún más compacto entre secciones. */
+@media (max-width: 767px) {
+  :root { --section-y: 2.75rem; }
+  .section-head,
+  .page .section-head { margin-bottom: 1.5rem; }
+}
 @media (max-width: 640px) {
-  :root { --section-y: 3rem; }
-  .section-head { margin-bottom: 1.75rem; }
   .hero-stats { margin-top: 2rem; }
 }
 
@@ -639,7 +656,7 @@ body {
    llevan delante :where(html:not(:has(.service-page))), que no suma especificidad. */
 @media (max-width: 640px) {
   :where(html:not(:has(.service-page))) .section-title { font-size: 2.1rem; }
-  :where(html:not(:has(.service-page))) .section-sub { margin-top: 0.6rem; }
+  .section-sub { margin-top: 0.6rem; }
 
   /* Hero: las cifras más juntas. */
   .hero { padding-top: 84px; padding-bottom: 2rem; }
@@ -671,32 +688,29 @@ body {
   :where(.why) .why-card { padding: 0.8rem 0; }
 
   /* Preguntas frecuentes. */
-  .faq-q { padding: 0.7rem 0; font-size: 1.08rem; }
+  .faq-q { padding: 0.6rem 0; font-size: 1.08rem; }
   .faq-icon { width: 24px; height: 24px; }
 
   /* Contacto. */
-  :where(html:not(:has(.service-page))) .contact-card { padding-top: 1.5rem; gap: 1.75rem; }
-  :where(html:not(:has(.service-page))) .contact-info .section-sub { margin-bottom: 0.9rem; }
-  :where(html:not(:has(.service-page))) .channel,
-  :root[data-theme="cream"]:where(:not(:has(.service-page))) .channel { padding: 0.55rem 0; }
-  :where(html:not(:has(.service-page))) .form-grid { gap: 0.8rem; }
-  :where(html:not(:has(.service-page))) .form-field { gap: 0.3rem; }
+  .form-grid { gap: 0.75rem; }
 
   .why-card,
   .t-card { padding-top: 0.9rem; }
 
   /* Sobre nosotros. */
-  .page:where(:not(.service-page)) { padding-top: 6rem; }
+  .page:where(:not(.service-page)) { padding-top: calc(72px + 2.5rem); }
   .page:where(:not(.service-page)) h1.section-title { font-size: 2.4rem; }
   .about-intro p { font-size: 0.98rem; line-height: 1.6; text-align: left; }
   .about-cards { gap: 1.1rem; margin-top: 1.75rem; }
-  .facts,
-  .about-cta { margin-top: 1.75rem; }
+  .facts { margin-top: 1.75rem; }
+  .about-cta,
+  .work { margin-top: 1.75rem; }
+  .about-cta { padding-top: 1.75rem; }
   .facts dl { gap: 0.6rem; }
 
   /* Pie. */
-  :where(html:not(:has(.service-page))) .footer { padding-top: 2.25rem; }
-  :where(html:not(:has(.service-page))) .footer-grid { gap: 1.5rem; padding-bottom: 1.5rem; }
+  .footer { padding-top: 2rem; }
+  .footer-grid { gap: 1.25rem; padding-bottom: 1rem; }
 }
 
 /* Portátiles bajos (≤ 760px de alto): el hero entero, cifras incluidas. */
@@ -888,7 +902,7 @@ html { scrollbar-width: none; }
 
 /* ---------- Revisión en todos los dispositivos ---------- */
 /* Texto corriente a 16 px como mínimo en móvil. Las etiquetas en versalitas
-   (eyebrows, menú, pies de foto) siguen pequeñas: son rótulos, no lectura. */
+   (menú, pies de foto) siguen pequeñas: son rótulos, no lectura. */
 @media (max-width: 767px) {
   .service-tab .desc,
   .method-body p,

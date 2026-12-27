@@ -19,7 +19,6 @@ export default function Services() {
     <section className="section services" id="services">
       <div className="container">
         <SectionTitle
-          eyebrow={t.services.eyebrow}
           title={t.services.title}
           accent={t.services.accent}
         />

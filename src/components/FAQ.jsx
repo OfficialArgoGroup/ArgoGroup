@@ -14,7 +14,6 @@ export default function FAQ() {
       <div className="container">
         <SectionTitle
           center
-          eyebrow={t.faq.eyebrow}
           title={t.faq.title}
           accent={t.faq.accent}
         />

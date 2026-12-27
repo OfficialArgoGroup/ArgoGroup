@@ -17,7 +17,6 @@ export default function Methodology({ items, heading }) {
       <div className="container">
         <SectionTitle
           center
-          eyebrow={t.methodology.eyebrow}
           title={title}
           accent={accent}
         />

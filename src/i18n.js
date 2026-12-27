@@ -136,7 +136,6 @@ export const translations = {
       ],
     },
     services: {
-      eyebrow: 'What we do',
       title: 'Our services',
       // The word the section heading sets in the display serif. Must appear
       // verbatim in `title`; SectionTitle falls back to the plain title if not.
@@ -321,7 +320,6 @@ export const translations = {
       ],
     },
     methodology: {
-      eyebrow: 'Our method',
       title: 'How we operate',
       accent: 'operate',
       items: [
@@ -332,7 +330,6 @@ export const translations = {
       ],
     },
     whyArgo: {
-      eyebrow: 'What sets us apart',
       title: 'Why ARGO',
       accent: 'ARGO',
       intro: [
@@ -348,7 +345,6 @@ export const translations = {
       ],
     },
     testimonials: {
-      eyebrow: 'Real results',
       title: 'What Our Clients Say',
       accent: 'Clients',
       items: [],
@@ -360,7 +356,6 @@ export const translations = {
       names: [],
     },
     faq: {
-      eyebrow: 'Good to know',
       title: 'Frequently asked questions',
       accent: 'questions',
       items: [
@@ -403,7 +398,6 @@ export const translations = {
       ],
     },
     homeContact: {
-      eyebrow: "Let's talk",
       title: 'Find out what to fix first.',
       accent: 'first',
       sub: "Tell us about your business and we'll get back to you within 24 hours to set up a 30–45 minute discovery call. It's not a sales call.",
@@ -586,7 +580,6 @@ export const translations = {
       ],
     },
     services: {
-      eyebrow: 'Lo que hacemos',
       title: 'Nuestros servicios',
       accent: 'servicios',
       more: 'Ver más',
@@ -766,7 +759,6 @@ export const translations = {
       ],
     },
     methodology: {
-      eyebrow: 'Nuestro método',
       title: 'Cómo trabajamos',
       accent: 'trabajamos',
       items: [
@@ -777,7 +769,6 @@ export const translations = {
       ],
     },
     whyArgo: {
-      eyebrow: 'Nuestra diferencia',
       title: '¿Por qué ARGO?',
       accent: 'ARGO',
       intro: [
@@ -793,7 +784,6 @@ export const translations = {
       ],
     },
     testimonials: {
-      eyebrow: 'Casos reales',
       title: 'Lo Que Dicen Nuestros Clientes',
       accent: 'Clientes',
       items: [],
@@ -803,7 +793,6 @@ export const translations = {
       names: [],
     },
     faq: {
-      eyebrow: 'Resolvemos tus dudas',
       title: 'Preguntas frecuentes',
       accent: 'frecuentes',
       items: [
@@ -846,7 +835,6 @@ export const translations = {
       ],
     },
     homeContact: {
-      eyebrow: 'Hablemos',
       title: 'Descubre qué arreglar primero.',
       accent: 'primero',
       sub: 'Háblanos de tu negocio y te responderemos en menos de 24 horas para fijar una primera llamada de 30–45 minutos. No es una llamada de venta.',

@@ -11,14 +11,13 @@ import { site } from '../site.js'
  * their copy and in whether the heading is the page's H1. A service page
  * passes its `servicio` for the CRM (src/services.js).
  */
-export default function ContactCard({ eyebrow, title, accent, sub, heading = 'h2', servicio }) {
+export default function ContactCard({ title, accent, sub, heading = 'h2', servicio }) {
   const { t } = useLang()
   const Heading = heading
 
   return (
     <Reveal className="contact-card" scale>
       <div className="contact-info">
-        {eyebrow && <span className="eyebrow">{eyebrow}</span>}
         <Heading className="section-title" aria-label={title}>
           <SplitText title={title} accent={accent} />
         </Heading>

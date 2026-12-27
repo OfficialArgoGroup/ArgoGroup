@@ -1453,21 +1453,19 @@ ul, ol { list-style: none; }
 .visible .split-char { transform: none; }
 
 /* Headings carry the motion now: the block itself stays put, the letters
-   rise, then the eyebrow and the line underneath follow. */
+   rise, then the line underneath follows. */
 .section-head.reveal,
 .section-head.reveal.visible {
   opacity: 1;
   transform: none;
   filter: none;
 }
-.section-head .eyebrow,
 .section-head .section-sub {
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
 }
 .section-head .section-sub { transition-delay: 450ms; }
-.section-head.visible .eyebrow,
 .section-head.visible .section-sub { opacity: 1; transform: none; }
 
 /* The hero line rises word by word under the title. */
@@ -1570,7 +1568,6 @@ html.no-anim .hero-wm-rule { transform: none !important; }
 html.no-anim .reveal,
 html.no-anim .reveal-scale { filter: none !important; }
 html.no-anim .split-char,
-html.no-anim .section-head .eyebrow,
 html.no-anim .section-head .section-sub { opacity: 1 !important; transform: none !important; }
 html.no-anim .hero-waves { opacity: 1 !important; }
 html.no-anim .wave-glint { display: none; }
@@ -1592,7 +1589,7 @@ html.static-test .hero { min-height: 820px; }
   .hero-wm-rule { transform: none; animation: none; }
   .reveal, .reveal-scale { filter: none; }
   .split-char, .hero-sub .split-char { transform: none; animation: none; }
-  .section-head .eyebrow, .section-head .section-sub { opacity: 1; transform: none; }
+  .section-head .section-sub { opacity: 1; transform: none; }
   .contact::after { animation: none; }
   .hero-waves { opacity: 1; animation: none; }
   .wave-glint { display: none; }

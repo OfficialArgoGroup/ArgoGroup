@@ -52,7 +52,6 @@ export default function Testimonials() {
       <div className="container">
         <SectionTitle
           center
-          eyebrow={t.testimonials.eyebrow}
           title={t.testimonials.title}
           accent={t.testimonials.accent}
         />
