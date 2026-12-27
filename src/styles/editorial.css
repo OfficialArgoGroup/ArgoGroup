@@ -114,7 +114,14 @@ body {
   border-bottom-color: var(--border);
 }
 .brand-symbol { height: 2.2rem; }
-.nav-links { gap: 1.5rem; }
+/* En ordenador la cabecera va de borde a borde de la pantalla, sin seguir los
+   márgenes del contenido. Los enlaces quedan con el mismo aire a cada lado y se
+   separan más cuanto más ancha es la pantalla: 20px al empezar el menú de
+   ordenador (1181px, ver argo.css), 40px a 1440 y 52px como mucho. */
+@media (min-width: 1181px) {
+  .nav-inner { max-width: none; padding-inline: 2.5rem; }
+  .nav-links { gap: clamp(1.25rem, 7.7vw - 71px, 3.25rem); }
+}
 .nav-link {
   font-size: var(--label-size);
   font-weight: var(--label-weight);
@@ -256,6 +263,10 @@ body {
   line-height: 1.4;
   max-width: 48rem;
   margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+/* En ordenador, todo el ancho del contenido y dos líneas como mucho. */
+@media (min-width: 1024px) {
+  .service-intro { max-width: none; text-wrap: pretty; }
 }
 
 /* Tarjetas → bloques con línea encima. */
