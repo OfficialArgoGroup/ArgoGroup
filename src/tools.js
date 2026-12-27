@@ -2,8 +2,8 @@
 // Names are brands, the same in both languages. The logos live in public/tools,
 // one colour (#171510) and cropped to the drawing. Sources: Simple Icons, except
 // Remotion (remotion-dev/brand, its solid shape), HyperFrames and HeyGen
-// (heygen-com/hyperframes), and Pipedrive, Higgsfield and ActiveCampaign (their
-// own websites). Codex and ChatGPT use the logo of their company, OpenAI.
+// (heygen-com/hyperframes), and Pipedrive, Higgsfield, ActiveCampaign and Muse
+// (their own websites; Muse is Meta's, muse.ai). Codex and ChatGPT use the logo of their company, OpenAI.
 // `w` and `h` are the size in px on desktop, set so that wide and tall logos
 // look the same size.
 export const TOOLS = {
@@ -27,6 +27,7 @@ export const TOOLS = {
   'LinkedIn Ads': { logo: 'linkedin', w: 28, h: 28 },
   'Make': { logo: 'make', w: 34, h: 24 },
   'Meta Ads': { logo: 'meta', w: 35, h: 23 },
+  'Muse': { logo: 'muse', w: 34, h: 23 },
   'n8n': { logo: 'n8n', w: 50, h: 20 },
   'Netlify': { logo: 'netlify', w: 28, h: 28 },
   'Next.js': { logo: 'nextjs', w: 28, h: 28 },
@@ -50,12 +51,12 @@ export const TOOLS = {
 // every row keeps its speed whatever its length. Measure again if a row changes.
 export const MARKETING_TOOLS = [
   {
-    width: 2104,
-    names: ['Meta Ads', 'Google Ads', 'LinkedIn', 'Google Analytics', 'HubSpot', 'WhatsApp', 'YouTube Ads', 'Claude', 'Salesforce', 'Search Console'],
+    width: 2290,
+    names: ['Meta Ads', 'Google Ads', 'LinkedIn', 'Google Analytics', 'ChatGPT', 'HubSpot', 'WhatsApp', 'YouTube Ads', 'Claude', 'Salesforce', 'Search Console'],
   },
   {
-    width: 2065,
-    names: ['TikTok Ads', 'Instagram', 'Google', 'Pipedrive', 'LinkedIn Ads', 'Tag Manager', 'Slack', 'Zoho CRM', 'Claude Code', 'ActiveCampaign'],
+    width: 2225,
+    names: ['TikTok Ads', 'Instagram', 'Google', 'Pipedrive', 'Muse', 'LinkedIn Ads', 'Tag Manager', 'Slack', 'Zoho CRM', 'Claude Code', 'ActiveCampaign'],
   },
 ]
 
@@ -65,7 +66,7 @@ export const TECHNOLOGY_TOOLS = [
     names: ['n8n', 'Claude', 'HubSpot', 'Higgsfield', 'Notion', 'HeyGen', 'Remotion', 'WhatsApp', 'Supabase', 'Codex', 'Google Sheets', 'Netlify'],
   },
   {
-    width: 2195,
-    names: ['Make', 'ElevenLabs', 'Pipedrive', 'Claude Code', 'GitHub', 'HyperFrames', 'Next.js', 'ChatGPT', 'Google Analytics', 'Vercel', 'Tag Manager'],
+    width: 2355,
+    names: ['Make', 'ElevenLabs', 'Pipedrive', 'Muse', 'Claude Code', 'GitHub', 'HyperFrames', 'Next.js', 'ChatGPT', 'Google Analytics', 'Vercel', 'Tag Manager'],
   },
 ]
