@@ -1,13 +1,14 @@
 import { useLang } from '../context/LangContext'
 import Reveal from '../components/Reveal'
 import { FeatureCard } from '../components/Services'
+import Tools from '../components/Tools'
 import Methodology from '../components/Methodology'
 import ContactCard from '../components/ContactCard'
 import { SERVICE_PAGES } from '../services.js'
 
 /**
  * A service's own page (/digital-marketing, /ai-technology, /creative-brand):
- * its cards, then its own steps («How we operate»), then the site's contact form, sent with the service as `servicio`.
+ * its cards, the tools strip if it has one (AI & Technology), then its own steps («How we operate»), then the site's contact form, sent with the service as `servicio`.
  */
 export default function ServicePage({ index }) {
   const { t } = useLang()
@@ -36,6 +37,8 @@ export default function ServicePage({ index }) {
           </div>
         </div>
       </section>
+
+      {service.toolsTitle && <Tools title={service.toolsTitle} />}
 
       <Methodology items={service.method} heading={service.methodTitle} />
 

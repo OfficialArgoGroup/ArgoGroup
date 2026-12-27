@@ -266,6 +266,7 @@ export const translations = {
               ],
             },
           ],
+          toolsTitle: 'Tools we work with',
           methodTitle: { title: 'How we build your system', accent: 'build' },
           method: [
             { number: '01', title: 'Understand', desc: 'We go through how work gets done today with your team, step by step, and find where it slows down.' },
@@ -705,6 +706,7 @@ export const translations = {
               ],
             },
           ],
+          toolsTitle: 'Herramientas con las que trabajamos',
           methodTitle: { title: 'Cómo construimos tu sistema', accent: 'construimos' },
           method: [
             { number: '01', title: 'Entender', desc: 'Vemos con tu equipo cómo se trabaja hoy, paso a paso, y dónde se frena.' },

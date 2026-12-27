@@ -1010,3 +1010,55 @@ body:has(.mobile-menu.open) .cookie-banner { visibility: hidden; }
 /* Títulos de las páginas legales: de 23,2 a 24 px, el tamaño a partir del
    cual un título cuenta como grande (3:1); así siguen en el dorado de siempre. */
 .legal-page h2 { font-size: 1.5rem; }
+
+/* ---------- Herramientas (/ai-technology) ----------
+   --k escala a la vez logos, texto, huecos y duración, así la velocidad es la
+   misma en móvil. Duración = ancho de una lista / velocidad. */
+.service-page:has(+ .tools) { padding-bottom: 0; }
+.tools { --k: 1; padding-block: 3rem; }
+.tools-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; line-height: 1.2; margin-bottom: 1.75rem; }
+.tools-rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(28px * var(--k));
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.tools-row {
+  display: flex;
+  width: max-content;
+  animation: tools-scroll calc(var(--tools-time) * var(--k)) linear infinite;
+}
+.tools-row:nth-child(1) { --tools-time: 27.6s; }
+.tools-row:nth-child(2) { --tools-time: 36.2s; }
+.tools-list { display: flex; flex: none; list-style: none; margin: 0; padding: 0; }
+.tool {
+  display: flex;
+  align-items: center;
+  gap: calc(12px * var(--k));
+  height: calc(28px * var(--k));
+  margin-right: calc(60px * var(--k));
+  font-family: var(--font-body);
+  font-size: calc(20px * var(--k));
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text);
+  white-space: nowrap;
+}
+.tool img { flex: none; width: calc(var(--w) * var(--k)); height: auto; }
+@keyframes tools-scroll { to { transform: translateX(-50%); } }
+@media (hover: hover) {
+  .tools-rows:hover .tools-row { animation-play-state: paused; }
+}
+@media (max-width: 767px) {
+  .tools { --k: 0.8; }
+  .tools-title { font-size: 1.2rem; margin-bottom: 1.5rem; }
+}
+/* Sin movimiento: quietos, en varias líneas y sin difuminar, para verlos todos. */
+@media (prefers-reduced-motion: reduce) {
+  .tools-rows { -webkit-mask-image: none; mask-image: none; }
+  .tools-row { width: auto; animation: none; }
+  .tools-list { flex: 1 1 0; min-width: 0; flex-wrap: wrap; row-gap: calc(20px * var(--k)); }
+  .tools-list[aria-hidden] { display: none; }
+}
