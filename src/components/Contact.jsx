@@ -8,7 +8,7 @@ export default function Contact() {
   return (
     <section className="section contact" id="contact">
       <div className="container">
-        <ContactCard eyebrow={c.eyebrow} title={c.title} accent={c.accent} sub={c.sub} />
+        <ContactCard title={c.title} accent={c.accent} sub={c.sub} />
       </div>
     </section>
   )

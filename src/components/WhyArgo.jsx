@@ -19,7 +19,6 @@ export default function WhyArgo() {
           <div className="why-top">
             <div>
               <SectionTitle
-                eyebrow={t.whyArgo.eyebrow}
                 title={t.whyArgo.title}
                 accent={t.whyArgo.accent}
               />

@@ -96,6 +96,25 @@ test('the about page states who, what and where in the raw HTML', () => {
   assert.match(htmlFor('/about'), /"@type": "AboutPage"/, '/about must be typed as AboutPage in JSON-LD')
 })
 
+test('header and mobile menu carry the same five links, and the footer only contact details, in both languages', () => {
+  const paths = ['/digital-marketing', '/ai-technology', '/creative-brand', '/about', '/#faq']
+  for (const [page, prefix] of [['/', ''], ['/about', ''], ['/en/', '/en'], ['/en/about', '/en']]) {
+    const html = page === '/en/' ? read('en/index.html') : htmlFor(page)
+    for (const path of paths) {
+      const links = html.split(`href="${prefix}${path}"`).length - 1
+      assert.ok(links >= 2, `${page}: ${prefix}${path} must be in the header and the mobile menu`)
+    }
+    const footer = html.slice(html.indexOf('<footer class="footer"'), html.indexOf('</footer>'))
+    for (const href of ['mailto:info@groupargous.com', 'https://wa.me/34685162838', ...site.sameAs]) {
+      assert.ok(footer.includes(`href="${href}"`), `${page}: ${href} must be in the footer`)
+    }
+    for (const path of [...paths, '/contact']) {
+      assert.ok(!footer.includes(`href="${prefix}${path}"`), `${page}: ${prefix}${path} must not be in the footer`)
+    }
+  }
+  assert.match(htmlFor('/'), /id="faq"/)
+})
+
 test('the about page is reachable from every other page', () => {
   // A trust anchor nothing links to is one agents will not find.
   for (const route of routes.filter((r) => r.path !== '/thank-you')) {
@@ -149,7 +168,7 @@ test('the homepage links each service block to its own page', () => {
   }
 })
 
-test('each service page has its cards, its own «How we operate» and the contact form', () => {
+test('each service page has its cards, its own steps and the contact form', () => {
   const t = translations.es
   SERVICE_PAGES.forEach((page, index) => {
     const service = t.services.items[index]
@@ -158,8 +177,10 @@ test('each service page has its cards, its own «How we operate» and the contac
     assert.match(html, new RegExp(`<h1[^>]*>${service.title}</h1>`), `${page.path}: the service is the H1`)
     for (const section of service.sections) {
       assert.ok(text.includes(section.heading), `${page.path}: missing card ${section.heading}`)
+      for (const item of section.items) assert.ok(text.includes(item), `${page.path}: missing ${item}`)
     }
-    for (const step of service.method ?? t.methodology.items) {
+    assert.ok(html.includes(`aria-label="${service.methodTitle.title}"`), `${page.path}: missing its own steps heading`)
+    for (const step of service.method) {
       assert.ok(text.includes(step.desc), `${page.path}: missing step ${step.title}`)
     }
     assert.ok(html.indexOf('id="how-we-operate"') < html.indexOf('id="contact"'), `${page.path}: steps come before the form`)

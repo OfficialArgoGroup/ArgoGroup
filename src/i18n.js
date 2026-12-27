@@ -3,12 +3,12 @@ export const translations = {
     meta: {
       title: 'Group ARGO | Growth Digital Marketing & AI Technology',
       description:
-        'A 360 growth partner, not an agency: digital marketing, systems, custom technology and brand, built around your business. Request a discovery call.',
+        'A 360 growth partner, not an agency: digital marketing, systems, custom technology and brand, built around your business. Tell us about your project.',
       pages: {
         '/': {
           title: 'Group ARGO | Growth Digital Marketing & AI Technology',
           description:
-            'A 360 growth partner, not an agency: digital marketing, systems, custom technology and brand, built around your business. Request a discovery call.',
+            'A 360 growth partner, not an agency: digital marketing, systems, custom technology and brand, built around your business. Tell us about your project.',
         },
         '/about': {
           title: 'About Group ARGO | Growth Digital Marketing & AI Technology',
@@ -16,19 +16,19 @@ export const translations = {
             'Group ARGO is a 360 growth partner for digital marketing and AI technology, working with businesses worldwide from Barcelona and Miami.',
         },
         '/digital-marketing': {
-          title: 'Digital Marketing | Group ARGO',
+          title: 'Digital Marketing: Organic and Paid | Group ARGO',
           description:
-            'One growth plan across every channel: strategy, ads, SEO, content, social and email, measured on what each new customer costs.',
+            'One plan for organic and paid: strategy, social media, content, SEO and GEO, email, Social Ads, SEM and AI ads.',
         },
         '/ai-technology': {
-          title: 'Technology & AI | Group ARGO',
+          title: 'Technology & AI: Processes, Systems, Apps | Group ARGO',
           description:
-            'Your way of working, turned into systems: internal platforms, CRM, automations and custom apps. AI is one of the tools, not the product.',
+            'We build the processes, systems and applications your business needs: customer service, sales, bookings, CRM, reporting and custom tools.',
         },
         '/creative-brand': {
-          title: 'Creative and Brand | Group ARGO',
+          title: 'Creative and Brand: Identity and Design | Group ARGO',
           description:
-            'A brand people recognize, and creative designed to perform: identity, ads, content, websites and landing pages.',
+            'We create an identity people remember and carry it through everything you do: logo, tone of voice, brandbook, web design, social media and ads.',
         },
         '/contact': {
           title: 'Contact Group ARGO | Growth Digital Marketing & AI',
@@ -58,14 +58,20 @@ export const translations = {
       },
     },
     nav: {
-      services: 'Services',
-      method: 'How we operate',
-      why: 'Why ARGO',
-      testimonials: 'Testimonials',
-      faq: 'FAQ',
+      marketing: 'Digital marketing',
+      technology: 'Technology & AI',
+      creative: 'Creative & brand',
       about: 'About',
+      faq: 'FAQs',
       contact: 'Contact',
       cta: 'Get in touch',
+    },
+    // The call to action, wherever it appears: the closing block of /about and
+    // the button of the homepage hero.
+    cta: {
+      title: 'Tell us about your project',
+      sub: 'We\'ll reply within 24 hours with the next step.',
+      button: 'Let\'s start working together',
     },
     about: {
       title: 'About Group ARGO',
@@ -77,7 +83,7 @@ export const translations = {
       sections: [
         {
           title: 'What we do',
-          desc: 'Three connected practices: digital marketing across every channel (strategy, Meta, Google, TikTok and LinkedIn Ads, SEO, content, social and email); AI systems and custom technology, from automations and CRM to internal platforms and apps; and creative and brand, from identity to the ads, websites and landing pages our campaigns use.',
+          desc: 'Three connected practices: digital marketing across every channel (strategy, Meta, Google, TikTok and LinkedIn Ads, SEO, content, social and email); custom processes, systems and applications, from automations and CRM to internal platforms and apps; and creative and brand, from identity to the ads, websites and landing pages our campaigns use.',
         },
         {
           title: 'How we work',
@@ -106,9 +112,6 @@ export const translations = {
         { label: 'Languages',     value: 'English and Spanish' },
         { label: 'Response time', value: 'Within 24 hours' },
       ],
-      ctaTitle: 'Want to talk?',
-      ctaSub: 'Tell us about your business and we will get back to you within 24 hours.',
-      cta: 'Request a discovery call',
     },
     hero: {
       // The brand motto: the same in both languages, never translated.
@@ -117,7 +120,6 @@ export const translations = {
       headline: 'ARGO',
       sub: 'One growth team for your marketing, your systems and your brand',
       sub2: 'Growth Digital Marketing & AI Technology',
-      cta1: 'Request a discovery call',
       cta2: 'Services',
       stats: [
         { value: 'Direct', label: 'No account managers in between' },
@@ -126,7 +128,6 @@ export const translations = {
       ],
     },
     services: {
-      eyebrow: 'What we do',
       title: 'Our services',
       // The word the section heading sets in the display serif. Must appear
       // verbatim in `title`; SectionTitle falls back to the plain title if not.
@@ -148,6 +149,7 @@ export const translations = {
                 'We start from your goals, margins and sales cycle, and decide which channels deserve your budget',
                 'A quarterly plan aligned with your sales calendar, launches and seasonality',
                 'Clear targets from day one: cost per customer, not clicks or followers',
+                'Organic and paid inside the same plan',
               ],
             },
             {
@@ -157,6 +159,8 @@ export const translations = {
                 'Meta, Google, TikTok and LinkedIn Ads, chosen by where your customers are',
                 'Campaigns reviewed every day: budget, audiences and creative adjusted as the data comes in',
                 'Ads, messages and audiences tested against each other to find what brings customers',
+                'Campaigns on ChatGPT and Copilot, so you show up next to AI answers',
+                'Creative designed and edited for each format and placement',
               ],
             },
             {
@@ -166,6 +170,25 @@ export const translations = {
                 'SEO and content that reach people already searching for what you sell',
                 'Social media and content creation that keep your brand present between campaigns',
                 'Email and automated sequences that turn contacts into repeat customers',
+                'A content strategy that sets the topics, the formats and the role of each platform',
+              ],
+            },
+            {
+              heading: 'SEO and GEO',
+              headline: 'Get found on Google and in AI answers',
+              items: [
+                'We check what Google, ChatGPT and Gemini say about you today',
+                'We work on your website, content and data so they understand you and cite you',
+                'We track your visibility and adjust whatever needs it',
+              ],
+            },
+            {
+              heading: 'Content and brand',
+              headline: 'Your material, turned into pieces ready to publish',
+              items: [
+                'Video editing, design and copy made from your material',
+                'Calendar, reviews and publishing with a clear process',
+                'Your brandbook applied to every piece, or created if you don\'t have one yet',
               ],
             },
             {
@@ -175,23 +198,33 @@ export const translations = {
                 'Landing pages and forms designed and built to convert',
                 'Tracking set up properly (pixel, conversions API, CRM) so every sale traces back to its source',
                 'Monthly reporting in plain language: what worked, what didn\'t and what we change next',
+                'Complete sales funnels: from the ad to the landing page, the follow-up and the sale',
               ],
             },
+          ],
+          toolsTitle: 'Platforms and tools we work with',
+          methodTitle: { title: 'How we run your marketing', accent: 'run' },
+          method: [
+            { number: '01', title: 'Analyze', desc: 'We review your channels, your competitors, your tracking and what each customer costs you today.' },
+            { number: '02', title: 'Plan', desc: 'We decide what to work on in organic and paid, with goals, a budget and a calendar.' },
+            { number: '03', title: 'Launch', desc: 'We get the tracking, website and content ready. Then we switch on the campaigns.' },
+            { number: '04', title: 'Optimize', desc: 'We test, compare and shift the effort toward what brings in customers.' },
           ],
         },
         {
           title: 'Technology & AI',
           summary: 'We build the technology your business needs',
           subtitle: 'We turn the way your business already works into systems: internal platforms, CRM, automations and custom apps. AI is one of the tools, not the product.',
-          // «How we operate» on this service's page. Without it (digital
-          // marketing) the page uses the general one, t.methodology.items.
-          method: [
-            { number: '01', title: 'Diagnose',             desc: 'Your goals first. Then your processes, your tools, your data and where work gets stuck or done by hand. We ask a lot of questions, and some may move away from what you came to ask for.' },
-            { number: '02', title: 'Decide and design',    desc: 'What to automate, what to connect, what to build from scratch and what to leave as it is. If a tool you already have covers it, we say so.' },
-            { number: '03', title: 'Build',                desc: 'Your platform, CRM and lead follow-up, automations and reporting, connected to the tools you already use, in the order the decision calls for.' },
-            { number: '04', title: 'Measure and optimize', desc: 'Live dashboards on your own systems show what the work is doing: spend, cost per customer, revenue. When your business changes, the system changes with it.' },
-          ],
           sections: [
+            {
+              heading: 'Strategy and support',
+              headline: 'First we understand how you work, then we build',
+              items: [
+                'We study your processes and tools to decide what to build, what to connect and what to leave as it is',
+                'We define which decisions are always made by a person',
+                'We train your team and improve the system as your business changes',
+              ],
+            },
             {
               heading: 'Process automation',
               headline: 'Less manual work, fewer things falling through the cracks',
@@ -199,6 +232,9 @@ export const translations = {
                 'Automated workflows connecting the tools you already use',
                 'Leads captured, assigned and followed up without copying data by hand',
                 'Reports and alerts that build themselves',
+                'WhatsApp, website, social media and phone inquiries answered and routed to the right person',
+                'Bookings and appointments with confirmations, reminders and changes all connected',
+                'Invoices and documents sorted and filed where they belong',
               ],
             },
             {
@@ -208,6 +244,8 @@ export const translations = {
                 'Internal platforms, dashboards and apps designed for how your team actually works',
                 'No defined methodology yet? We build it with you first',
                 'Operations, logistics, bookings, sales: any process with repeated steps',
+                'Your company\'s methods and documents organized and easy to look up',
+                'Apps designed to work on mobile too',
               ],
             },
             {
@@ -217,20 +255,23 @@ export const translations = {
                 'A CRM set up and connected to your ads, website and sales',
                 'Live dashboards on your own data: spend, cost per customer, revenue',
                 'Ongoing maintenance and improvements as your business changes',
+                'Website, ads, calendar, invoicing and email sharing the same information',
               ],
             },
+          ],
+          toolsTitle: 'Tools we work with',
+          methodTitle: { title: 'How we build your system', accent: 'build' },
+          method: [
+            { number: '01', title: 'Understand', desc: 'We go through how work gets done today with your team, step by step, and find where it slows down.' },
+            { number: '02', title: 'Design', desc: 'We map the process, choose the tools and define what is always decided by a person.' },
+            { number: '03', title: 'Build', desc: 'We create a first version, you test it on real cases and we adjust it.' },
+            { number: '04', title: 'Support', desc: 'We train your team, maintain the system and expand it as the business changes.' },
           ],
         },
         {
           title: 'Creative and brand',
           summary: 'A brand people recognize, and creative built to perform',
           subtitle: 'A brand people recognize, and creative designed to perform: identity, ads, content, websites and landing pages.',
-          method: [
-            { number: '01', title: 'Diagnose',             desc: 'Your goals first. Then your brand, the people you sell to, and how your ads, social media and website look today. We ask a lot of questions, and some may move away from what you came to ask for.' },
-            { number: '02', title: 'Decide and design',    desc: 'What your brand needs first: foundations, ad creative, social media or website. If the problem isn\'t the design, we say so.' },
-            { number: '03', title: 'Build',                desc: 'Brand guide, ads, social media and website, designed next to the people running your campaigns, in the order the decision calls for.' },
-            { number: '04', title: 'Measure and optimize', desc: 'Creative tested inside your campaigns: we keep what works, improve what doesn\'t and test again. When your business changes, the brand work changes with it.' },
-          ],
           sections: [
             {
               heading: 'Brand foundations',
@@ -239,6 +280,7 @@ export const translations = {
                 'Positioning, tone of voice and visual identity',
                 'Brand guidelines your team and partners can actually use',
                 'Applied consistently across ads, social media and web',
+                'A study of your business, your audience and your competitors before we design',
               ],
             },
             {
@@ -247,7 +289,8 @@ export const translations = {
               items: [
                 'Static, carousel and video creative for each platform and placement',
                 'Several angles per campaign, so the data decides what stays',
-                'Content production for social media',
+                'Consistent templates and pieces for each social network',
+                'Launch campaigns, packaging and merchandising',
               ],
             },
             {
@@ -260,11 +303,17 @@ export const translations = {
               ],
             },
           ],
+          methodTitle: { title: 'How we create your brand', accent: 'create' },
+          method: [
+            { number: '01', title: 'Audit', desc: 'We review your brand image, your digital presence and your organic content.' },
+            { number: '02', title: 'Define', desc: 'We create the identity, tone and brandbook that guide everything else.' },
+            { number: '03', title: 'Build', desc: 'On that foundation, we prepare your website, social media, organic content and creative.' },
+            { number: '04', title: 'Activate', desc: 'Once the brand is ready, we move on to paid media to extend its reach.' },
+          ],
         },
       ],
     },
     methodology: {
-      eyebrow: 'Our method',
       title: 'How we operate',
       accent: 'operate',
       items: [
@@ -275,7 +324,6 @@ export const translations = {
       ],
     },
     whyArgo: {
-      eyebrow: 'What sets us apart',
       title: 'Why ARGO',
       accent: 'ARGO',
       intro: [
@@ -291,7 +339,6 @@ export const translations = {
       ],
     },
     testimonials: {
-      eyebrow: 'Real results',
       title: 'What Our Clients Say',
       accent: 'Clients',
       items: [],
@@ -303,13 +350,12 @@ export const translations = {
       names: [],
     },
     faq: {
-      eyebrow: 'Good to know',
       title: 'Frequently asked questions',
       accent: 'questions',
       items: [
         {
           q: 'How do we get started?',
-          a: 'We start with a 30–45 minute discovery call to understand your business. It\'s not a sales call. You then fill in a short briefing, we send a proposal within 48 hours of receiving it, and we go through it on a review call. Once you say yes, execution begins within days.',
+          a: 'We start with a discovery call to understand your business. You then fill in a short briefing, we send a proposal within 48 hours of receiving it, and we go through it on a review call. Once you say yes, execution begins within days.',
         },
         {
           q: 'Who will I be working with day-to-day?',
@@ -346,14 +392,13 @@ export const translations = {
       ],
     },
     homeContact: {
-      eyebrow: "Let's talk",
       title: 'Find out what to fix first.',
       accent: 'first',
-      sub: "Tell us about your business and we'll get back to you within 24 hours to set up a 30–45 minute discovery call. It's not a sales call.",
+      sub: "Tell us about your business and we'll get back to you within 24 hours to set up a discovery call.",
     },
     contactPage: {
       title: "Let's talk",
-      sub: 'We reply within 24 hours. Next comes a 30–45 minute discovery call, which is not a sales call. You then fill in a short briefing, we send a proposal within 48 hours of receiving it, and we go through it together on a review call.',
+      sub: 'We reply within 24 hours. Next comes a discovery call. You then fill in a short briefing, we send a proposal within 48 hours of receiving it, and we go through it together on a review call.',
       whatsapp: 'WhatsApp',
       linkedin: 'LinkedIn',
     },
@@ -387,10 +432,7 @@ export const translations = {
       cta:      'Back to home',
     },
     footer: {
-      tagline:      'One growth team for your marketing, your systems and your brand.',
-      navTitle:     'Navigation',
-      contactTitle: 'Contact',
-      copy:         '© 2026 Group ARGO. All rights reserved.',
+      copy:         '© 2026 Group ARGO · Growth Digital Marketing & AI Technology · Barcelona · Miami',
       privacy:      'Privacy Policy',
       terms:        'Terms of Service',
       cookies:      'Cookie Policy',
@@ -402,12 +444,12 @@ export const translations = {
     meta: {
       title: 'Group ARGO | Marketing digital de crecimiento y tecnología de IA',
       description:
-        'Un socio de crecimiento 360, no una agencia: marketing digital, sistemas, tecnología a medida y marca, alrededor de tu negocio. Pide una primera llamada.',
+        'Un socio de crecimiento 360, no una agencia: marketing digital, sistemas, tecnología a medida y marca, alrededor de tu negocio. Cuéntanos tu proyecto.',
       pages: {
         '/': {
           title: 'Group ARGO | Marketing digital y tecnología de IA',
           description:
-            'Un socio de crecimiento 360, no una agencia: marketing digital, sistemas, tecnología a medida y marca, alrededor de tu negocio. Pide una primera llamada.',
+            'Un socio de crecimiento 360, no una agencia: marketing digital, sistemas, tecnología a medida y marca, alrededor de tu negocio. Cuéntanos tu proyecto.',
         },
         '/about': {
           title: 'Sobre Group ARGO | Marketing digital y tecnología de IA',
@@ -415,19 +457,19 @@ export const translations = {
             'Group ARGO es un socio de crecimiento 360 en marketing digital y tecnología de IA. Trabajamos desde Barcelona y Miami con clientes de todo el mundo, en inglés y español.',
         },
         '/digital-marketing': {
-          title: 'Marketing digital | Group ARGO',
+          title: 'Marketing digital: orgánico y paid | Group ARGO',
           description:
-            'Un solo plan de crecimiento en todos los canales: estrategia, anuncios, SEO, contenido, redes y email, medido por lo que cuesta cada cliente nuevo.',
+            'Un solo plan para lo orgánico y lo pagado: estrategia, redes, contenido, SEO y GEO, email, Social Ads, SEM y anuncios en IA.',
         },
         '/ai-technology': {
-          title: 'Tecnología e IA | Group ARGO',
+          title: 'Tecnología e IA: procesos, sistemas y apps | Group ARGO',
           description:
-            'Tu forma de trabajar, convertida en sistemas: plataformas internas, CRM, automatizaciones y apps a medida. La IA es una herramienta, no el producto.',
+            'Construimos los procesos, sistemas y aplicaciones que tu negocio necesita: atención al cliente, ventas, reservas, CRM, informes y herramientas a medida.',
         },
         '/creative-brand': {
-          title: 'Creatividad y marca | Group ARGO',
+          title: 'Creatividad y marca: identidad y diseño | Group ARGO',
           description:
-            'Una marca que se reconoce y creatividades pensadas para rendir: identidad, anuncios, contenido, webs y landings.',
+            'Creamos una identidad que se recuerda y la llevamos a todo lo que haces: logo, tono de voz, brandbook, diseño web, redes sociales y anuncios.',
         },
         '/contact': {
           title: 'Contacta con Group ARGO | Marketing digital e IA',
@@ -457,14 +499,18 @@ export const translations = {
       },
     },
     nav: {
-      services: 'Servicios',
-      method: 'Cómo trabajamos',
-      why: 'Por qué ARGO',
-      testimonials: 'Testimonios',
-      faq: 'FAQ',
+      marketing: 'Marketing digital',
+      technology: 'Tecnología e IA',
+      creative: 'Creatividad y marca',
       about: 'Nosotros',
+      faq: 'FAQs',
       contact: 'Contacto',
       cta: 'Contáctanos',
+    },
+    cta: {
+      title: 'Cuéntanos tu proyecto',
+      sub: 'Te respondemos en menos de 24 horas con el siguiente paso.',
+      button: 'Empecemos a trabajar juntos',
     },
     about: {
       title: 'Sobre Group ARGO',
@@ -476,7 +522,7 @@ export const translations = {
       sections: [
         {
           title: 'Qué hacemos',
-          desc: 'Tres áreas conectadas: marketing digital en todos los canales (estrategia, Meta, Google, TikTok y LinkedIn Ads, SEO, contenido, redes y email); sistemas de IA y tecnología a medida, de las automatizaciones y el CRM a las plataformas internas y las apps; y creatividad y marca, de la identidad a los anuncios, webs y landings que usan nuestras campañas.',
+          desc: 'Tres áreas conectadas: marketing digital en todos los canales (estrategia, Meta, Google, TikTok y LinkedIn Ads, SEO, contenido, redes y email); procesos, sistemas y aplicaciones a medida, de las automatizaciones y el CRM a las plataformas internas y las apps; y creatividad y marca, de la identidad a los anuncios, webs y landings que usan nuestras campañas.',
         },
         {
           title: 'Cómo trabajamos',
@@ -502,9 +548,6 @@ export const translations = {
         { label: 'Idiomas',             value: 'Inglés y español' },
         { label: 'Tiempo de respuesta', value: 'Menos de 24 horas' },
       ],
-      ctaTitle: '¿Hablamos?',
-      ctaSub: 'Háblanos de tu negocio y te responderemos en menos de 24 horas.',
-      cta: 'Pide una primera llamada',
     },
     hero: {
       // The brand motto: the same in both languages, never translated.
@@ -513,7 +556,6 @@ export const translations = {
       headline: 'ARGO',
       sub: 'Un solo equipo de crecimiento para tu marketing, tus sistemas y tu marca',
       sub2: 'Marketing digital de crecimiento y tecnología de IA',
-      cta1: 'Pide una primera llamada',
       cta2: 'Servicios',
       stats: [
         { value: 'Directo', label: 'Sin account managers de por medio' },
@@ -522,7 +564,6 @@ export const translations = {
       ],
     },
     services: {
-      eyebrow: 'Lo que hacemos',
       title: 'Nuestros servicios',
       accent: 'servicios',
       more: 'Ver más',
@@ -539,6 +580,7 @@ export const translations = {
                 'Partimos de tus objetivos, tus márgenes y tu ciclo de venta, y decidimos qué canales merecen tu presupuesto',
                 'Un plan trimestral alineado con tu calendario de ventas, tus lanzamientos y tu estacionalidad',
                 'Objetivos claros desde el primer día: coste por cliente, no clics ni seguidores',
+                'Lo orgánico y lo pagado dentro de un mismo plan',
               ],
             },
             {
@@ -548,6 +590,8 @@ export const translations = {
                 'Meta, Google, TikTok y LinkedIn Ads, elegidos según dónde están tus clientes',
                 'Campañas revisadas cada día: presupuesto, audiencias y creatividades ajustados según llegan los datos',
                 'Anuncios, mensajes y audiencias enfrentados entre sí para encontrar lo que trae clientes',
+                'Campañas en ChatGPT y Copilot, para aparecer junto a las respuestas de la IA',
+                'Creatividades diseñadas y editadas para cada formato y ubicación',
               ],
             },
             {
@@ -557,6 +601,25 @@ export const translations = {
                 'SEO y contenido que llegan a quien ya busca lo que vendes',
                 'Redes sociales y creación de contenido que mantienen tu marca presente entre campañas',
                 'Email y secuencias automáticas que convierten contactos en clientes que repiten',
+                'Estrategia de contenido con los temas, los formatos y el papel de cada plataforma',
+              ],
+            },
+            {
+              heading: 'SEO y GEO',
+              headline: 'Que te encuentren en Google y en las respuestas de la IA',
+              items: [
+                'Revisamos qué dicen hoy de ti Google, ChatGPT y Gemini',
+                'Trabajamos la web, los contenidos y los datos para que te entiendan y te citen',
+                'Seguimos tu visibilidad y ajustamos lo que haga falta',
+              ],
+            },
+            {
+              heading: 'Contenido y marca',
+              headline: 'Tu material, convertido en piezas listas para publicar',
+              items: [
+                'Edición de vídeo, diseño y textos a partir de tu material',
+                'Calendario, revisiones y publicación con un proceso claro',
+                'Tu brandbook aplicado en cada pieza, o creado si aún no lo tienes',
               ],
             },
             {
@@ -566,21 +629,33 @@ export const translations = {
                 'Landings y formularios diseñados y construidos para convertir',
                 'Medición bien configurada (píxel, API de conversiones, CRM) para que cada venta se pueda seguir hasta su origen',
                 'Un informe mensual en lenguaje claro: qué ha funcionado, qué no y qué cambiamos ahora',
+                'Funnels de venta completos: del anuncio a la landing, el seguimiento y la venta',
               ],
             },
+          ],
+          toolsTitle: 'Plataformas y herramientas con las que trabajamos',
+          methodTitle: { title: 'Cómo trabajamos tu marketing', accent: 'trabajamos' },
+          method: [
+            { number: '01', title: 'Analizar', desc: 'Revisamos tus canales, tu competencia, la medición y lo que te cuesta hoy cada cliente.' },
+            { number: '02', title: 'Planificar', desc: 'Decidimos qué trabajar en orgánico y en paid, con objetivos, presupuesto y calendario.' },
+            { number: '03', title: 'Lanzar', desc: 'Preparamos la medición, la web y el contenido. Después activamos las campañas.' },
+            { number: '04', title: 'Optimizar', desc: 'Probamos, comparamos y movemos el esfuerzo hacia lo que trae clientes.' },
           ],
         },
         {
           title: 'Tecnología e IA',
           summary: 'Construimos la tecnología que tu negocio necesita',
           subtitle: 'Convertimos la forma en que ya trabaja tu negocio en sistemas: plataformas internas, CRM, automatizaciones y apps a medida. La IA es una de las herramientas, no el producto.',
-          method: [
-            { number: '01', title: 'Diagnosticar',      desc: 'Primero tus objetivos. Después tus procesos, tus herramientas, tus datos y dónde se atasca el trabajo o se hace a mano. Hacemos muchas preguntas, y algunas pueden alejarse de lo que venías a pedir.' },
-            { number: '02', title: 'Decidir y diseñar', desc: 'Qué automatizar, qué conectar, qué construir desde cero y qué dejar como está. Si una herramienta que ya tienes lo cubre, te lo decimos.' },
-            { number: '03', title: 'Construir',         desc: 'Tu plataforma, el CRM y el seguimiento de contactos, las automatizaciones y los informes, conectados a las herramientas que ya usas, en el orden que pide la decisión.' },
-            { number: '04', title: 'Medir y optimizar', desc: 'Paneles en directo sobre tus propios sistemas muestran lo que está pasando: inversión, coste por cliente, ingresos. Cuando tu negocio cambia, el sistema cambia con él.' },
-          ],
           sections: [
+            {
+              heading: 'Estrategia y acompañamiento',
+              headline: 'Primero entendemos cómo trabajas, después construimos',
+              items: [
+                'Estudiamos tus procesos y herramientas para decidir qué construir, qué conectar y qué dejar como está',
+                'Definimos qué decisiones toma siempre una persona',
+                'Formamos a tu equipo y mejoramos el sistema cuando el negocio cambia',
+              ],
+            },
             {
               heading: 'Automatización de procesos',
               headline: 'Menos trabajo manual y nada que se quede por el camino',
@@ -588,6 +663,9 @@ export const translations = {
                 'Flujos automáticos que conectan las herramientas que ya usas',
                 'Contactos captados, asignados y con seguimiento, sin copiar datos a mano',
                 'Informes y avisos que se generan solos',
+                'Consultas de WhatsApp, web, redes y teléfono respondidas y dirigidas a la persona adecuada',
+                'Reservas y citas con confirmaciones, recordatorios y cambios conectados',
+                'Facturas y documentos clasificados y registrados en su sitio',
               ],
             },
             {
@@ -597,6 +675,8 @@ export const translations = {
                 'Plataformas internas, paneles y apps diseñados para cómo trabaja de verdad tu equipo',
                 '¿Aún no tienes una metodología definida? Primero la construimos contigo',
                 'Operaciones, logística, reservas, ventas: cualquier proceso con pasos que se repiten',
+                'Métodos y documentos de la empresa ordenados y fáciles de consultar',
+                'Aplicaciones pensadas también para el móvil',
               ],
             },
             {
@@ -606,20 +686,23 @@ export const translations = {
                 'Un CRM configurado y conectado a tus anuncios, tu web y tus ventas',
                 'Paneles en directo con tus propios datos: inversión, coste por cliente, ingresos',
                 'Mantenimiento y mejoras continuas a medida que cambia tu negocio',
+                'Web, anuncios, agenda, facturación y correo compartiendo la misma información',
               ],
             },
+          ],
+          toolsTitle: 'Herramientas con las que trabajamos',
+          methodTitle: { title: 'Cómo construimos tu sistema', accent: 'construimos' },
+          method: [
+            { number: '01', title: 'Entender', desc: 'Vemos con tu equipo cómo se trabaja hoy, paso a paso, y dónde se frena.' },
+            { number: '02', title: 'Diseñar', desc: 'Dibujamos el proceso, elegimos las herramientas y definimos qué decide siempre una persona.' },
+            { number: '03', title: 'Construir', desc: 'Creamos una primera versión, la probáis con casos reales y la ajustamos.' },
+            { number: '04', title: 'Acompañar', desc: 'Formamos a tu equipo, mantenemos el sistema y lo ampliamos cuando el negocio cambia.' },
           ],
         },
         {
           title: 'Creatividad y marca',
           summary: 'Una marca que se reconoce y creatividades hechas para rendir',
           subtitle: 'Una marca que se reconoce y creatividades pensadas para rendir: identidad, anuncios, contenido, webs y landings.',
-          method: [
-            { number: '01', title: 'Diagnosticar',      desc: 'Primero tus objetivos. Después tu marca, las personas a las que vendes y cómo se ven hoy tus anuncios, tus redes y tu web. Hacemos muchas preguntas, y algunas pueden alejarse de lo que venías a pedir.' },
-            { number: '02', title: 'Decidir y diseñar', desc: 'Qué necesita primero tu marca: bases, creatividades para anuncios, redes o web. Si el problema no es el diseño, te lo decimos.' },
-            { number: '03', title: 'Construir',         desc: 'Guía de marca, anuncios, redes y web, diseñados junto a quienes llevan tus campañas, en el orden que pide la decisión.' },
-            { number: '04', title: 'Medir y optimizar', desc: 'Creatividades probadas dentro de tus campañas: nos quedamos con lo que funciona, mejoramos lo que no y volvemos a probar. Cuando tu negocio cambia, el trabajo de marca cambia con él.' },
-          ],
           sections: [
             {
               heading: 'Bases de marca',
@@ -628,6 +711,7 @@ export const translations = {
                 'Posicionamiento, tono de voz e identidad visual',
                 'Una guía de marca que tu equipo y tus colaboradores puedan usar de verdad',
                 'Aplicada con coherencia en anuncios, redes y web',
+                'Estudio de tu negocio, tu público y tu competencia antes de diseñar',
               ],
             },
             {
@@ -636,7 +720,8 @@ export const translations = {
               items: [
                 'Creatividades estáticas, carruseles y vídeo para cada plataforma y ubicación',
                 'Varios enfoques por campaña, para que los datos decidan cuál se queda',
-                'Producción de contenido para redes sociales',
+                'Plantillas y piezas coherentes para cada red social',
+                'Campañas de lanzamiento, packaging y merchandising',
               ],
             },
             {
@@ -649,11 +734,17 @@ export const translations = {
               ],
             },
           ],
+          methodTitle: { title: 'Cómo creamos tu marca', accent: 'creamos' },
+          method: [
+            { number: '01', title: 'Auditar', desc: 'Analizamos tu imagen de marca, tu presencia digital y tu contenido orgánico.' },
+            { number: '02', title: 'Definir', desc: 'Creamos la identidad, el tono y el brandbook que guían todo lo demás.' },
+            { number: '03', title: 'Construir', desc: 'Con esa base, preparamos web, redes, contenido orgánico y creatividades.' },
+            { number: '04', title: 'Activar', desc: 'Cuando la marca está lista, pasamos a paid media para darle alcance.' },
+          ],
         },
       ],
     },
     methodology: {
-      eyebrow: 'Nuestro método',
       title: 'Cómo trabajamos',
       accent: 'trabajamos',
       items: [
@@ -664,7 +755,6 @@ export const translations = {
       ],
     },
     whyArgo: {
-      eyebrow: 'Nuestra diferencia',
       title: '¿Por qué ARGO?',
       accent: 'ARGO',
       intro: [
@@ -680,7 +770,6 @@ export const translations = {
       ],
     },
     testimonials: {
-      eyebrow: 'Casos reales',
       title: 'Lo Que Dicen Nuestros Clientes',
       accent: 'Clientes',
       items: [],
@@ -690,13 +779,12 @@ export const translations = {
       names: [],
     },
     faq: {
-      eyebrow: 'Resolvemos tus dudas',
       title: 'Preguntas frecuentes',
       accent: 'frecuentes',
       items: [
         {
           q: '¿Cómo empezamos?',
-          a: 'Empezamos con una primera llamada de 30–45 minutos para entender tu negocio. No es una llamada de venta. Después rellenas un briefing corto, te enviamos la propuesta como máximo 48 horas después de recibirlo y la revisamos juntos en otra llamada. Si dices que sí, empezamos a ejecutar en pocos días.',
+          a: 'Empezamos con una primera llamada para entender tu negocio. Después rellenas un briefing corto, te enviamos la propuesta como máximo 48 horas después de recibirlo y la revisamos juntos en otra llamada. Si dices que sí, empezamos a ejecutar en pocos días.',
         },
         {
           q: '¿Con quién trabajaré en el día a día?',
@@ -733,14 +821,13 @@ export const translations = {
       ],
     },
     homeContact: {
-      eyebrow: 'Hablemos',
       title: 'Descubre qué arreglar primero.',
       accent: 'primero',
-      sub: 'Háblanos de tu negocio y te responderemos en menos de 24 horas para fijar una primera llamada de 30–45 minutos. No es una llamada de venta.',
+      sub: 'Háblanos de tu negocio y te responderemos en menos de 24 horas para fijar una primera llamada.',
     },
     contactPage: {
       title: 'Hablemos',
-      sub: 'Respondemos en menos de 24 horas. Después viene una primera llamada de 30–45 minutos, que no es de venta. Luego rellenas un briefing corto, te enviamos la propuesta como máximo 48 horas después de recibirlo y la revisamos juntos en otra llamada.',
+      sub: 'Respondemos en menos de 24 horas. Después viene una primera llamada. Luego rellenas un briefing corto, te enviamos la propuesta como máximo 48 horas después de recibirlo y la revisamos juntos en otra llamada.',
       whatsapp: 'WhatsApp',
       linkedin: 'LinkedIn',
     },
@@ -774,10 +861,7 @@ export const translations = {
       cta:      'Volver al inicio',
     },
     footer: {
-      tagline:      'Un solo equipo de crecimiento para tu marketing, tus sistemas y tu marca.',
-      navTitle:     'Navegación',
-      contactTitle: 'Contacto',
-      copy:         '© 2026 Group ARGO. Todos los derechos reservados.',
+      copy:         '© 2026 Group ARGO · Growth Digital Marketing & AI Technology · Barcelona · Miami',
       privacy:      'Política de Privacidad',
       terms:        'Términos de Servicio',
       cookies:      'Política de Cookies',

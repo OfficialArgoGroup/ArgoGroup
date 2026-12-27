@@ -37,7 +37,7 @@ export default function Hero() {
 
         <div className="hero-cta hero-in" style={{ '--hero-delay': '440ms' }}>
           <AnchorLink id="contact" className="btn btn-gold">
-            <span>{t.hero.cta1}</span>
+            <span>{t.cta.button}</span>
             <ArrowIcon />
           </AnchorLink>
         </div>

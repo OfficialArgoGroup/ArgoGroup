@@ -1,14 +1,14 @@
 import { useLang } from '../context/LangContext'
 import Reveal from '../components/Reveal'
 import { FeatureCard } from '../components/Services'
+import Tools from '../components/Tools'
 import Methodology from '../components/Methodology'
 import ContactCard from '../components/ContactCard'
 import { SERVICE_PAGES } from '../services.js'
 
 /**
  * A service's own page (/digital-marketing, /ai-technology, /creative-brand):
- * what the homepage used to show for it, then «How we operate» for that
- * service, then the site's contact form, sent with the service as `servicio`.
+ * its cards, the tools strip if it has one, then its own steps («How we operate»), then the site's contact form, sent with the service as `servicio`.
  */
 export default function ServicePage({ index }) {
   const { t } = useLang()
@@ -21,7 +21,6 @@ export default function ServicePage({ index }) {
       <section className="page services service-page">
         <div className="container">
           <Reveal className="section-head">
-            <span className="eyebrow">{t.services.eyebrow}</span>
             <h1 className="section-title">{service.title}</h1>
           </Reveal>
 
@@ -39,11 +38,13 @@ export default function ServicePage({ index }) {
         </div>
       </section>
 
-      <Methodology items={service.method} />
+      {page.tools && <Tools title={service.toolsTitle} rows={page.tools} />}
+
+      <Methodology items={service.method} heading={service.methodTitle} />
 
       <section className="section contact" id="contact">
         <div className="container">
-          <ContactCard eyebrow={c.eyebrow} title={c.title} accent={c.accent} sub={c.sub} servicio={page.crm} />
+          <ContactCard title={c.title} accent={c.accent} sub={c.sub} servicio={page.crm} />
         </div>
       </section>
     </main>
