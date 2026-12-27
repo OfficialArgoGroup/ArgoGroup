@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
 import { useLang } from '../context/LangContext'
 import SectionTitle from './SectionTitle'
-import { ArrowIcon } from './icons'
+import Reveal from './Reveal'
+import { ArrowIcon, CheckIcon } from './icons'
+import { icons } from './iconSet'
 import { SERVICE_PAGES } from '../services.js'
 
 /**
@@ -37,5 +39,29 @@ export default function Services() {
         </div>
       </div>
     </section>
+  )
+}
+
+/** One of a service's cards, as on its page. */
+export function FeatureCard({ icon, section, order }) {
+  // The gold spotlight in .feature-card::before follows these two properties.
+  const trackPointer = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect()
+    event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`)
+    event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`)
+  }
+
+  return (
+    // Cards arrive one after another, as the reference's service row does.
+    <Reveal as="article" className="feature-card" delay={order * 110} onPointerMove={trackPointer}>
+      <div className="feature-icon">{icons[icon] ?? icons.sparkles}</div>
+      <h4>{section.heading}</h4>
+      <p className="tagline">{section.headline}</p>
+      <ul>
+        {section.items.map((item) => (
+          <li key={item}><CheckIcon />{item}</li>
+        ))}
+      </ul>
+    </Reveal>
   )
 }

@@ -72,10 +72,10 @@ function serviceBody(index) {
   return (t) => {
     const service = t.services.items[index]
     const blocks = [`## ${service.title}`, `_${service.subtitle}_`]
-    blocks.push(`### ${service.strategy.title}`, service.strategy.text)
-    for (const group of service.groups) {
-      blocks.push(`### ${group.title}`, group.intro)
-      blocks.push(group.items.map((item) => `- **${item.name}:** ${item.desc}`).join('\n'))
+    for (const section of service.sections) {
+      blocks.push(`### ${section.heading}`)
+      blocks.push(section.headline)
+      blocks.push(section.items.map((item) => `- ${item}`).join('\n'))
     }
     blocks.push(...methodBlocks(t, service.method, service.methodTitle.title))
     blocks.push(`## ${t.homeContact.title}`)

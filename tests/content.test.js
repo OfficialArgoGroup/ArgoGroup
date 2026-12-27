@@ -176,10 +176,11 @@ test('every service has a page, and English and Spanish have the same steps', ()
     const es = translations.es.services.items[index]
     assert.equal(service.method.length, es.method.length)
     assert.deepEqual(
-      service.groups.map((group) => group.items.length),
-      es.groups.map((group) => group.items.length),
-      `${service.title}: different blocks in English and Spanish`,
+      service.sections.map((section) => section.items.length),
+      es.sections.map((section) => section.items.length),
+      `${service.title}: different cards in English and Spanish`,
     )
+    assert.equal(SERVICE_PAGES[index].icons.length, service.sections.length, `${service.title}: one icon per card`)
   })
 })
 

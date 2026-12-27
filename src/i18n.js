@@ -149,42 +149,68 @@ export const translations = {
           // `summary`: the short line on the homepage block. `subtitle`: the
           // line under the title on the service's own page.
           summary: '360 growth across every channel, measured on what each customer costs',
-          subtitle: 'One plan for organic and paid.',
-          // Every service page (src/pages/ServicePage.jsx) opens with
-          // `strategy`, then its `groups` side by side (`intro` is optional).
-          strategy: {
-            title: 'Marketing strategy',
-            accent: 'strategy',
-            text: 'We study your business, your competitors and your numbers. From there we set the channels, the messages, the budget and the goals for each quarter.',
-          },
-          groups: [
+          subtitle: 'One growth plan across every channel: strategy, ads, SEO, content, social and email, measured on what each new customer costs.',
+          sections: [
             {
-              title: 'Organic',
+              heading: 'Strategy and planning',
+              headline: 'A plan built around your business, not around a channel',
               items: [
-                { name: 'Content strategy', desc: 'we define the topics, the formats and the role of each platform.' },
-                { name: 'Social media', desc: 'we plan, adapt and publish content on each channel, and review what works.' },
-                { name: 'Creation and editing', desc: 'we turn your material into videos, designs and copy ready to publish.' },
-                { name: 'Processes', desc: 'we organize the calendar, reviews and publishing so content goes out consistently.' },
-                { name: 'Brand', desc: 'we create or apply your brandbook so everything is recognizably yours.' },
-                { name: 'SEO and GEO', desc: 'we work on your website, content and data so you show up on Google and in ChatGPT and Gemini answers.' },
-                { name: 'Email marketing', desc: 'we design campaigns and automated sequences for every stage of the customer journey.' },
+                'We start from your goals, margins and sales cycle, and decide which channels deserve your budget',
+                'A quarterly plan aligned with your sales calendar, launches and seasonality',
+                'Clear targets from day one: cost per customer, not clicks or followers',
+                'Organic and paid inside the same plan',
               ],
             },
             {
-              title: 'Paid',
+              heading: 'Paid media',
+              headline: 'All your ad spend tied to a result',
               items: [
-                { name: 'Social Ads', desc: 'we create and manage campaigns on Meta, TikTok and LinkedIn, depending on where your customers are.' },
-                { name: 'SEM', desc: 'we choose the searches, write the ads and adjust the bids in Google Ads.' },
-                { name: 'AI ads', desc: 'we set up and manage campaigns on ChatGPT and Copilot.' },
-                { name: 'Sales funnels', desc: 'we design the whole journey, from the ad to the landing page, the follow-up and the sale.' },
-                { name: 'Ad content', desc: 'we design and edit each piece for its format and placement.' },
-                { name: 'Testing and optimization', desc: 'we compare messages, audiences and creatives, and move the budget toward what works.' },
-                { name: 'Ongoing analysis', desc: 'we measure every campaign through to the sale and explain it in a clear report.' },
+                'Meta, Google, TikTok and LinkedIn Ads, chosen by where your customers are',
+                'Campaigns reviewed every day: budget, audiences and creative adjusted as the data comes in',
+                'Ads, messages and audiences tested against each other to find what brings customers',
+                'Campaigns on ChatGPT and Copilot, so you show up next to AI answers',
+                'Creative designed and edited for each format and placement',
+              ],
+            },
+            {
+              heading: 'Organic growth',
+              headline: 'Demand that keeps coming without paying for every click',
+              items: [
+                'SEO and content that reach people already searching for what you sell',
+                'Social media and content creation that keep your brand present between campaigns',
+                'Email and automated sequences that turn contacts into repeat customers',
+                'A content strategy that sets the topics, the formats and the role of each platform',
+              ],
+            },
+            {
+              heading: 'SEO and GEO',
+              headline: 'Get found on Google and in AI answers',
+              items: [
+                'We check what Google, ChatGPT and Gemini say about you today',
+                'We work on your website, content and data so they understand you and cite you',
+                'We track your visibility and adjust whatever needs it',
+              ],
+            },
+            {
+              heading: 'Content and brand',
+              headline: 'Your material, turned into pieces ready to publish',
+              items: [
+                'Video editing, design and copy made from your material',
+                'Calendar, reviews and publishing with a clear process',
+                'Your brandbook applied to every piece, or created if you don\'t have one yet',
+              ],
+            },
+            {
+              heading: 'Conversion and measurement',
+              headline: 'Traffic only matters if it becomes revenue',
+              items: [
+                'Landing pages and forms designed and built to convert',
+                'Tracking set up properly (pixel, conversions API, CRM) so every sale traces back to its source',
+                'Monthly reporting in plain language: what worked, what didn\'t and what we change next',
+                'Complete sales funnels: from the ad to the landing page, the follow-up and the sale',
               ],
             },
           ],
-          // «How we operate» on this service's page: `method` are its steps and
-          // `methodTitle` its heading. The homepage uses t.methodology.
           methodTitle: { title: 'How we run your marketing', accent: 'run' },
           method: [
             { number: '01', title: 'Analyze', desc: 'We review your channels, your competitors, your tracking and what each customer costs you today.' },
@@ -196,38 +222,48 @@ export const translations = {
         {
           title: 'Technology & AI',
           summary: 'We build the technology your business needs',
-          subtitle: 'We build the processes, systems and applications your business needs.',
-          strategy: {
-            title: 'Strategy',
-            text: 'We study how your business works, which tools it uses and where things slow down. Then we decide what to build, what to connect and what to leave as it is.',
-          },
-          groups: [
+          subtitle: 'We turn the way your business already works into systems: internal platforms, CRM, automations and custom apps. AI is one of the tools, not the product.',
+          sections: [
             {
-              title: 'Processes',
-              intro: 'We put order into how work gets done and make each step follow from the last.',
+              heading: 'Strategy and support',
+              headline: 'First we understand how you work, then we build',
               items: [
-                { name: 'Customer service', desc: 'every inquiry by WhatsApp, website, social media or phone gets an answer and reaches the right person.' },
-                { name: 'Sales and follow-up', desc: 'every lead is logged, assigned and given a next step.' },
-                { name: 'Bookings and appointments', desc: 'calendar, confirmations, reminders and changes, all connected.' },
-                { name: 'Administration', desc: 'invoices, documents and data sorted and filed where they belong.' },
+                'We study your processes and tools to decide what to build, what to connect and what to leave as it is',
+                'We define which decisions are always made by a person',
+                'We train your team and improve the system as your business changes',
               ],
             },
             {
-              title: 'Systems',
-              intro: 'We connect your tools so the whole business works from the same information.',
+              heading: 'Process automation',
+              headline: 'Less manual work, fewer things falling through the cracks',
               items: [
-                { name: 'CRM and databases', desc: 'customers, sales and conversations in one place.' },
-                { name: 'Connected tools', desc: 'website, ads, calendar, invoicing and email share data.' },
-                { name: 'Reports and dashboards', desc: 'sales, costs and results, always up to date.' },
-                { name: 'Internal knowledge', desc: 'your company\'s methods and documents, organized and easy to look up.' },
+                'Automated workflows connecting the tools you already use',
+                'Leads captured, assigned and followed up without copying data by hand',
+                'Reports and alerts that build themselves',
+                'WhatsApp, website, social media and phone inquiries answered and routed to the right person',
+                'Bookings and appointments with confirmations, reminders and changes all connected',
+                'Invoices and documents sorted and filed where they belong',
               ],
             },
             {
-              title: 'Applications',
-              intro: 'We design custom tools when the existing ones don\'t fit.',
+              heading: 'Custom technology and internal platforms',
+              headline: 'Built around your method, not the other way round',
               items: [
-                { name: 'Internal platforms', desc: 'team, tasks and methods organized your way.' },
-                { name: 'Custom applications', desc: 'for operations, logistics or sales, on mobile too.' },
+                'Internal platforms, dashboards and apps designed for how your team actually works',
+                'No defined methodology yet? We build it with you first',
+                'Operations, logistics, bookings, sales: any process with repeated steps',
+                'Your company\'s methods and documents organized and easy to look up',
+                'Apps designed to work on mobile too',
+              ],
+            },
+            {
+              heading: 'CRM and data',
+              headline: 'One place where your business makes sense',
+              items: [
+                'A CRM set up and connected to your ads, website and sales',
+                'Live dashboards on your own data: spend, cost per customer, revenue',
+                'Ongoing maintenance and improvements as your business changes',
+                'Website, ads, calendar, invoicing and email sharing the same information',
               ],
             },
           ],
@@ -242,28 +278,35 @@ export const translations = {
         {
           title: 'Creative and brand',
           summary: 'A brand people recognize, and creative built to perform',
-          subtitle: 'We create an identity people remember and carry it through everything you do.',
-          strategy: {
-            title: 'Brand strategy',
-            accent: 'strategy',
-            text: 'We study your business, your audience and your competitors. From there we define what you want to convey and how it should look.',
-          },
-          groups: [
+          subtitle: 'A brand people recognize, and creative designed to perform: identity, ads, content, websites and landing pages.',
+          sections: [
             {
-              title: 'Identity',
+              heading: 'Brand foundations',
+              headline: 'Know who you are before you say it',
               items: [
-                { name: 'Logo and visual system', desc: 'a logo, colors and typefaces that work in any format.' },
-                { name: 'Tone of voice', desc: 'how your brand speaks on your website, social media and ads.' },
-                { name: 'Brandbook', desc: 'a clear guide so anyone can apply your brand correctly.' },
+                'Positioning, tone of voice and visual identity',
+                'Brand guidelines your team and partners can actually use',
+                'Applied consistently across ads, social media and web',
+                'A study of your business, your audience and your competitors before we design',
               ],
             },
             {
-              title: 'Creative',
+              heading: 'Ad creative and content',
+              headline: 'Creative made to perform, not just to look good',
               items: [
-                { name: 'Web design', desc: 'pages with your identity, designed to convert.' },
-                { name: 'Social media', desc: 'consistent templates and pieces for every channel.' },
-                { name: 'Ad creative', desc: 'static ads and videos we improve based on results.' },
-                { name: 'Launches and special pieces', desc: 'campaigns, packaging and merchandising.' },
+                'Static, carousel and video creative for each platform and placement',
+                'Several angles per campaign, so the data decides what stays',
+                'Consistent templates and pieces for each social network',
+                'Launch campaigns, packaging and merchandising',
+              ],
+            },
+            {
+              heading: 'Websites and landing pages',
+              headline: 'Design that turns visits into contacts',
+              items: [
+                'Websites and landing pages designed and built by ARGO',
+                'Mobile first, fast, and connected to tracking and your CRM',
+                'Updated as your campaigns and offers change',
               ],
             },
           ],
@@ -551,35 +594,65 @@ export const translations = {
         {
           title: 'Marketing digital',
           summary: 'Crecimiento 360 en todos los canales, medido por lo que cuesta cada cliente',
-          subtitle: 'Un solo plan para lo orgánico y lo pagado.',
-          strategy: {
-            title: 'Estrategia de marketing',
-            accent: 'marketing',
-            text: 'Estudiamos tu negocio, tu competencia y tus números. Con eso definimos los canales, los mensajes, el presupuesto y los objetivos de cada trimestre.',
-          },
-          groups: [
+          subtitle: 'Un solo plan de crecimiento en todos los canales: estrategia, anuncios, SEO, contenido, redes y email, medido por lo que cuesta cada cliente nuevo.',
+          sections: [
             {
-              title: 'Orgánico',
+              heading: 'Estrategia y planificación',
+              headline: 'Un plan pensado para tu negocio, no para un canal',
               items: [
-                { name: 'Estrategia de contenido', desc: 'definimos los temas, los formatos y el papel de cada plataforma.' },
-                { name: 'Redes sociales', desc: 'planificamos, adaptamos y publicamos el contenido en cada canal, y revisamos qué funciona.' },
-                { name: 'Creación y edición', desc: 'convertimos tu material en vídeos, diseños y textos listos para publicar.' },
-                { name: 'Procesos', desc: 'organizamos calendario, revisiones y publicación para que el contenido salga con constancia.' },
-                { name: 'Marca', desc: 'creamos o aplicamos tu brandbook para que todo se reconozca como tuyo.' },
-                { name: 'SEO y GEO', desc: 'trabajamos la web, los contenidos y los datos para que aparezcas en Google y en las respuestas de ChatGPT y Gemini.' },
-                { name: 'Email marketing', desc: 'diseñamos campañas y secuencias automáticas para cada momento del cliente.' },
+                'Partimos de tus objetivos, tus márgenes y tu ciclo de venta, y decidimos qué canales merecen tu presupuesto',
+                'Un plan trimestral alineado con tu calendario de ventas, tus lanzamientos y tu estacionalidad',
+                'Objetivos claros desde el primer día: coste por cliente, no clics ni seguidores',
+                'Lo orgánico y lo pagado dentro de un mismo plan',
               ],
             },
             {
-              title: 'Paid',
+              heading: 'Publicidad',
+              headline: 'Cada euro invertido en anuncios, ligado a un resultado',
               items: [
-                { name: 'Social Ads', desc: 'creamos y gestionamos campañas en Meta, TikTok y LinkedIn, según dónde esté tu cliente.' },
-                { name: 'SEM', desc: 'seleccionamos búsquedas, escribimos los anuncios y ajustamos las pujas en Google Ads.' },
-                { name: 'Anuncios en IA', desc: 'preparamos y gestionamos campañas en ChatGPT y Copilot.' },
-                { name: 'Funnels de venta', desc: 'diseñamos el recorrido completo, del anuncio a la landing, el seguimiento y la venta.' },
-                { name: 'Contenido para ads', desc: 'diseñamos y editamos cada pieza para su formato y ubicación.' },
-                { name: 'Testeo y optimización', desc: 'comparamos mensajes, audiencias y creatividades, y movemos el presupuesto hacia lo que funciona.' },
-                { name: 'Análisis constante', desc: 'medimos cada campaña hasta la venta y te lo explicamos en un informe claro.' },
+                'Meta, Google, TikTok y LinkedIn Ads, elegidos según dónde están tus clientes',
+                'Campañas revisadas cada día: presupuesto, audiencias y creatividades ajustados según llegan los datos',
+                'Anuncios, mensajes y audiencias enfrentados entre sí para encontrar lo que trae clientes',
+                'Campañas en ChatGPT y Copilot, para aparecer junto a las respuestas de la IA',
+                'Creatividades diseñadas y editadas para cada formato y ubicación',
+              ],
+            },
+            {
+              heading: 'Crecimiento orgánico',
+              headline: 'Demanda que sigue llegando sin pagar por cada clic',
+              items: [
+                'SEO y contenido que llegan a quien ya busca lo que vendes',
+                'Redes sociales y creación de contenido que mantienen tu marca presente entre campañas',
+                'Email y secuencias automáticas que convierten contactos en clientes que repiten',
+                'Estrategia de contenido con los temas, los formatos y el papel de cada plataforma',
+              ],
+            },
+            {
+              heading: 'SEO y GEO',
+              headline: 'Que te encuentren en Google y en las respuestas de la IA',
+              items: [
+                'Revisamos qué dicen hoy de ti Google, ChatGPT y Gemini',
+                'Trabajamos la web, los contenidos y los datos para que te entiendan y te citen',
+                'Seguimos tu visibilidad y ajustamos lo que haga falta',
+              ],
+            },
+            {
+              heading: 'Contenido y marca',
+              headline: 'Tu material, convertido en piezas listas para publicar',
+              items: [
+                'Edición de vídeo, diseño y textos a partir de tu material',
+                'Calendario, revisiones y publicación con un proceso claro',
+                'Tu brandbook aplicado en cada pieza, o creado si aún no lo tienes',
+              ],
+            },
+            {
+              heading: 'Conversión y medición',
+              headline: 'El tráfico solo importa si se convierte en ventas',
+              items: [
+                'Landings y formularios diseñados y construidos para convertir',
+                'Medición bien configurada (píxel, API de conversiones, CRM) para que cada venta se pueda seguir hasta su origen',
+                'Un informe mensual en lenguaje claro: qué ha funcionado, qué no y qué cambiamos ahora',
+                'Funnels de venta completos: del anuncio a la landing, el seguimiento y la venta',
               ],
             },
           ],
@@ -594,38 +667,48 @@ export const translations = {
         {
           title: 'Tecnología e IA',
           summary: 'Construimos la tecnología que tu negocio necesita',
-          subtitle: 'Construimos los procesos, sistemas y aplicaciones que tu negocio necesita.',
-          strategy: {
-            title: 'Estrategia',
-            text: 'Estudiamos cómo trabaja tu negocio, qué herramientas usa y dónde se frena. Con eso decidimos qué construir, qué conectar y qué dejar como está.',
-          },
-          groups: [
+          subtitle: 'Convertimos la forma en que ya trabaja tu negocio en sistemas: plataformas internas, CRM, automatizaciones y apps a medida. La IA es una de las herramientas, no el producto.',
+          sections: [
             {
-              title: 'Procesos',
-              intro: 'Ordenamos cómo se trabaja y hacemos que cada paso siga al anterior.',
+              heading: 'Estrategia y acompañamiento',
+              headline: 'Primero entendemos cómo trabajas, después construimos',
               items: [
-                { name: 'Atención al cliente', desc: 'cada consulta de WhatsApp, web, redes o teléfono recibe respuesta y llega a la persona adecuada.' },
-                { name: 'Ventas y seguimiento', desc: 'cada contacto se registra, se asigna y tiene un siguiente paso.' },
-                { name: 'Reservas y citas', desc: 'agenda, confirmaciones, recordatorios y cambios conectados.' },
-                { name: 'Administración', desc: 'facturas, documentos y datos clasificados y registrados en su sitio.' },
+                'Estudiamos tus procesos y herramientas para decidir qué construir, qué conectar y qué dejar como está',
+                'Definimos qué decisiones toma siempre una persona',
+                'Formamos a tu equipo y mejoramos el sistema cuando el negocio cambia',
               ],
             },
             {
-              title: 'Sistemas',
-              intro: 'Conectamos tus herramientas para que todo el negocio trabaje con la misma información.',
+              heading: 'Automatización de procesos',
+              headline: 'Menos trabajo manual y nada que se quede por el camino',
               items: [
-                { name: 'CRM y bases de datos', desc: 'clientes, ventas y conversaciones en un solo lugar.' },
-                { name: 'Conexión de herramientas', desc: 'web, anuncios, agenda, facturación y correo comparten datos.' },
-                { name: 'Informes y paneles', desc: 'ventas, costes y resultados siempre al día.' },
-                { name: 'Conocimiento interno', desc: 'métodos y documentos de la empresa, ordenados y fáciles de consultar.' },
+                'Flujos automáticos que conectan las herramientas que ya usas',
+                'Contactos captados, asignados y con seguimiento, sin copiar datos a mano',
+                'Informes y avisos que se generan solos',
+                'Consultas de WhatsApp, web, redes y teléfono respondidas y dirigidas a la persona adecuada',
+                'Reservas y citas con confirmaciones, recordatorios y cambios conectados',
+                'Facturas y documentos clasificados y registrados en su sitio',
               ],
             },
             {
-              title: 'Aplicaciones',
-              intro: 'Diseñamos herramientas propias cuando las que existen no encajan.',
+              heading: 'Tecnología a medida y plataformas internas',
+              headline: 'Hecho alrededor de tu método, no al revés',
               items: [
-                { name: 'Plataformas internas', desc: 'equipo, tareas y métodos organizados a tu manera.' },
-                { name: 'Aplicaciones a medida', desc: 'para operaciones, logística o ventas, también en el móvil.' },
+                'Plataformas internas, paneles y apps diseñados para cómo trabaja de verdad tu equipo',
+                '¿Aún no tienes una metodología definida? Primero la construimos contigo',
+                'Operaciones, logística, reservas, ventas: cualquier proceso con pasos que se repiten',
+                'Métodos y documentos de la empresa ordenados y fáciles de consultar',
+                'Aplicaciones pensadas también para el móvil',
+              ],
+            },
+            {
+              heading: 'CRM y datos',
+              headline: 'Un solo sitio donde tu negocio tiene sentido',
+              items: [
+                'Un CRM configurado y conectado a tus anuncios, tu web y tus ventas',
+                'Paneles en directo con tus propios datos: inversión, coste por cliente, ingresos',
+                'Mantenimiento y mejoras continuas a medida que cambia tu negocio',
+                'Web, anuncios, agenda, facturación y correo compartiendo la misma información',
               ],
             },
           ],
@@ -640,28 +723,35 @@ export const translations = {
         {
           title: 'Creatividad y marca',
           summary: 'Una marca que se reconoce y creatividades hechas para rendir',
-          subtitle: 'Creamos una identidad que se recuerda y la llevamos a todo lo que haces.',
-          strategy: {
-            title: 'Estrategia de marca',
-            accent: 'marca',
-            text: 'Estudiamos tu negocio, tu público y tu competencia. Con eso definimos qué quieres transmitir y cómo se tiene que ver.',
-          },
-          groups: [
+          subtitle: 'Una marca que se reconoce y creatividades pensadas para rendir: identidad, anuncios, contenido, webs y landings.',
+          sections: [
             {
-              title: 'Identidad',
+              heading: 'Bases de marca',
+              headline: 'Sabe quién eres antes de decirlo',
               items: [
-                { name: 'Logo y sistema visual', desc: 'logotipo, colores y tipografías que funcionan en cualquier formato.' },
-                { name: 'Tono de voz', desc: 'cómo habla tu marca en la web, las redes y los anuncios.' },
-                { name: 'Brandbook', desc: 'una guía clara para que cualquiera aplique bien tu marca.' },
+                'Posicionamiento, tono de voz e identidad visual',
+                'Una guía de marca que tu equipo y tus colaboradores puedan usar de verdad',
+                'Aplicada con coherencia en anuncios, redes y web',
+                'Estudio de tu negocio, tu público y tu competencia antes de diseñar',
               ],
             },
             {
-              title: 'Creatividad',
+              heading: 'Creatividades y contenido',
+              headline: 'Creatividades hechas para rendir, no solo para quedar bonitas',
               items: [
-                { name: 'Diseño web', desc: 'páginas con tu identidad, pensadas para convertir.' },
-                { name: 'Redes sociales', desc: 'plantillas y piezas coherentes para cada canal.' },
-                { name: 'Creatividades para anuncios', desc: 'estáticos y vídeos que mejoramos según los resultados.' },
-                { name: 'Lanzamientos y piezas especiales', desc: 'campañas, packaging y merchandising.' },
+                'Creatividades estáticas, carruseles y vídeo para cada plataforma y ubicación',
+                'Varios enfoques por campaña, para que los datos decidan cuál se queda',
+                'Plantillas y piezas coherentes para cada red social',
+                'Campañas de lanzamiento, packaging y merchandising',
+              ],
+            },
+            {
+              heading: 'Webs y landings',
+              headline: 'Diseño que convierte visitas en contactos',
+              items: [
+                'Webs y landings diseñadas y construidas por ARGO',
+                'Pensadas primero para móvil, rápidas y conectadas a la medición y a tu CRM',
+                'Actualizadas a medida que cambian tus campañas y tus ofertas',
               ],
             },
           ],

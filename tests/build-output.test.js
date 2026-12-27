@@ -163,17 +163,16 @@ test('the homepage links each service block to its own page', () => {
   }
 })
 
-test('each service page has its strategy, its blocks, its own steps and the contact form', () => {
+test('each service page has its cards, its own steps and the contact form', () => {
   const t = translations.es
   SERVICE_PAGES.forEach((page, index) => {
     const service = t.services.items[index]
     const html = htmlFor(page.path)
     const text = visibleText(html)
     assert.match(html, new RegExp(`<h1[^>]*>${service.title}</h1>`), `${page.path}: the service is the H1`)
-    assert.ok(text.includes(service.strategy.text), `${page.path}: missing the strategy`)
-    for (const group of service.groups) {
-      assert.ok(html.includes(`<h2>${group.title}</h2>`), `${page.path}: missing block ${group.title}`)
-      for (const item of group.items) assert.ok(text.includes(item.desc), `${page.path}: missing ${item.name}`)
+    for (const section of service.sections) {
+      assert.ok(text.includes(section.heading), `${page.path}: missing card ${section.heading}`)
+      for (const item of section.items) assert.ok(text.includes(item), `${page.path}: missing ${item}`)
     }
     assert.ok(html.includes(`aria-label="${service.methodTitle.title}"`), `${page.path}: missing its own steps heading`)
     for (const step of service.method) {

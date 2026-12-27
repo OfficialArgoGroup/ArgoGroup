@@ -13,12 +13,6 @@ const postalAddress = (loc) => ({
   addressCountry: loc.addressCountry,
 })
 
-// What a service includes: the strategy and every line of its groups.
-const serviceParts = ({ strategy, groups }) => [
-  { name: strategy.title, description: strategy.text },
-  ...groups.flatMap((group) => group.items.map((item) => ({ name: item.name, description: item.desc }))),
-]
-
 const organization = (t, lang) => ({
   '@type': ['Organization', 'ProfessionalService'],
   '@id': `${site.origin}/#organization`,
@@ -73,12 +67,12 @@ const organization = (t, lang) => ({
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: service.title,
-          itemListElement: serviceParts(service).map((part) => ({
+          itemListElement: service.sections.map((section) => ({
             '@type': 'Offer',
             itemOffered: {
               '@type': 'Service',
-              name: part.name,
-              description: part.description,
+              name: section.heading,
+              description: section.headline,
             },
           })),
         },
