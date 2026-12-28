@@ -83,7 +83,7 @@ export const translations = {
       sections: [
         {
           title: 'What we do',
-          desc: 'Three connected practices: digital marketing across every channel (strategy, Meta, Google, TikTok and LinkedIn Ads, SEO, content, social and email); custom processes, systems and applications, from automations and CRM to internal platforms and apps; and creative and brand, from identity to the ads, websites and landing pages our campaigns use.',
+          desc: 'Marketing that brings in customers, technology that organises the work and a brand people remember. Three areas, one team.',
         },
         {
           title: 'How we work',
@@ -522,7 +522,7 @@ export const translations = {
       sections: [
         {
           title: 'Qué hacemos',
-          desc: 'Tres áreas conectadas: marketing digital en todos los canales (estrategia, Meta, Google, TikTok y LinkedIn Ads, SEO, contenido, redes y email); procesos, sistemas y aplicaciones a medida, de las automatizaciones y el CRM a las plataformas internas y las apps; y creatividad y marca, de la identidad a los anuncios, webs y landings que usan nuestras campañas.',
+          desc: 'Marketing que trae clientes, tecnología que ordena el trabajo y una marca que se recuerda. Tres áreas, un solo equipo.',
         },
         {
           title: 'Cómo trabajamos',
